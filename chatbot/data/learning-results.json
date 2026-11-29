@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "tested_at": "2026-11-29T13:55:48.650Z",
-  "generated": 0,
-  "approved": 0,
-  "rejected": 0,
-  "total_unique_attempted": 547,
+  "tested_at": "2026-11-29T15:28:56.774Z",
+  "generated": 13,
+  "approved": 9,
+  "rejected": 4,
+  "total_unique_attempted": 560,
   "attempted_questions": [
     "Hvad gælder om Forside | E/F Skyttegårdvej/Vigerslevvej?",
     "Hvor kan jeg læse om Forside | E/F Skyttegårdvej/Vigerslevvej?",
@@ -552,8 +552,56 @@
     "Hvor finder jeg miljøskabet til farligt affald?",
     "Er det tilladt at holde hund eller kat i min lejlighed?",
     "Hvad gør jeg hvis nogen holder på min parkeringsplads?",
-    "Hvem har ansvaret for vedligeholdelse af mine indvendige vinduer?"
+    "Hvem har ansvaret for vedligeholdelse af mine indvendige vinduer?",
+    "Jeg har opdaget en vandskade på mit badeværelse, hvem skal jeg kontakte?",
+    "Er det foreningen eller mig selv, der skal betale for reparation af et dryppende toilet?",
+    "Jeg har set en fremmed person i kældergangen, hvad skal jeg gøre?",
+    "Er det tilladt at leje min lejlighed ud via Airbnb i nogle dage?",
+    "Hvor lang tid før generalforsamlingen skal jeg sende et forslag ind til bestyrelsen?",
+    "Hvorfor skal jeg lufte ud 5-10 minutter flere gange dagligt?",
+    "Hvem skal jeg kontakte, hvis der holder en fremmed bil på min parkeringsplads?",
+    "Hvordan skal affald pakkes ind af hygiejniske grunde?",
+    "Hvordan forholder jeg mig til støj fra naboens musikinstrumenter sent om aftenen?",
+    "Må jeg leje mit kælderrum ud til andre?",
+    "Hvem ejer cykelkælderen og hvordan får jeg adgang?",
+    "Skal jeg selv male mine vinduer indvendigt?",
+    "Hvordan varsler jeg naboerne, hvis jeg skal have lukket for vandet i forbindelse med VVS-arbejde?"
   ],
-  "approved_questions": [],
-  "rejected_questions": []
+  "approved_questions": [
+    "Jeg har opdaget en vandskade på mit badeværelse, hvem skal jeg kontakte?",
+    "Er det foreningen eller mig selv, der skal betale for reparation af et dryppende toilet?",
+    "Er det tilladt at leje min lejlighed ud via Airbnb i nogle dage?",
+    "Hvor lang tid før generalforsamlingen skal jeg sende et forslag ind til bestyrelsen?",
+    "Hvorfor skal jeg lufte ud 5-10 minutter flere gange dagligt?",
+    "Hvem skal jeg kontakte, hvis der holder en fremmed bil på min parkeringsplads?",
+    "Hvordan forholder jeg mig til støj fra naboens musikinstrumenter sent om aftenen?",
+    "Må jeg leje mit kælderrum ud til andre?",
+    "Hvordan varsler jeg naboerne, hvis jeg skal have lukket for vandet i forbindelse med VVS-arbejde?"
+  ],
+  "rejected_questions": [
+    {
+      "question": "Jeg har set en fremmed person i kældergangen, hvad skal jeg gøre?",
+      "reason": "wrong_or_missing_source",
+      "expected": "Husorden - punkt 3",
+      "actual": "Kælderrum - leje af ekstra kælderrum, venteliste og vilkår"
+    },
+    {
+      "question": "Hvordan skal affald pakkes ind af hygiejniske grunde?",
+      "reason": "wrong_or_missing_source",
+      "expected": "Husorden - punkt 1",
+      "actual": "Affald og storskrald - skralderum, storskraldsrum og miljøskab"
+    },
+    {
+      "question": "Hvem ejer cykelkælderen og hvordan får jeg adgang?",
+      "reason": "wrong_or_missing_source",
+      "expected": "Forside - Om Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148",
+      "actual": "Vedtægter - § 26. Ejerforeningens vedligeholdelsespligt"
+    },
+    {
+      "question": "Skal jeg selv male mine vinduer indvendigt?",
+      "reason": "wrong_or_missing_source",
+      "expected": "Vedtægter - § 27. Ejernes vedligeholdelsespligt",
+      "actual": "Vedligeholdelse - indvendig vedligeholdelse (ejers ansvar)"
+    }
+  ]
 }
