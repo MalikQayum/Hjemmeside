@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-26T10:20:54.782438+00:00",
+  "generated_at": "2026-11-29T09:47:53.009505+00:00",
   "source_count": 15,
   "chunk_count": 74,
   "documents": [
@@ -570,9 +570,9 @@
       "topic": "portals"
     },
     {
-      "id": "f8073092ba984c45",
+      "id": "c43da4bfb0f47481",
       "title": "Affald og storskrald - skralderum, storskraldsrum og miljøskab",
-      "content": "Skralderummene er placeret på siden af Vigerslevvej 148 samt mellem Skyttegårdvej 5 og 7. De åbnes med den samme brik, som du bruger til opgangen. Storskraldsrummet ligger ved Skyttegårdvej 5 (ved kældernedgangen fra haven) og er markeret med en rød firkant på billedet. Regler for affaldshåndtering Sortering & miljøskab: Affaldssorteringen følger Københavns Kommunes ordning. Miljøskabet findes i skraldeburet på Skyttegårdvej (mellem nr. 5 og 7), hvor farligt affald (fx maling, batterier, kemikalier og småt elektronik) skal afleveres. Genbrugsplads: Større mængder affald, byggeaffald og materialer, der ikke hører til i foreningens containere eller storskraldsrum, skal afleveres på genbrugspladsen. Undgå rotter og fugle: Overfyldte containere og åbne låg giver adgang for rotter og fugle. Sørg derfor altid for, at låget kan lukkes helt. Gebyr og opkrævning: Det er ikke tilladt at efterlade affald uden for containerne. Der pålægges et gebyr fastsat i det gældende prisblad for bortskaffelse af ureglementeret affald henstillet uden for affaldscontainere eller storskraldsrum.",
+      "content": "Skralderummene er placeret på siden af Vigerslevvej 148 samt mellem Skyttegårdvej 5 og 7. De åbnes med den samme brik, som du bruger til opgangen. Storskraldsrummet ligger ved Skyttegårdvej 5 (ved kældernedgangen fra haven) og er markeret med en rød firkant på billedet. Regler for affaldshåndtering Sortering & miljøskab: Affaldssorteringen følger Københavns Kommunes ordning. Miljøskabet findes i skraldeburet på Skyttegårdvej (mellem nr. 5 og 7), hvor farligt affald (fx maling, batterier, kemikalier og småt elektronik) skal afleveres. Haveaffald (sæsonordning): Havesæsonen for etageejendomme løber fra marts til november hvert år. Det er i øjeblikket ikke længere muligt at bestille tømning af haveaffald, da ordningen holder vinterpause. Der åbnes op for bestillinger igen pr. 22/2-2027. Grønt haveaffald i vinterperioden kan afleveres på genbrugspladsen. Genbrugsplads: Større mængder affald, byggeaffald og materialer, der ikke hører til i foreningens containere eller storskraldsrum, skal afleveres på genbrugspladsen. Undgå rotter og fugle: Overfyldte containere og åbne låg giver adgang for rotter og fugle. Sørg derfor altid for, at låget kan lukkes helt. Gebyr og opkrævning: Det er ikke tilladt at efterlade affald uden for containerne. Der pålægges et gebyr fastsat i det gældende prisblad for bortskaffelse af ureglementeret affald henstillet uden for affaldscontainere eller storskraldsrum.",
       "source": {
         "file": "affald-storskrald/index.html",
         "url": "/affald-storskrald/"
@@ -581,13 +581,19 @@
       "category": "affald",
       "keywords": [
         "148",
+        "22/2-2027",
         "affald",
+        "bestilling af haveaffald",
         "brik",
         "bruger",
         "farligt affald",
         "gebyr",
         "genbrugsplads",
+        "grønt affald",
+        "haveaffald",
+        "havebeholder",
         "haven",
+        "havesæson",
         "kældernedgangen",
         "ligger",
         "mellem",
@@ -604,7 +610,9 @@
         "storskrald",
         "storskraldsrum",
         "storskraldsrummet",
+        "tømning af haveaffald",
         "vigerslevvej",
+        "vinterpause",
         "åbnes"
       ],
       "topic": "waste"
