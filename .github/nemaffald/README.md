@@ -47,10 +47,10 @@ For at forhindre fejlbestillinger hos kommunen arbejder projektet med en streng 
 
 Københavns Kommune holder lukket for haveaffaldsbestillinger for etageejendomme i vintermånederne:
 - Havesæsonen løber fra marts til november hvert år.
-- Der åbnes op for bestillinger igen pr. **22/2-2027**.
-- Systemet detekterer automatisk denne sæsonpause:
+- Bestillinger holder vinterpause fra slutningen af november (når næste tømningsfredag falder i december) og åbner normalt igen omkring **22/2** hvert år.
+- Systemet detekterer automatisk denne årlige sæsonpause:
   - Ugentlige GitHub Actions kørte på fredagsplan (`cron: 0 4 * * 5`) logger den officielle kommunale meddelelse og afslutter sikkert uden fejl eller overflødige browserkørsler.
-  - Skriptet `weekly-order.js` håndterer pausen både via kalenderregel og on-page detektion på NemAffalds portal.
+  - Skriptet `weekly-order.js` håndterer pausen både via årlig kalenderregel (`seasonStartMonth`, `seasonEndMonth`, `reopenMonth`, `reopenDay`) og on-page detektion på NemAffalds portal.
   - Ved behov for tvungen afvikling kan parameteren `--force-season` eller workflow-inputtet `force_season: true` benyttes.
 
 ---

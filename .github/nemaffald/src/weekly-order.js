@@ -85,38 +85,44 @@ function nextFridayDate(now = new Date()) {
   };
 }
 
+function getSeasonNotice(settings, date = new Date()) {
+  const season = settings.weekly?.season || {};
+  const today = copenhagenDateParts(date);
+  const endMonth = season.seasonEndMonth ?? 11;
+  const reopenMonth = season.reopenMonth ?? 2;
+  const reopenDay = season.reopenDay ?? 22;
+  const reopenYear = today.month >= endMonth ? today.year + 1 : today.year;
+  const baseNotice = season.notice || 'Haveaffald - Bestilling: Det er ikke længere muligt at bestille tømning af haveaffald (etageejendomme). Havesæsonen løber fra marts til november hvert år.';
+  return `${baseNotice} (Forventet genåbning: ${reopenDay}/${reopenMonth}-${reopenYear})`;
+}
+
 function checkSeasonStatus(settings, date = new Date()) {
   const season = settings.weekly?.season || {};
-  const nextOpeningIso = season.nextOpeningDate || '2027-02-22';
-  const notice = season.notice || 'Haveaffald - Bestilling: Det er ikke længere muligt at bestille tømning af haveaffald (etageejendomme). Havesæsonen løber fra marts til november hvert år. Der åbnes op for bestillinger igen pr. 22/2-2027.';
-
-  const today = copenhagenDateParts(date);
-  const todayIso = `${today.year}-${String(today.month).padStart(2, '0')}-${String(today.day).padStart(2, '0')}`;
-
-  if (todayIso < nextOpeningIso) {
-    return {
-      closed: true,
-      reason: 'before_next_opening_date',
-      nextOpeningDate: nextOpeningIso,
-      notice
-    };
-  }
-
   const startMonth = season.seasonStartMonth ?? 3;
   const endMonth = season.seasonEndMonth ?? 11;
-  const requested = nextFridayDate(date);
+  const reopenMonth = season.reopenMonth ?? 2;
+  const reopenDay = season.reopenDay ?? 22;
 
-  // Immediately after nextOpeningDate (e.g. 22/2-2027..28/2-2027), ordering is open even though it is still February.
-  const openingYearMonth = nextOpeningIso.slice(0, 7);
-  const todayYearMonth = todayIso.slice(0, 7);
-  if (todayYearMonth === openingYearMonth && todayIso >= nextOpeningIso) {
+  const today = copenhagenDateParts(date);
+  const requested = nextFridayDate(date);
+  const reopenYear = today.month >= endMonth ? today.year + 1 : today.year;
+  const notice = getSeasonNotice(settings, date);
+
+  if (today.month === reopenMonth && today.day >= reopenDay) {
     return { closed: false, notice };
   }
 
-  if (today.month === 12 || today.month === 1 || (today.month < startMonth && requested.month < startMonth) || today.month > endMonth) {
+  if (
+    today.month > endMonth ||
+    today.month < reopenMonth ||
+    (today.month === reopenMonth && today.day < reopenDay && requested.month < startMonth) ||
+    requested.month > endMonth ||
+    requested.month < startMonth
+  ) {
     return {
       closed: true,
-      reason: 'off_season_month',
+      reason: 'off_season',
+      expectedReopenDate: `${reopenYear}-${String(reopenMonth).padStart(2, '0')}-${String(reopenDay).padStart(2, '0')}`,
       notice
     };
   }
@@ -383,7 +389,7 @@ async function navigateToOrderForm(page, settings, requestedDate, isTest) {
       overviewBody.includes('havesæsonen løber fra marts til november')) {
     return {
       seasonClosed: true,
-      notice: settings.weekly?.season?.notice || 'Haveaffald - Bestilling: Det er ikke længere muligt at bestille tømning af haveaffald (etageejendomme). Havesæsonen løber fra marts til november hvert år. Der åbnes op for bestillinger igen pr. 22/2-2027.',
+      notice: getSeasonNotice(settings),
       authResult,
       activeOrders: active.activeOrders
     };
@@ -403,7 +409,7 @@ async function navigateToOrderForm(page, settings, requestedDate, isTest) {
   if (!haveaffaldFound) {
     return {
       seasonClosed: true,
-      notice: settings.weekly?.season?.notice || 'Haveaffald - Bestilling: Det er ikke længere muligt at bestille tømning af haveaffald (etageejendomme). Havesæsonen løber fra marts til november hvert år. Der åbnes op for bestillinger igen pr. 22/2-2027.',
+      notice: getSeasonNotice(settings),
       authResult,
       activeOrders: active.activeOrders
     };
@@ -417,7 +423,7 @@ async function navigateToOrderForm(page, settings, requestedDate, isTest) {
       actionBody.includes('havesæsonen løber fra marts til november')) {
     return {
       seasonClosed: true,
-      notice: settings.weekly?.season?.notice || 'Haveaffald - Bestilling: Det er ikke længere muligt at bestille tømning af haveaffald (etageejendomme). Havesæsonen løber fra marts til november hvert år. Der åbnes op for bestillinger igen pr. 22/2-2027.',
+      notice: getSeasonNotice(settings),
       authResult,
       activeOrders: active.activeOrders
     };
@@ -431,7 +437,7 @@ async function navigateToOrderForm(page, settings, requestedDate, isTest) {
       body.includes('havesæsonen løber fra marts til november')) {
     return {
       seasonClosed: true,
-      notice: settings.weekly?.season?.notice || 'Haveaffald - Bestilling: Det er ikke længere muligt at bestille tømning af haveaffald (etageejendomme). Havesæsonen løber fra marts til november hvert år. Der åbnes op for bestillinger igen pr. 22/2-2027.',
+      notice: getSeasonNotice(settings),
       authResult,
       activeOrders: active.activeOrders
     };

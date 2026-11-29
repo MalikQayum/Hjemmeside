@@ -393,7 +393,16 @@
     }
     const q = normalize(question);
     if (/haveaffald|havesaeson|havebeholder|gront affald/.test(q)) {
-      return "Det er ikke længere muligt at bestille tømning af haveaffald (etageejendomme). Havesæsonen løber fra marts til november hvert år, og der åbnes op for bestillinger igen pr. 22/2-2027. Grønt haveaffald i vinterperioden kan afleveres på genbrugspladsen.";
+      const now = new Date();
+      const month = now.getMonth() + 1;
+      const day = now.getDate();
+      const year = now.getFullYear();
+      const inWinterPause = month === 12 || month === 1 || (month === 2 && day < 22) || (month === 11 && day >= 24);
+      const reopenYear = month >= 11 ? year + 1 : year;
+      if (inWinterPause) {
+        return `Havesæsonen for haveaffald (etageejendomme) løber fra marts til november hvert år. Ordningen holder i øjeblikket vinterpause, og bestilling af tømning åbner normalt igen omkring 22/2-${reopenYear}. Grønt haveaffald i vinterperioden kan afleveres på genbrugspladsen.`;
+      }
+      return "Havesæsonen for haveaffald (etageejendomme) løber fra marts til november hvert år, og bestilling åbner normalt fra 22. februar. Uden for sæsonen kan grønt haveaffald afleveres på genbrugspladsen.";
     }
     if (/cykelkaelder|cykelrum|cykler|cykel|knallert/.test(q)) {
       return "Cykelkældrene er en del af ejerforeningens fællesarealer (fællesejendom), som tilhører ejerforeningen – det vil sige alle lejlighedsejerne i fællesskab jf. vedtægterne § 1, stk. 2 og § 26. Cykler, knallerter og barnevogne må ifølge husordenens punkt 4 kun stilles i de dertil indrettede rum eller cykelstativer.";

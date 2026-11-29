@@ -67,7 +67,7 @@ const tests = [
   ["parkering", doc => doc.topic === "overview", "Du kan skrive dig på ventelisten"],
   ["hvordan kommer jeg på ventelisten", doc => doc.topic === "waitlist", "kontaktformularen"],
   ["nogen holder på min plads", doc => doc.topic === "enforcement", "DinParkering"],
-  ["hvornår kan man bestille haveaffald", doc => doc.category === "affald" || doc.topic === "waste", "22/2-2027"]
+  ["hvornår kan man bestille haveaffald", doc => doc.category === "affald" || doc.topic === "waste", "marts til november"]
 ];
 
 for (const [question, expectedDocument, expectedAnswer] of tests) {

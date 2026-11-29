@@ -81,7 +81,7 @@ DOMAIN_SCENARIO_KEYWORDS: list[tuple[str, list[str]]] = [
         r"haveaffald|havesæson|havebeholder|grønt affald",
         [
             "haveaffald", "havesæson", "havebeholder", "grønt affald",
-            "bestilling af haveaffald", "tømning af haveaffald", "22/2-2027", "vinterpause",
+            "bestilling af haveaffald", "tømning af haveaffald", "marts til november", "vinterpause",
         ],
     ),
 ]
@@ -567,7 +567,7 @@ def chunks_with_metadata(rel: str, text: str, size: int, overlap: int) -> list[d
             result.append({
                 "title": "Affald og storskrald - skralderum, storskraldsrum og miljøskab",
                 "content": waste,
-                "keywords": ["affald", "storskrald", "skralderum", "storskraldsrum", "miljøskab", "sortering", "genbrugsplads", "farligt affald", "rotter", "gebyr", "haveaffald", "havesæson", "havebeholder", "22/2-2027", "vinterpause"],
+                "keywords": ["affald", "storskrald", "skralderum", "storskraldsrum", "miljøskab", "sortering", "genbrugsplads", "farligt affald", "rotter", "gebyr", "haveaffald", "havesæson", "havebeholder", "vinterpause"],
                 "topic": "waste",
             })
         if cleaning:

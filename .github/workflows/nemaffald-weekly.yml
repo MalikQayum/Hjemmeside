@@ -68,23 +68,35 @@ jobs:
               const fs = require("fs");
               const settings = JSON.parse(fs.readFileSync(".github/nemaffald/config/settings.github.json", "utf8"));
               const season = settings.weekly?.season || {};
-              const reopenDate = season.nextOpeningDate || "2027-02-22";
               const startMonth = season.seasonStartMonth ?? 3;
               const endMonth = season.seasonEndMonth ?? 11;
+              const reopenMonth = season.reopenMonth ?? 2;
+              const reopenDay = season.reopenDay ?? 22;
               const now = new Date();
               const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(now);
               const v = Object.fromEntries(parts.map(p => [p.type, p.value]));
-              const cph = `${v.year}-${v.month}-${v.day}`;
+              const year = Number(v.year);
               const month = Number(v.month);
-              const d = new Date(Date.UTC(Number(v.year), month - 1, Number(v.day)));
+              const day = Number(v.day);
+              const d = new Date(Date.UTC(year, month - 1, day));
               const daysUntilFriday = (5 - d.getUTCDay() + 7) % 7;
               d.setUTCDate(d.getUTCDate() + (daysUntilFriday === 0 ? 7 : daysUntilFriday));
               const nextFridayMonth = d.getUTCMonth() + 1;
-              const inOpeningMonth = cph.slice(0, 7) === reopenDate.slice(0, 7) && cph >= reopenDate;
-              const isClosed = cph < reopenDate || (!inOpeningMonth && (month === 12 || month === 1 || (month < startMonth && nextFridayMonth < startMonth) || month > endMonth));
+              const isOpenReopenWindow = month === reopenMonth && day >= reopenDay;
+              const isClosed = !isOpenReopenWindow && (
+                month > endMonth ||
+                month < reopenMonth ||
+                (month === reopenMonth && day < reopenDay && nextFridayMonth < startMonth) ||
+                nextFridayMonth > endMonth ||
+                nextFridayMonth < startMonth
+              );
+              const reopenYear = month >= endMonth ? year + 1 : year;
+              const reopenLabel = `${reopenDay}/${reopenMonth}-${reopenYear}`;
               console.log("season_closed=" + isClosed);
+              console.log("reopen_label=" + reopenLabel);
               if (isClosed) {
-                console.log("notice=" + (season.notice || "Haveaffald - Bestilling: Det er ikke længere muligt at bestille tømning af haveaffald (etageejendomme). Havesæsonen løber fra marts til november hvert år. Der åbnes op for bestillinger igen pr. 22/2-2027."));
+                const base = season.notice || "Haveaffald - Bestilling: Det er ikke længere muligt at bestille tømning af haveaffald (etageejendomme). Havesæsonen løber fra marts til november hvert år.";
+                console.log("notice=" + base + " (Forventet genåbning: " + reopenLabel + ")");
               }
             ' >> "$GITHUB_OUTPUT"
           fi
@@ -93,11 +105,12 @@ jobs:
         if: steps.season-check.outputs.season_closed == 'true'
         shell: bash
         run: |
+          REOPEN="${{ steps.season-check.outputs.reopen_label }}"
           echo "### Haveaffald - Bestilling: Sæsonpause aktiv" >> "$GITHUB_STEP_SUMMARY"
           echo "Det er ikke længere muligt at bestille tømning af haveaffald (etageejendomme). Havesæsonen løber fra marts til november hvert år." >> "$GITHUB_STEP_SUMMARY"
-          echo "Der åbnes op for bestillinger igen pr. 22/2-2027." >> "$GITHUB_STEP_SUMMARY"
+          echo "Bestillinger forventes at åbne igen omkring ${REOPEN}." >> "$GITHUB_STEP_SUMMARY"
           echo "Ugentlig bestilling er sat på pause i vintersæsonen. Kørslen afsluttes sikkert uden fejl." >> "$GITHUB_STEP_SUMMARY"
-          echo "Haveaffald sæsonpause aktiv indtil 22/2-2027. Ingen bestilling forsøgt; ingen fejl."
+          echo "Haveaffald sæsonpause aktiv indtil ca. ${REOPEN}. Ingen bestilling forsøgt; ingen fejl."
 
       - name: Install npm dependencies
         if: steps.season-check.outputs.season_closed != 'true'
