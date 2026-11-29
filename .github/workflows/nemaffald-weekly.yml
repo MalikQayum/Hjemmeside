@@ -17,6 +17,11 @@ on:
         options:
           - test
           - production
+      force_season:
+        description: "Gennemtving kørsel trods vintersæsonpause (marts-november)"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   actions: read
@@ -36,6 +41,7 @@ jobs:
       TZ: Europe/Copenhagen
       DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
       NEMAFFALD_ENABLE_SUBMISSION: ${{ vars.NEMAFFALD_ENABLE_SUBMISSION }}
+      NEMAFFALD_FORCE_SEASON: ${{ inputs.force_season == true && 'true' || 'false' }}
 
     steps:
       - name: Check out repository
@@ -47,15 +53,77 @@ jobs:
           node-version: 24
           package-manager-cache: false
 
+      - name: Check Haveaffald season schedule
+        id: season-check
+        shell: bash
+        run: |
+          FORCE="${{ inputs.force_season == true }}"
+          if [[ "$FORCE" == "true" ]]; then
+            echo "season_closed=false" >> "$GITHUB_OUTPUT"
+            echo "force_season=true" >> "$GITHUB_OUTPUT"
+            echo "Force season requested via workflow_dispatch. Proceeding regardless of calendar window."
+          else
+            echo "force_season=false" >> "$GITHUB_OUTPUT"
+            node -e '
+              const fs = require("fs");
+              const settings = JSON.parse(fs.readFileSync(".github/nemaffald/config/settings.github.json", "utf8"));
+              const season = settings.weekly?.season || {};
+              const startMonth = season.seasonStartMonth ?? 3;
+              const endMonth = season.seasonEndMonth ?? 11;
+              const reopenMonth = season.reopenMonth ?? 2;
+              const reopenDay = season.reopenDay ?? 22;
+              const now = new Date();
+              const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(now);
+              const v = Object.fromEntries(parts.map(p => [p.type, p.value]));
+              const year = Number(v.year);
+              const month = Number(v.month);
+              const day = Number(v.day);
+              const d = new Date(Date.UTC(year, month - 1, day));
+              const daysUntilFriday = (5 - d.getUTCDay() + 7) % 7;
+              d.setUTCDate(d.getUTCDate() + (daysUntilFriday === 0 ? 7 : daysUntilFriday));
+              const nextFridayMonth = d.getUTCMonth() + 1;
+              const isOpenReopenWindow = month === reopenMonth && day >= reopenDay;
+              const isClosed = !isOpenReopenWindow && (
+                month > endMonth ||
+                month < reopenMonth ||
+                (month === reopenMonth && day < reopenDay && nextFridayMonth < startMonth) ||
+                nextFridayMonth > endMonth ||
+                nextFridayMonth < startMonth
+              );
+              const reopenYear = month >= endMonth ? year + 1 : year;
+              const reopenLabel = `${reopenDay}/${reopenMonth}-${reopenYear}`;
+              console.log("season_closed=" + isClosed);
+              console.log("reopen_label=" + reopenLabel);
+              if (isClosed) {
+                const base = season.notice || "Haveaffald - Bestilling: Det er ikke længere muligt at bestille tømning af haveaffald (etageejendomme). Havesæsonen løber fra marts til november hvert år.";
+                console.log("notice=" + base + " (Forventet genåbning: " + reopenLabel + ")");
+              }
+            ' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Haveaffald seasonal pause notice
+        if: steps.season-check.outputs.season_closed == 'true'
+        shell: bash
+        run: |
+          REOPEN="${{ steps.season-check.outputs.reopen_label }}"
+          echo "### Haveaffald - Bestilling: Sæsonpause aktiv" >> "$GITHUB_STEP_SUMMARY"
+          echo "Det er ikke længere muligt at bestille tømning af haveaffald (etageejendomme). Havesæsonen løber fra marts til november hvert år." >> "$GITHUB_STEP_SUMMARY"
+          echo "Bestillinger forventes at åbne igen omkring ${REOPEN}." >> "$GITHUB_STEP_SUMMARY"
+          echo "Ugentlig bestilling er sat på pause i vintersæsonen. Kørslen afsluttes sikkert uden fejl." >> "$GITHUB_STEP_SUMMARY"
+          echo "Haveaffald sæsonpause aktiv indtil ca. ${REOPEN}. Ingen bestilling forsøgt; ingen fejl."
+
       - name: Install npm dependencies
+        if: steps.season-check.outputs.season_closed != 'true'
         working-directory: .github/nemaffald
         run: npm ci
 
       - name: Install Playwright Chromium and Linux dependencies
+        if: steps.season-check.outputs.season_closed != 'true'
         working-directory: .github/nemaffald
         run: npx playwright install --with-deps chromium
 
       - name: Restore previous non-sensitive workflow state
+        if: steps.season-check.outputs.season_closed != 'true'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -99,18 +167,19 @@ jobs:
           fi
 
       - name: Prepare settings and private contact profile
+        if: steps.season-check.outputs.season_closed != 'true'
         working-directory: .github/nemaffald
         env:
           NEMAFFALD_CONTACT_JSON: ${{ secrets.NEMAFFALD_CONTACT_JSON }}
         run: node scripts/prepare-github-config.js
 
       - name: Run safe hosted test (no order submission)
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'test'
+        if: steps.season-check.outputs.season_closed != 'true' && github.event_name == 'workflow_dispatch' && inputs.mode == 'test'
         working-directory: .github/nemaffald
         run: npm run weekly:test
 
       - name: Require explicit live-order opt-in
-        if: github.event_name == 'schedule' || inputs.mode == 'production'
+        if: steps.season-check.outputs.season_closed != 'true' && (github.event_name == 'schedule' || inputs.mode == 'production')
         shell: bash
         run: |
           if [[ "$NEMAFFALD_ENABLE_SUBMISSION" != "true" ]]; then
@@ -119,12 +188,12 @@ jobs:
           fi
 
       - name: Run weekly production order
-        if: github.event_name == 'schedule' || inputs.mode == 'production'
+        if: steps.season-check.outputs.season_closed != 'true' && (github.event_name == 'schedule' || inputs.mode == 'production')
         working-directory: .github/nemaffald
         run: npm run weekly
 
       - name: Persist readiness and duplicate-protection state
-        if: always()
+        if: always() && steps.season-check.outputs.season_closed != 'true'
         uses: actions/upload-artifact@v7
         with:
           name: nemaffald-state

@@ -87,7 +87,8 @@
       label: "Affald & storskrald",
       questions: [
         "Hvor ligger skralderum og storskraldsrum?",
-        "Hvor finder jeg miljøskabet til farligt affald?"
+        "Hvor finder jeg miljøskabet til farligt affald?",
+        "Hvornår kan der bestilles haveaffald?"
       ]
     },
     {
@@ -151,7 +152,7 @@
     noeglebrik: ["noeglebrik", "noeglebrikker", "adgang", "adgangsbrik", "nøglekort"],
     kaelderrum: ["kaelderrum", "kaelder", "leje", "opbevaring"],
     kontakt: ["bestyrelse", "email", "telefon", "deas"],
-    affald: ["storskrald", "skralderum", "storskraldsrum", "miljøskab", "genbrugsplads", "sortering", "rengøring", "hebsoe", "rotter"],
+    affald: ["storskrald", "skralderum", "storskraldsrum", "miljøskab", "genbrugsplads", "sortering", "rengøring", "hebsoe", "rotter", "haveaffald", "havesæson", "havebeholder", "grønt affald"],
     generalforsamling: ["gf", "xgf", "referat", "referater", "indkaldelse", "dagsorden", "regnskab", "årsregnskab", "budget", "driftsbudget", "prisblad", "takster"],
     airbnb: ["udlejning", "korttidsudlejning", "fremleje", "udlejningsblanket", "navneskilte"],
     vvs: ["vvs", "rør", "vandrør", "afløb", "faldstamme", "faldstammer", "stigerør", "stigstreng", "stigstrenge", "forgrening", "forgreninger", "rørforgrening", "rørforgreninger", "vandhane", "blandingsbatteri", "armatur", "sanitet", "toilet", "cisterne", "håndvask", "vask", "bruser", "radiator", "afspærringshane"],
@@ -184,7 +185,8 @@
     { id: "cykelkaelder_ejerskab", terms: ["hvem ejer cykelkælderen", "cykelkælderen", "cykelkælder", "fællesejendom"], category: "vedtaegter", section: 26 },
     { id: "parkering", terms: ["parkering", "parkeringsplads", "parkeringspladser", "p-plads", "venteliste", "dinparkering", "parkeringskontrol", "pladsnummer", "uvedkommende", "holder på min plads", "forkert parkeret"], category: "parkering" },
     { id: "vedtaegter", terms: ["vedtægter", "vedtægt"], category: "vedtaegter" },
-    { id: "affald", terms: ["affald", "storskrald", "skralderum", "storskraldsrum", "miljøskab", "genbrugsplads", "affaldssortering", "farligt affald", "hebsoe", "rengøring"], category: "affald" },
+    { id: "haveaffald", terms: ["haveaffald", "havesæson", "havebeholder", "grønt affald", "tømning af haveaffald", "bestilling af haveaffald", "bestille haveaffald"], category: "affald" },
+    { id: "affald", terms: ["affald", "storskrald", "skralderum", "storskraldsrum", "miljøskab", "genbrugsplads", "affaldssortering", "farligt affald", "hebsoe", "rengøring", "haveaffald", "havesæson"], category: "affald" },
     { id: "generalforsamling", terms: ["generalforsamling", "generalforsamlingen", "referat", "referater", "gf", "xgf", "indkaldelse", "dagsorden", "regnskab", "årsregnskab", "budget", "driftsbudget", "prisblad"], category: "generalforsamling" },
     { id: "udlejning", terms: ["udlejning", "udleje", "airbnb", "korttidsudlejning", "fremleje", "udlejningsblanket", "navneskilte"], category: "udlejning" },
     {
@@ -276,10 +278,10 @@
       if (doc.topic === "enforcement" && /holder|uvedkommende|pladsnummer|forkert parkeret|dinparkering/.test(q)) score += 30;
       else if (doc.topic === "waitlist" && /venteliste|skrevet op|ledig plads/.test(q)) score += 30;
       else if (doc.topic === "overview") score += 8;
-    } else if (intent?.id === "affald") {
+    } else if (intent?.id === "affald" || intent?.id === "haveaffald") {
       const q = normalize(query);
       if (doc.topic === "cleaning" && /rengoring|hebsoe|opgang|graesslaaning|vicevaert|ejendomsservice/.test(q)) score += 32;
-      else if (doc.topic === "waste") score += 12;
+      else if (doc.topic === "waste") score += 18;
     } else if (intent?.id === "generalforsamling") {
       const q = normalize(query);
       if (doc.topic === "finance" && /referat|regnskab|budget|prisblad|gebyr|takst|gf|xgf/.test(q)) score += 24;
@@ -390,6 +392,18 @@
       }
     }
     const q = normalize(question);
+    if (/haveaffald|havesaeson|havebeholder|gront affald/.test(q)) {
+      const now = new Date();
+      const month = now.getMonth() + 1;
+      const day = now.getDate();
+      const year = now.getFullYear();
+      const inWinterPause = month === 12 || month === 1 || (month === 2 && day < 22) || (month === 11 && day >= 24);
+      const reopenYear = month >= 11 ? year + 1 : year;
+      if (inWinterPause) {
+        return `Havesæsonen for haveaffald (etageejendomme) løber fra marts til november hvert år. Ordningen holder i øjeblikket vinterpause, og bestilling af tømning åbner normalt igen omkring 22/2-${reopenYear}. Grønt haveaffald i vinterperioden kan afleveres på genbrugspladsen.`;
+      }
+      return "Havesæsonen for haveaffald (etageejendomme) løber fra marts til november hvert år, og bestilling åbner normalt fra 22. februar. Uden for sæsonen kan grønt haveaffald afleveres på genbrugspladsen.";
+    }
     if (/cykelkaelder|cykelrum|cykler|cykel|knallert/.test(q)) {
       return "Cykelkældrene er en del af ejerforeningens fællesarealer (fællesejendom), som tilhører ejerforeningen – det vil sige alle lejlighedsejerne i fællesskab jf. vedtægterne § 1, stk. 2 og § 26. Cykler, knallerter og barnevogne må ifølge husordenens punkt 4 kun stilles i de dertil indrettede rum eller cykelstativer.";
     }

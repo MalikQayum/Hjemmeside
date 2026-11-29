@@ -20,6 +20,13 @@
     "dateOffsetDays": 7,
     "message": "",
     "expectedBasketItemCount": 1,
-    "skipRequestedDates": []
+    "skipRequestedDates": [],
+    "season": {
+      "seasonStartMonth": 3,
+      "seasonEndMonth": 11,
+      "reopenMonth": 2,
+      "reopenDay": 22,
+      "notice": "Haveaffald - Bestilling: Det er ikke længere muligt at bestille tømning af haveaffald (etageejendomme). Havesæsonen løber fra marts til november hvert år og åbner normalt igen omkring 22/2."
+    }
   }
 }

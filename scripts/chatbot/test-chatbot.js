@@ -66,7 +66,8 @@ const tests = [
   ["hvad med nattero", doc => doc.section === 7, "Der står ikke et bestemt klokkeslæt"],
   ["parkering", doc => doc.topic === "overview", "Du kan skrive dig på ventelisten"],
   ["hvordan kommer jeg på ventelisten", doc => doc.topic === "waitlist", "kontaktformularen"],
-  ["nogen holder på min plads", doc => doc.topic === "enforcement", "DinParkering"]
+  ["nogen holder på min plads", doc => doc.topic === "enforcement", "DinParkering"],
+  ["hvornår kan man bestille haveaffald", doc => doc.category === "affald" || doc.topic === "waste", "marts til november"]
 ];
 
 for (const [question, expectedDocument, expectedAnswer] of tests) {

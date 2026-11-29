@@ -25,6 +25,7 @@ Modulerne er bygget med **Playwright** og arbejder sammen om at navigere, valide
 
 Når workflowet kører, gennemløbes følgende sekvens:
 
+0. **Sæsonkontrol (`weekly-order.js`):** Tjekker først om havesæsonen (marts–november hvert år; genåbner normalt omkring 22. februar) er aktiv. Under vinterpause afsluttes kørslen sikkert uden fejl (`skipped_season_closed`). Hvis NemAffald-portalen under navigation melder lukket sæson, afsluttes ligeledes sikkert.
 1. **`browser.js`** starter headless Chromium og åbner NemAffald.
 2. **`inspect-route.js`** slår ejendommens adresse op og kontrollerer tilgængelige afhentningsdage.
 3. **`inspect-orders.js`** tjekker for eksisterende reservationer for at undgå dubletter.

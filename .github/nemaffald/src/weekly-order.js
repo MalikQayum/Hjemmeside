@@ -18,6 +18,7 @@ const contactPath = path.join(projectRoot, 'config', 'contact.json');
 const TIMEZONE = 'Europe/Copenhagen';
 const testMode = process.argv.includes('--test');
 const scheduledMode = process.argv.includes('--scheduled');
+const forceSeason = process.argv.includes('--force-season') || process.env.NEMAFFALD_FORCE_SEASON === 'true';
 
 if (!testMode && !scheduledMode) {
   console.error('Choose either --test or --scheduled.');
@@ -82,6 +83,51 @@ function nextFridayDate(now = new Date()) {
     year, month, day,
     iso: `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
   };
+}
+
+function getSeasonNotice(settings, date = new Date()) {
+  const season = settings.weekly?.season || {};
+  const today = copenhagenDateParts(date);
+  const endMonth = season.seasonEndMonth ?? 11;
+  const reopenMonth = season.reopenMonth ?? 2;
+  const reopenDay = season.reopenDay ?? 22;
+  const reopenYear = today.month >= endMonth ? today.year + 1 : today.year;
+  const baseNotice = season.notice || 'Haveaffald - Bestilling: Det er ikke længere muligt at bestille tømning af haveaffald (etageejendomme). Havesæsonen løber fra marts til november hvert år.';
+  return `${baseNotice} (Forventet genåbning: ${reopenDay}/${reopenMonth}-${reopenYear})`;
+}
+
+function checkSeasonStatus(settings, date = new Date()) {
+  const season = settings.weekly?.season || {};
+  const startMonth = season.seasonStartMonth ?? 3;
+  const endMonth = season.seasonEndMonth ?? 11;
+  const reopenMonth = season.reopenMonth ?? 2;
+  const reopenDay = season.reopenDay ?? 22;
+
+  const today = copenhagenDateParts(date);
+  const requested = nextFridayDate(date);
+  const reopenYear = today.month >= endMonth ? today.year + 1 : today.year;
+  const notice = getSeasonNotice(settings, date);
+
+  if (today.month === reopenMonth && today.day >= reopenDay) {
+    return { closed: false, notice };
+  }
+
+  if (
+    today.month > endMonth ||
+    today.month < reopenMonth ||
+    (today.month === reopenMonth && today.day < reopenDay && requested.month < startMonth) ||
+    requested.month > endMonth ||
+    requested.month < startMonth
+  ) {
+    return {
+      closed: true,
+      reason: 'off_season',
+      expectedReopenDate: `${reopenYear}-${String(reopenMonth).padStart(2, '0')}-${String(reopenDay).padStart(2, '0')}`,
+      notice
+    };
+  }
+
+  return { closed: false, notice };
 }
 
 function formatDate(date) {
@@ -337,12 +383,65 @@ async function navigateToOrderForm(page, settings, requestedDate, isTest) {
   if (active.duplicate && !isTest) return { duplicate: true, activeOrders: active.activeOrders, authResult };
 
   await checkBasketBadge(page);
+
+  const overviewBody = normalize(await page.locator('body').innerText().catch(() => ''));
+  if (overviewBody.includes('ikke længere muligt at bestille tømning af haveaffald') ||
+      overviewBody.includes('havesæsonen løber fra marts til november')) {
+    return {
+      seasonClosed: true,
+      notice: getSeasonNotice(settings),
+      authResult,
+      activeOrders: active.activeOrders
+    };
+  }
+
+  const fractionLinks = page.locator('a.fractionTile');
+  const fractionCount = await fractionLinks.count();
+  let haveaffaldFound = false;
+  for (let i = 0; i < fractionCount; i += 1) {
+    const text = normalize(await fractionLinks.nth(i).innerText().catch(() => ''));
+    if (text.includes('haveaffald')) {
+      haveaffaldFound = true;
+      break;
+    }
+  }
+
+  if (!haveaffaldFound) {
+    return {
+      seasonClosed: true,
+      notice: getSeasonNotice(settings),
+      authResult,
+      activeOrders: active.activeOrders
+    };
+  }
+
   await clickExactLink(page, 'a.fractionTile', 'HAVEAFFALD');
   await waitForPath(page, ['/Action'], 30000);
+
+  const actionBody = normalize(await page.locator('body').innerText().catch(() => ''));
+  if (actionBody.includes('ikke længere muligt at bestille tømning af haveaffald') ||
+      actionBody.includes('havesæsonen løber fra marts til november')) {
+    return {
+      seasonClosed: true,
+      notice: getSeasonNotice(settings),
+      authResult,
+      activeOrders: active.activeOrders
+    };
+  }
+
   await clickExactLink(page, 'a.serviceTile', 'TØMNING AF MATERIEL');
   await waitForPath(page, ['/Site/SelectServiceSite'], 30000);
 
   const body = normalize(await page.locator('body').innerText());
+  if (body.includes('ikke længere muligt at bestille tømning af haveaffald') ||
+      body.includes('havesæsonen løber fra marts til november')) {
+    return {
+      seasonClosed: true,
+      notice: getSeasonNotice(settings),
+      authResult,
+      activeOrders: active.activeOrders
+    };
+  }
   if (!body.includes(normalize(order.expectedHeading || 'Haveaffald - Tømning af materiel'))) throw new Error('The order form heading does not match the configured Haveaffald service.');
   if (!body.includes(normalize(order.expectedSite || 'VIGERSLEVVEJ 148'))) throw new Error('The order form does not show VIGERSLEVVEJ 148.');
   const dateInput = page.locator('#datepicker');
@@ -433,6 +532,24 @@ async function main() {
   const weekly = settings.weekly || {};
   if ((weekly.timezone || TIMEZONE) !== TIMEZONE) throw new Error(`Weekly timezone must be ${TIMEZONE}.`);
   if ((weekly.scheduleDay || 'Friday') !== 'Friday' || (weekly.scheduleTime || '04:00') !== '04:00') throw new Error('This build is configured for Fridays at 04:00 Europe/Copenhagen.');
+
+  const seasonStatus = checkSeasonStatus(settings);
+  if (seasonStatus.closed && !forceSeason) {
+    console.log('\n============================================================');
+    console.log('HAVEAFFALD - SÆSONPAUSE');
+    console.log(seasonStatus.notice);
+    console.log('Ingen bestilling foretages, da ordningen er vinterlukket.');
+    console.log('============================================================\n');
+    const log = await writeRunLog({
+      status: 'skipped_season_closed',
+      checkedAt: new Date().toISOString(),
+      reason: seasonStatus.reason,
+      notice: seasonStatus.notice
+    });
+    console.log(`Run log: ${path.relative(projectRoot, log)}`);
+    return;
+  }
+
   if (scheduledMode && process.env.CI === 'true' && process.env.NEMAFFALD_ENABLE_SUBMISSION !== 'true') {
     throw new Error('GitHub live ordering is disabled. Set the repository variable NEMAFFALD_ENABLE_SUBMISSION to true only after the hosted test succeeds and the Windows task has been disabled. No order was submitted.');
   }
@@ -470,6 +587,19 @@ async function main() {
   if (routePath(page) !== '/') throw new Error(`Expected front page at start; found ${routePath(page)}.`);
 
   const route = await navigateToOrderForm(page, settings, requestedDate, testMode);
+  if (route.seasonClosed) {
+    const log = await writeRunLog({
+      status: 'skipped_season_closed',
+      requestedDate: requestedDate.iso,
+      notice: route.notice
+    });
+    console.log('\n============================================================');
+    console.log('HAVEAFFALD SÆSONPAUSE (portalbekræftet):');
+    console.log(route.notice);
+    console.log('============================================================\n');
+    console.log(`Run log: ${path.relative(projectRoot, log)}`);
+    return;
+  }
   if (route.duplicate && !testMode) {
     const log = await writeRunLog({ status: 'skipped_existing_active_order', requestedDate: requestedDate.iso, matchingActiveOrders: route.activeOrders.length });
     console.log(`An existing Haveaffald order already requests ${requestedDate.iso}. Skipped to avoid a duplicate. Log: ${log}`);

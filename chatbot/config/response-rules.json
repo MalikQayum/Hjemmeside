@@ -282,15 +282,6 @@
       "approved_at": "2026-11-25T07:00:45.551Z"
     },
     {
-      "question": "Hvor skal jeg stille mit storskrald?",
-      "document_id": "f8073092ba984c45",
-      "source_file": "affald-storskrald/index.html",
-      "source_url": "/affald-storskrald/",
-      "answer_word_count": 43,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-25T07:00:45.551Z"
-    },
-    {
       "question": "Hvad gør jeg, hvis jeg har mistet min nøglebrik?",
       "document_id": "564eb2bb69dae7ff",
       "source_file": "noegler/index.html",
@@ -426,15 +417,6 @@
       "approved_at": "2026-11-26T16:49:34.896Z"
     },
     {
-      "question": "Hvordan fungerer affaldssortering, og hvor finder jeg miljøskabet?",
-      "document_id": "f8073092ba984c45",
-      "source_file": "affald-storskrald/index.html",
-      "source_url": "/affald-storskrald/",
-      "answer_word_count": 43,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-26T16:49:34.896Z"
-    },
-    {
       "question": "Hvem skal jeg kontakte, hvis jeg oplever støj fra mine naboer?",
       "document_id": "f857c24a7e2fd061",
       "source_file": "Husorden.pdf",
@@ -552,15 +534,6 @@
       "approved_at": "2026-11-27T16:34:20.093Z"
     },
     {
-      "question": "Hvor skal farligt affald som maling og batterier afleveres?",
-      "document_id": "f8073092ba984c45",
-      "source_file": "affald-storskrald/index.html",
-      "source_url": "/affald-storskrald/",
-      "answer_word_count": 43,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-27T16:34:20.093Z"
-    },
-    {
       "question": "Hvordan bliver jeg skrevet op til en parkeringsplads?",
       "document_id": "deeb133f1cca3cb4",
       "source_file": "parkering/index.html",
@@ -651,15 +624,6 @@
       "approved_at": "2026-11-28T15:26:11.938Z"
     },
     {
-      "question": "Hvor skal jeg placere storskrald som møbler?",
-      "document_id": "f8073092ba984c45",
-      "source_file": "affald-storskrald/index.html",
-      "source_url": "/affald-storskrald/",
-      "answer_word_count": 43,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-28T15:26:11.938Z"
-    },
-    {
       "question": "Skal kælderdørene altid være låste?",
       "document_id": "b62bed061a40ddc5",
       "source_file": "Husorden.pdf",
@@ -674,15 +638,6 @@
       "source_file": "kaelderrum/index.html",
       "source_url": "/kaelderrum/",
       "answer_word_count": 49,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-28T15:26:11.938Z"
-    },
-    {
-      "question": "Hvem står for rengøring af opgangene?",
-      "document_id": "f8073092ba984c45",
-      "source_file": "affald-storskrald/index.html",
-      "source_url": "/affald-storskrald/",
-      "answer_word_count": 43,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-11-28T15:26:11.938Z"
     },

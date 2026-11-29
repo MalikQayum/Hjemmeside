@@ -38,7 +38,8 @@ Workflows afvikles i isolerede GitHub-hostede virtuelle miljøer (Ubuntu Latest)
 - **Handling:** Udfører scriptet `.github/scripts/sync-onedrive-to-github.mjs`. Scriptet finder den senest oprettede fil i bestyrelsens delte OneDrive-mappe med præfikset "Nyhedsbrev" og overfører den til webstedets nyhedsside.
 
 ### 4. `nemaffald-weekly.yml`
-- **To-trins sikkerhedskontrol:**
+- **To-trins sikkerhedskontrol og sæsonpause:**
+  - **Sæsonpause-kontrol:** Registrerer automatisk Københavns Kommunes årlige vinterpause (havesæsonen løber marts–november hvert år; genåbner normalt omkring 22. februar). Under pausen afsluttes workflowet sikkert med grøn status og informativ log uden at køre tunge browserpakker.
   - **Trin 1 (Test / Dry-run):** Kører `npm run weekly:test` i mappen `.github/nemaffald/`. Tester adgang til NemAffald-portalen og opretter bestillingskladde uden afsendelse.
   - **Trin 2 (Submission):** Kun hvis variablen `NEMAFFALD_ENABLE_SUBMISSION` har værdien `"true"`, gennemføres den endelige bekræftelse hos kommunen.
 
