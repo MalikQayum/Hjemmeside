@@ -712,6 +712,231 @@
       "answer_word_count": 43,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-11-28T15:26:11.938Z"
+    },
+    {
+      "question": "Et vandrør er sprunget i min lejlighed, og vandet vælter ud – hvem ringer jeg til her og nu?",
+      "document_id": "9703ea0c9cec90a6",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 53,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
+    },
+    {
+      "question": "Hvis der er utæthed i et rør under mit badeværelsesgulv, er det så mig eller ejerforeningen, der skal betale for reparationen?",
+      "document_id": "465ffeea80f6d77b",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 63,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
+    },
+    {
+      "question": "Hvor går grænsen præcis mellem foreningens faldstammer og mine egne rørforgreninger?",
+      "document_id": "465ffeea80f6d77b",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
+    },
+    {
+      "question": "Skal jeg bruge en bestemt VVS-installatør, når der skal lukkes for vandet i hele opgangen?",
+      "document_id": "465ffeea80f6d77b",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 50,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
+    },
+    {
+      "question": "Hvor mange dage i forvejen skal jeg hænge en seddel op i opgangen, før VVS'eren lukker for vandet?",
+      "document_id": "465ffeea80f6d77b",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 50,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
+    },
+    {
+      "question": "Dækker ejendommens forsikring mine møbler og ting, hvis der opstår en vandskade i lejligheden?",
+      "document_id": "97716fde28e88baa",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 77,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
+    },
+    {
+      "question": "Der holder en ukendt bil på min faste parkeringsplads lige nu, hvem kan jeg ringe til?",
+      "document_id": "37045bd9fac779f9",
+      "source_file": "parkering/index.html",
+      "source_url": "/parkering/",
+      "answer_word_count": 20,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
+    },
+    {
+      "question": "Er mine ting dækket af foreningens forsikring, hvis der er indbrud i mit lejede kælderrum?",
+      "document_id": "bb7952d2e44d9499",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 42,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
+    },
+    {
+      "question": "Jeg har lejet et ekstra kælderrum, men bruger det ikke rigtig – må jeg lade min nabo bruge det i stedet?",
+      "document_id": "bb7952d2e44d9499",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
+    },
+    {
+      "question": "Hvor ligger skralderummene helt præcist, og skal jeg bruge en særlig nøgle for at komme ind?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
+    },
+    {
+      "question": "Jeg er ved at beskære planter og har noget haveaffald i januar – kan jeg bestille tømning nu?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 33,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
+    },
+    {
+      "question": "Må jeg stille gamle byggematerialer fra en renovering ind i storskraldsrummet?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
+    },
+    {
+      "question": "Min dreng kører på cykel inde på gangstien i gården, er det okay?",
+      "document_id": "692314bd890445e2",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 46,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
+    },
+    {
+      "question": "Jeg har vaskekort-spørgsmål til vaskeriet i kælderen på Skyttegårdvej 9, hvem skal jeg kontakte?",
+      "document_id": "efc6b3416bbeef32",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 53,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
+    },
+    {
+      "question": "Hvem leverer fjernvarme og drikkevand til vores ejendom?",
+      "document_id": "efc6b3416bbeef32",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 53,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
+    },
+    {
+      "question": "Hvad er mailadressen og telefonnummeret til vores ejendomsadministrator hos DEAS?",
+      "document_id": "3c3ba8eda7ee3966",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 36,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
+    },
+    {
+      "question": "Hvor logger jeg ind for at se mine opkrævninger og dokumenter fra DEAS og bestyrelsen?",
+      "document_id": "3c3ba8eda7ee3966",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 36,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
+    },
+    {
+      "question": "Hvordan får jeg fat i referater fra tidligere generalforsamlinger og årsregnskaber?",
+      "document_id": "c8d4296f8fc49b52",
+      "source_file": "generalforsamling/index.html",
+      "source_url": "/generalforsamling/",
+      "answer_word_count": 27,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
+    },
+    {
+      "question": "Hvad sker der, hvis et forslag om vedtægtsændring får 2/3 flertal blandt de fremmødte, men der ikke er mødt nok ejere op?",
+      "document_id": "d73a8018114eeb4b",
+      "source_file": "Vedtægter.pdf",
+      "source_url": "/Vedtægter.pdf",
+      "answer_word_count": 68,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
+    },
+    {
+      "question": "Kræver det fuld enighed eller 9/10-flertal at sælge et større stykke af vores fælles grund?",
+      "document_id": "a29d2a925f185c7d",
+      "source_file": "Vedtægter.pdf",
+      "source_url": "/Vedtægter.pdf",
+      "answer_word_count": 40,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
+    },
+    {
+      "question": "Kan vi kræve, at foreningens revisor skal være godkendt revisor?",
+      "document_id": "aee700e23126822d",
+      "source_file": "Vedtægter.pdf",
+      "source_url": "/Vedtægter.pdf",
+      "answer_word_count": 31,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
+    },
+    {
+      "question": "Hvor stor en bod kan ejerforeningen give en ejer ved grov eller gentagen pligtforsømmelse?",
+      "document_id": "385933ffff2e8c79",
+      "source_file": "Vedtægter.pdf",
+      "source_url": "/Vedtægter.pdf",
+      "answer_word_count": 55,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
+    },
+    {
+      "question": "Under hvilke omstændigheder kan ejerforeningen helt ekskludere en ejer fra foreningen?",
+      "document_id": "b939e4b2aeb338a4",
+      "source_file": "Vedtægter.pdf",
+      "source_url": "/Vedtægter.pdf",
+      "answer_word_count": 47,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
+    },
+    {
+      "question": "Hvor tæt på ligger den nærmeste dagligvarebutik og skoler i området?",
+      "document_id": "571cc76da86c46aa",
+      "source_file": "index.html",
+      "source_url": "/",
+      "answer_word_count": 41,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
+    },
+    {
+      "question": "Jeg har købt lejlighed i opgangen og skal hente min allerførste nøglebrik – hvem skriver jeg til?",
+      "document_id": "564eb2bb69dae7ff",
+      "source_file": "noegler/index.html",
+      "source_url": "/noegler/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
     }
   ]
 }
