@@ -1,38 +1,54 @@
-# Assets - Statiske ressourcer og frontend-aktiver
+# Sass - Stylesheets i kildeform og arkitektur
 
-Denne mappe indeholder alle de statiske klient-ressourcer, som hjemmesiden for **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148** indlæser i browseren: stylesheets, JavaScript-moduler, geografiske data til områdekortet, Sass-kilder, videooptagelser og webfonts.
+Denne mappe indeholder den modulære Sass-kildekode (Syntactically Awesome Style Sheets) til det overordnede design på hjemmesiden for **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
 
-Alle filer i denne mappe leveres som statiske filer og caches af browseren. Derfor gælder det som en fast regel, at eksisterende filstier og filnavne skal bevares, da HTML-siderne på hele sitet refererer direkte til dem via relative eller absolutte stier.
+Kildekoden er struktureret efter et tilpasset 7-1 Sass-mønster med opdeling i fundament, komponenter, layout og hjælpebiblioteker.
 
 ---
 
 ## Mappestruktur
 
-| Undermappe | Formål og indhold | Primære kildedokumenter |
+| Mappe / Fil | Formål | Beskrivelse |
 |---|---|---|
-| [`css/`](css/README.md) | Færdige, kompilerede stylesheets til browseren. | `main.css`, `kontakt.css`, `contact-form.css`, `parking-overview.css`, `kaelderrum-live.css`, `home.css`, `chatbot.css`, `bestyrelsen.css`, `pdf-viewer.css`, `docx-viewer.css`. |
-| [`js/`](js/README.md) | Browserbaserede JavaScript-moduler til dynamisk funktionalitet. | `load-sidebar.js`, `public-price-bindings.js`, `general-price-list.js`, `parking-overview.js`, `kaelderrum-live.js`, `contact-form.js`, `parking-contact-form.js`, `home-map.js`, `pdf-viewer.js`, `docx-viewer.js`, `chatbot.js`, `bestyrelsen.js`. |
-| [`data/`](data/README.md) | Geografiske datasæt til forsiden og eksterne GIS-værktøjer. | `ejerforeningen-omraadekort.geojson`, `ejerforeningen-omraadekort-manual.geojson`, `ejerforeningen-omraadekort.kml`, `preview-map.svg`. |
-| [`sass/`](sass/README.md) | Kildekode til stylesheets opdelt efter 7-1 mønstret. | `base/`, `components/`, `layout/`, `libs/` samt hovedfilen `main.scss`. |
-| [`video/`](video/README.md) | Web-optimerede videofiler af ejendommen og omgivelserne. | `ejerforeningen-3d.mp4`, `skyttegaardvej.mp4`, `vigerslevvej.mp4`. |
-| [`webfonts/`](webfonts/README.md) | Ikonfonte og typografiske skrifttyper. | Font Awesome (brands, regular, solid) i formaterne `.woff2`, `.woff`, `.ttf`, `.eot` og `.svg`. |
+| [`main.scss`](main.scss) | **Hovedindgang.** | Importerer alle moduler i den korrekte rækkefølge og danner kildematerialet til `../css/main.css`. |
+| [`base/`](base/README.md) | **Grundopsætning.** | CSS-reset, typografi, fontdefinitioner og generelle sideindstillinger (`_reset.scss`, `_typography.scss`, `_page.scss`). |
+| [`layout/`](layout/README.md) | **Strukturelle elementer.** | Overordnede layoutblokke som header, sidebar, menu, banner, footer og wrapper (`_header.scss`, `_sidebar.scss`, `_menu.scss`, `_banner.scss`, `_footer.scss`, `_wrapper.scss`, `_main.scss`). |
+| [`components/`](components/README.md) | **Genanvendelige UI-komponenter.** | Modulære designelementer som knapper, formularer, tabeller, bokse, ikoner, lister og sektioner (`_button.scss`, `_form.scss`, `_table.scss`, `_box.scss`, `_icon.scss`, m.fl.). |
+| [`libs/`](libs/README.md) | **Værktøjer og variabler.** | Globale SCSS-variabler (farver, fonte), matematiske funktioner, responsive breakpoints, HTML-grid og mixins (`_vars.scss`, `_breakpoints.scss`, `_mixins.scss`, `_functions.scss`, `_html-grid.scss`, `_vendor.scss`). |
 
 ---
 
-## Retningslinjer for vedligeholdelse
+## Forholdet mellem Sass og kompilerede stylesheets
 
-1. **Stier og caching:**
-   - HTML-siderne refererer direkte til filerne under `/assets/`. Ændr aldrig filnavne uden samtidig at opdatere alle HTML-filer, stylesheets og scripts i repositoryet.
-   - Ved opdatering af CSS eller JS kan der tilføjes versionsparametre (fx `main.css?v=2`) i HTML-filerne for at tvinge genindlæsning hos brugere med ældre cachede versioner.
+Hjemmesiden er et statisk websted, og browseren indlæser udelukkende færdigkompileret CSS:
 
-2. **Kompileret CSS vs. modulær CSS:**
-   - Det globale fundament genereres fra `sass/main.scss` til `css/main.css`.
-   - Sidespecifik funktionsstyling (fx `kontakt.css`, `parking-overview.css`, `kaelderrum-live.css`) vedligeholdes direkte i de dedikerede CSS-filer for at undgå unødvendigt store filer på undersider.
+1. **Global CSS (`assets/css/main.css`):**
+   - Kompileres direkte fra `assets/sass/main.scss`.
+   - Hvis der laves ændringer i en `.scss`-fil i `base/`, `layout/`, `components/` eller `libs/`, **skal** `main.scss` kompileres på ny, for at ændringerne træder i kraft i browseren:
+     ```bash
+     sass assets/sass/main.scss assets/css/main.css
+     ```
+     eller ved brug af minificering:
+     ```bash
+     sass assets/sass/main.scss assets/css/main.css --style compressed
+     ```
 
-3. **Performance og komprimering:**
-   - Videoer og billeder skal være komprimerede og optimerede til hurtig webvisning.
-   - Webfonts skal altid tilbyde WOFF2 som førsteprioritet for minimal båndbredde.
+2. **Modulære sidespecifikke stylesheets (`assets/css/*.css`):**
+   - Visse sider har dedikerede stylesheets, fx `kontakt.css`, `parking-overview.css`, `kaelderrum-live.css`, `home.css` og `contact-form.css`.
+   - Disse filer vedligeholdes direkte som ren CSS i `../css/` og importeres ikke af `main.scss`. Dette valg er truffet for at holde `main.css` let og sikre hurtig indlæsning på undersider uden unødvendig kodebelastning.
 
 ---
 
-[Tilbage til repositoryoversigten](../README.md)
+## Responsive breakpoints
+
+Designets responsive tilpasning er defineret i `libs/_breakpoints.scss` med følgende faste niveauer:
+
+- **Bredskærm (xlarge):** 1680px og derover.
+- **Desktop (large):** 1280px til 1680px.
+- **Mellem / Laptop (medium):** 980px til 1280px.
+- **Tablet (small):** 736px til 980px (her skifter kontaktgitteret f.eks. til 2 kolonner, og sidebaren foldes sammen).
+- **Mobil (xsmall / xxsmall):** Under 736px og under 480px (fuld 1-kolonne visning, optimerede touch-mål og responsive tabeller).
+
+---
+
+[Tilbage til assets-oversigten](../README.md) · [Tilbage til repositoryoversigten](../../README.md)

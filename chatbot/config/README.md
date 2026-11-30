@@ -41,8 +41,6 @@ Denne fil fungerer som en streng allowlist over, hvilke filer i repositoryet gen
     "kaelderrum/index.html",
     "kontakt/index.html",
     "noegler/index.html",
-    "nyhed/index.html",
-    "nyhed/Nyhedsbrev.docx",
     "parkering/index.html",
     "udlejning/index.html",
     "vedligeholdelse/index.html",

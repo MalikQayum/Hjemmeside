@@ -76,13 +76,6 @@
       ]
     },
     {
-      id: "nyheder",
-      label: "Nyheder",
-      questions: [
-        "Hvor finder jeg nyhedsbreve fra bestyrelsen?"
-      ]
-    },
-    {
       id: "affald",
       label: "Affald & storskrald",
       questions: [
@@ -131,7 +124,7 @@
   const PREDEFINED_ANSWERS = [
     {
       match: /^(hvad kan jeg sporge om|hvad kan du hjaelpe med)\??$/,
-      answer: "Jeg kan hjælpe med oplysninger om parkering, vedtægter, husorden, kontakt, kælderrum, nøglebrikker, nyheder, affald og storskrald, generalforsamling, udlejning og vedligeholdelse. Vælg et emne eller skriv et frit spørgsmål."
+      answer: "Jeg kan hjælpe med oplysninger om parkering, vedtægter, husorden, kontakt, kælderrum, nøglebrikker, affald og storskrald, generalforsamling, udlejning og vedligeholdelse. Vælg et emne eller skriv et frit spørgsmål."
     },
     {
       match: /^(hvordan bruger jeg chatbotten)\??$/,
@@ -205,8 +198,7 @@
     },
     { id: "kontakt", terms: ["kontakt", "bestyrelse", "bestyrelsen", "administrator", "email", "e-mail", "telefon", "deas"], category: "kontakt" },
     { id: "kaelderrum", terms: ["kælderrum", "kælder", "opbevaring"], category: "kaelderrum" },
-    { id: "noeglebrikker", terms: ["nøglebrik", "nøglebrikker", "nøglekort", "adgangsbrik"], category: "noeglebrikker" },
-    { id: "nyheder", terms: ["nyhed", "nyheder", "nyhedsbrev", "nyhedsbreve"], category: "nyheder" }
+    { id: "noeglebrikker", terms: ["nøglebrik", "nøglebrikker", "nøglekort", "adgangsbrik"], category: "noeglebrikker" }
   ];
 
   let knowledge = null;
