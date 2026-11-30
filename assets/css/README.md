@@ -38,8 +38,8 @@ Denne mappe indeholder alle færdige CSS-filer, som browseren indlæser for at s
   - Dialogpanel (`.acb-panel`), beskedbobler, emneknapper og fuld mobiltilpasning.
 - **`bestyrelsen.css`:**
   - Styling for den interne administrationsside på `/bestyrelsen/` (login, ventelisteredigering, prisblads-editor og kælderrumsstyring).
-- **`pdf-viewer.css` & `docx-viewer.css`:**
-  - Formatering af de indlejrede dokumentvisere for PDF.js og docx-preview.
+- **`pdf-viewer.css`:**
+  - Formatering af den indlejrede dokumentviser for PDF.js (`docx-viewer.css` er arkiveret under `.github/archive/nyheder/`).
 - **`fontawesome-all.min.css`:**
   - Font Awesome 5 Free ikonfont (solid og brands).
 

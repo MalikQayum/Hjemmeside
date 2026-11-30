@@ -41,12 +41,7 @@ Hjemmesiden fungerer som den primære informationsportal og selvbetjeningsplatfo
   - Historisk dokumentarkiv med referater og regnskaber tilbage til 1996.
   - Gældende prisblad med dynamisk indlæsning af gebyrer og takster via `assets/js/general-price-list.js`.
 
-### 5. Nyheder (`/nyhed/`)
-- **Sti:** `nyhed/index.html`
-- **Funktion:** Seneste nyhedsbreve fra bestyrelsen.
-- **Teknologi:** Viser foreningens nyhedsbrev direkte fra Microsoft Word-format (`Nyhedsbrev.docx`) i browseren via `docx-preview` og `JSZip`.
-
-### 6. Parkering (`/parkering/`)
+### 5. Parkering (`/parkering/`)
 - **Sti:** `parkering/index.html`
 - **Struktur:**
   - **Cykelparkering:** Information om gratis cykelkælder og udendørs cykelstativer.
@@ -55,30 +50,30 @@ Hjemmesiden fungerer som den primære informationsportal og selvbetjeningsplatfo
   - **Kontaktformular:** Tilmelding til venteliste eller andre parkeringshenvendelser til bestyrelsen.
   - **Venteliste:** Live-visning af den officielle venteliste til parkeringspladser indlæst dynamisk fra data-repositoryet `Vigerslev-Skyttegard/bestyrelsen/parkering/data.json` via `assets/js/parking-overview.js`.
 
-### 7. Leje af kælderrum (`/kaelderrum/`)
+### 6. Leje af kælderrum (`/kaelderrum/`)
 - **Sti:** `kaelderrum/index.html`
 - **Funktion:** Information om foreningens 11 ekstra kælderrum, lejevilkår og opkrævning via DEAS.
 - **Dynamisk oversigt:** Live-tabel over alle 11 lokaler med faste arealer (fra 3 m² til 27 m²), lejestatus og automatisk beregnet månedlig leje baseret på prisbladets kvadratmetersats (`assets/js/kaelderrum-live.js`).
 - **Formular:** Integreret kontaktformular til opskrivning på venteliste eller opsigelse.
 
-### 8. Nøglekort og nøglebrikker (`/noegler/`)
+### 7. Nøglekort og nøglebrikker (`/noegler/`)
 - **Sti:** `noegler/index.html`
 - **Funktion:** Det elektroniske adgangssystem til opgange og fællesarealer.
 - **Pris og bestilling:** Dynamisk stykpris for nøglebrikker og nøglekort via prisbladet, automatisk beregning af samlet pris samt lovpligtigt postkassesamtykke.
 - **Håndtering:** Hurtig spærring af mistede nøglebrikker eller ombytning af defekte brikker.
 
-### 9. Udlejning (`/udlejning/`)
+### 8. Udlejning (`/udlejning/`)
 - **Sti:** `udlejning/index.html`
 - **Regler:** Procedure for udlejning af ejerlejligheder, forbud mod erhverv/hoteldrift samt begrænsninger for korttidsudlejning (Airbnb) jf. vedtægternes § 30 (maksimalt 4 udlejninger og højst 30 dage sammenlagt pr. kalenderår med obligatorisk skriftlig varsling til bestyrelsen).
 - **Blanket:** Download af foreningens officielle udlejningsblanket i både PDF og Word (.docx) samt e-mail link til bestyrelsen.
 
-### 10. Vedligeholdelse (`/vedligeholdelse/`)
+### 9. Vedligeholdelse (`/vedligeholdelse/`)
 - **Sti:** `vedligeholdelse/index.html`
 - **Ansvarsfordeling:** Tydelig opdeling mellem ejerens indvendige vedligeholdelsesansvar (vinduer indvendigt, overflader, el, individuelle indvendige rørforgreninger, sanitet) og foreningens fælles ansvar (klimaskærm, fælles lodrette hovedstigstrenge og faldstammer frem til den individuelle forgrening jf. vedtægterne § 7, stk. 2, facader, opgange, dørtelefoner).
 - **Vandlukning:** Procedure for lukning af vand, krav om koordinering med autoriseret VVS (Finn L. & Davidsen) samt varsling i opgangen min. 3-5 dage forinden.
 - **Forsikring:** Gennemgang af ejendommens bygningsforsikring hos Protector Forsikring (hvor konkret dækning altid afgøres af selskabet ud fra skadens placering, årsag og policens vilkår) over for beboerens private indboforsikring, selvrisiko ved dækket selvforskyldt skade samt direkte links til skadeanmeldelse via DEAS Selvbetjening og Protectors skadesportal.
 
-### 11. Kontakt (`/kontakt/`)
+### 10. Kontakt (`/kontakt/`)
 - **Sti:** `kontakt/index.html`
 - **Layout:** Responsivt gitter begrænset til maksimalt 3 kort side om side på desktop, 2 på tablet og 1 på mobil.
 - **Samarbejdspartnere:**
@@ -147,8 +142,9 @@ Repositoryet anvender **GitHub Actions** til vedligeholdelse og opdatering:
 2. **`update-geojson.yml`:** Månedlig opdatering af OpenStreetMap-faciliteter i nærområdet.
 3. **`update-chatbot-knowledge.yml`:** Bygger og validerer chatbottens vidensdatabase ud fra godkendte HTML- og kildedokumenter.
 4. **`train-chatbot.yml`:** Træningsworkflow til forbedring af chatbottens svar via godkendte spørgsmålsregler.
-5. **`sync-onedrive-to-github.yml`:** Automatisk synkronisering af udvalgte dokumenter (f.eks. nyhedsbrev) fra OneDrive.
-6. **`nemaffald-weekly.yml`:** Ugentlig bestilling og kontrol af haveaffald og storskrald via Københavns Kommunes portal.
+5. **`nemaffald-weekly.yml`:** Ugentlig bestilling og kontrol af haveaffald og storskrald via Københavns Kommunes portal.
+
+*(Tidligere løsning for nyheder og OneDrive-synkronisering er arkiveret i `.github/archive/nyheder/`.)*
 
 ---
 
@@ -178,10 +174,9 @@ Hjemmesiden har en integreret, browserbaseret chatbot til beboerspørgsmål:
 | `kaelderrum/` | Siden for leje af kælderrum med live-oversigt. |
 | `kontakt/` | Kontaktsiden med samarbejdspartnere og digitale platforme. |
 | `noegler/` | Siden for nøglebrikker, nøglekort og postkassesamtykke. |
-| `nyhed/` | Nyhedssiden med DOCX-visning af nyhedsbrev. |
 | `parkering/` | Parkeringssiden med live venteliste og kontaktformular. |
 | `udlejning/` | Siden om udlejningsregler, Airbnb-begrænsninger og blanketter. |
 | `vedligeholdelse/` | Siden om indvendig/udvendig vedligeholdelse, vandlukning og forsikring. |
 
-*Sidst opdateret: 2026-11-22*
+*Sidst opdateret: 2026-11-30*
 

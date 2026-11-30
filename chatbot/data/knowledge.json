@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T14:25:09.262108+00:00",
-  "source_count": 15,
-  "chunk_count": 74,
+  "generated_at": "2026-11-30T19:44:24.576535+00:00",
+  "source_count": 13,
+  "chunk_count": 72,
   "documents": [
     {
       "id": "b08845f34fed1fa6",
@@ -108,32 +108,6 @@
         "vedtægter",
         "vigerslevvej",
         "vigtige"
-      ]
-    },
-    {
-      "id": "d3fcbc07ffe84752",
-      "title": "Nyheder | Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148",
-      "content": "Nyheder | Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148\nEjerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148\nNyheder\nVelkommen til hjemmesiden for Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148.\nHer finder du nyhedsbreve fra bestyrelsen....",
-      "source": {
-        "file": "nyhed/index.html",
-        "url": "/nyhed/"
-      },
-      "language": "da",
-      "category": "nyheder",
-      "keywords": [
-        "144",
-        "148",
-        "bestyrelsen",
-        "ejerforeningen",
-        "finder",
-        "her",
-        "hjemmesiden",
-        "nyhed",
-        "nyheder",
-        "nyhedsbreve",
-        "skyttegårdvej",
-        "velkommen",
-        "vigerslevvej"
       ]
     },
     {
@@ -522,9 +496,9 @@
       "topic": "partners"
     },
     {
-      "id": "5b84e32a8a111315",
+      "id": "3d96a2c4419a3f80",
       "title": "Kontakt - Beboerportaler & Digitale platforme",
-      "content": "Login og digitale platforme Herunder finder du direkte links til de eksterne portaler og login-platforme, som beboere eller bestyrelsen har adgang til. Disse er ikke kontaktpersoner, men digitale selvbetjenings- og administrationssystemer. Ejendomsportal PHM Digital Digital portal fra PHM Group og DEAS med adgang til foreningens dokumenter, meddelelser, opkrævninger og bestyrelsesværktøjer. PHM Digital Beboerportal DEAS Onlineadgang Beboerlogin hos foreningens administrator DEAS med adgang til ejendomsdokumenter, opkrævninger og personlige oplysninger. DEAS Onlineadgang Domæne, webhotel & e-mail DanDomain Administration af foreningens domæne, webhotel og DNS-indstillinger samt webmail-login til officielle e-mailkonti under skyttegaardvej.dk. DanDomain Kundecenter DanDomain Webmail Kundecenter Webmail Hjemmeside & kode GitHub Login til GitHub til administration af ejerforeningens hjemmeside, dokumenter og automatiske arbejdsgange. GitHub Login GitHub-organisation Log ind Organisation Intern administration Bestyrelsens administration Login for bestyrelsen til administration af prisblad, kælderrum samt venteliste og nummerplader til parkering. Bestyrelsens administration Gå til bestyrelsens login Parkeringsportal DinParkering Login til DinParkering til administration af digitale parkeringstilladelser og parkeringskontrol på området. DinParkering Filer & dokumenter OneDrive Login til foreningens OneDrive med delte dokumenter, nyhedsbreve og filer for bestyrelsen. OneDrive Adgangskontrol & låse TTLock Webportal til TTLock til administration af ejendommens elektroniske låsesystem, nøglebrikker og nøglekort. TTLock Videoovervågning TP-Link Tapo Adgang og vejledning til visning af foreningens overvågningskameraer via TP-Link Tapo-platformen og appen. TP-Link Tapo Åbn Tapo kameraoversigt",
+      "content": "Login og digitale platforme Herunder finder du direkte links til de eksterne portaler og login-platforme, som beboere eller bestyrelsen har adgang til. Disse er ikke kontaktpersoner, men digitale selvbetjenings- og administrationssystemer. Ejendomsportal PHM Digital Digital portal fra PHM Group og DEAS med adgang til foreningens dokumenter, meddelelser, opkrævninger og bestyrelsesværktøjer. PHM Digital Beboerportal DEAS Onlineadgang Beboerlogin hos foreningens administrator DEAS med adgang til ejendomsdokumenter, opkrævninger og personlige oplysninger. DEAS Onlineadgang Domæne, webhotel & e-mail DanDomain Administration af foreningens domæne, webhotel og DNS-indstillinger samt webmail-login til officielle e-mailkonti under skyttegaardvej.dk. DanDomain Kundecenter DanDomain Webmail Kundecenter Webmail Hjemmeside & kode GitHub Login til GitHub til administration af ejerforeningens hjemmeside, dokumenter og automatiske arbejdsgange. GitHub Login GitHub-organisation Log ind Organisation Intern administration Bestyrelsens administration Login for bestyrelsen til administration af prisblad, kælderrum samt venteliste og nummerplader til parkering. Bestyrelsens administration Gå til bestyrelsens login Parkeringsportal DinParkering Login til DinParkering til administration af digitale parkeringstilladelser og parkeringskontrol på området. DinParkering Filer & dokumenter OneDrive Login til foreningens OneDrive med delte dokumenter og filer for bestyrelsen. OneDrive Adgangskontrol & låse TTLock Webportal til TTLock til administration af ejendommens elektroniske låsesystem, nøglebrikker og nøglekort. TTLock Videoovervågning TP-Link Tapo Adgang og vejledning til visning af foreningens overvågningskameraer via TP-Link Tapo-platformen og appen. TP-Link Tapo Åbn Tapo kameraoversigt",
       "source": {
         "file": "kontakt/index.html",
         "url": "/kontakt/"
@@ -2898,46 +2872,6 @@
       ],
       "section": 33,
       "page": 10
-    },
-    {
-      "id": "811df0dfb6caf222",
-      "title": "Nyhedsbrev nr.8",
-      "content": "Nyhedsbrev nr.8\nJuni 2026\nKære ejere\nHermed udsendes nyhedsbrev nr. 4 i år. Dette nyhedsbrev omhandler overgangen til det nye nøglesystem på alle gadedørene.\nSidste fase i overgangen til nyt nøglesystem til ejendommens fællesdøre:\nD.10. juni:\n• Låse udskiftes på dørene til opgang 1, 5, 7, 11, 144, 148 og storskralderummet.\nD.24. juni:\nLåse udskiftes på dørene i opgang 3, 9 og 146.\nBrug af nøglebrikker og kort:\nFor at aktivere låsen skal nøglekort eller brik holdes midt på tastaturet i minimum 1 sekund.\nUdlevering og tilkøb nøglekort eller brik\nDet er muligt at tilkøbe ekstra nøglekort og brikker. De koster kr.100.- pr. stk.\n• For at få udlevet nøglekort og brikker og evt. tilkøb skal ejere sende nedenstående bestilling* til bestyrelsen@skyttegaardvej.dk. •\n-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nVenlig hilsen\nBestyrelsen\nbestyrelsen@skyttegaardvej.dk",
-      "source": {
-        "file": "Nyhedsbrev.docx",
-        "url": "/Nyhedsbrev.docx"
-      },
-      "language": "da",
-      "category": "nyheder",
-      "keywords": [
-        "2026",
-        "alle",
-        "dette",
-        "ejendommens",
-        "ejere",
-        "fase",
-        "fremmede",
-        "gadedørene",
-        "hermed",
-        "indbrud",
-        "juni",
-        "kælderdør",
-        "kære",
-        "låse døre",
-        "mistet brik",
-        "nye",
-        "nyhedsbrev",
-        "nyt",
-        "nøglesystem",
-        "omhandler",
-        "opgangsdør",
-        "overgangen",
-        "sidste",
-        "sikkerhed",
-        "spærring",
-        "ubudne gæster",
-        "udsendes"
-      ]
     }
   ],
   "warnings": []

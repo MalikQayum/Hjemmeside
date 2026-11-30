@@ -91,12 +91,12 @@ console.log("OK: Godkendte læringsregler kan pege på et verificeret kildeafsni
 
 const expectedTopics = [
   "parkering", "vedtaegter", "husorden", "kontakt", "kaelderrum",
-  "noeglebrikker", "nyheder", "affald", "generalforsamling", "udlejning", "vedligeholdelse", "generelt"
+  "noeglebrikker", "affald", "generalforsamling", "udlejning", "vedligeholdelse", "generelt"
 ];
 for (const topic of expectedTopics) {
   if (!api.topics.some(item => item.id === topic)) throw new Error(`Mangler chatbot-emnet: ${topic}`);
 }
-console.log("OK: Alle tolv emner er tilgængelige");
+console.log("OK: Alle elleve emner er tilgængelige");
 
 const generalAnswer = api.predefinedAnswer("Hvad kan jeg spørge om?");
 if (!generalAnswer || !generalAnswer.includes("parkering") || !generalAnswer.includes("vedtægter")) {
@@ -116,10 +116,6 @@ const keyResults = api.search("Hvordan bestiller jeg en nøglebrik?");
 if (!keyResults.length || keyResults[0].doc.category !== "noeglebrikker" ||
     keyResults[0].doc.source?.url !== "/noegler/") {
   throw new Error("Nøglebrikspørgsmålet fandt ikke nøglebrikskilden");
-}
-const newsResults = api.search("Hvor finder jeg nyhedsbreve fra bestyrelsen?");
-if (!newsResults.length || newsResults[0].doc.category !== "nyheder") {
-  throw new Error("Nyhedsspørgsmålet fandt ikke nyhedskilden");
 }
 const wasteResults = api.search("Hvor ligger skralderum og storskraldsrum?");
 if (!wasteResults.length || wasteResults[0].doc.source?.url !== "/affald-storskrald/") {
@@ -200,4 +196,4 @@ if (!toiletAnswer.includes("ansvaret") || !toiletAnswer.includes("sanitet")) {
   throw new Error("Toiletsvaret mangler ejerens indvendige ansvar");
 }
 
-console.log("OK: Vedtægter, nøglebrikker, nyheder, affald, generalforsamling, udlejning, vedligeholdelse, forgreninger, vandskade og forsikring giver præcise svar");
+console.log("OK: Vedtægter, nøglebrikker, affald, generalforsamling, udlejning, vedligeholdelse, forgreninger, vandskade og forsikring giver præcise svar");

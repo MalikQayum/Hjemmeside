@@ -47,9 +47,7 @@ Scripts kører direkte i den besøgendes browser og er optimeret til høj ydeevn
   - Initialiserer det interaktive områdekort på forsiden vha. Leaflet.js og GeoJSON.
   - Opsætter kategorifiltre (skoler, tog, bus, indkøb, parkering) og klikbare infobokse.
 - **`pdf-viewer.js`:**
-  - Indlæser og renderer `Husorden.pdf` og `Vedtægter.pdf` direkte i browseren med Mozilla PDF.js.
-- **`docx-viewer.js`:**
-  - Udpakker og renderer `Nyhedsbrev.docx` klientside ved hjælp af JSZip og docx-preview.
+  - Indlæser og renderer `Husorden.pdf` og `Vedtægter.pdf` direkte i browseren med Mozilla PDF.js *(bemærk: `docx-viewer.js` er arkiveret under `.github/archive/nyheder/`)*.
 - **`chatbot.js`:**
   - Den klientside søgemaskine og chatgrænseflade for foreningens chatbot. Søger mod `chatbot/data/knowledge.json`.
 - **`bestyrelsen.js`:**

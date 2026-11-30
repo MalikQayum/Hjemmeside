@@ -751,7 +751,6 @@ def category_for(rel: str) -> str:
         (("udlejning",), "udlejning"),
         (("vedligeholdelse",), "vedligeholdelse"),
         (("velkomstbrev",), "velkomst"),
-        (("nyhed",), "nyheder"),
     ]:
         if any(key in low for key in keys):
             return category
