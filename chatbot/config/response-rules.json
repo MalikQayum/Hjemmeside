@@ -1216,6 +1216,105 @@
       "answer_word_count": 43,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-11-30T19:00:37.691Z"
+    },
+    {
+      "question": "Er det mig selv eller foreningen, der skal betale for udskiftning af mit toilet, hvis det løber?",
+      "document_id": "465ffeea80f6d77b",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 50,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-02T02:08:52.877Z"
+    },
+    {
+      "question": "Hvad gør jeg, hvis jeg har brug for at få lukket for vandet i forbindelse med en VVS-reparation i lejligheden?",
+      "document_id": "465ffeea80f6d77b",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 50,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-02T02:08:52.877Z"
+    },
+    {
+      "question": "Er det tilladt for mig at udleje min lejlighed via Airbnb i en enkelt weekend?",
+      "document_id": "766b8c07b4dcf66e",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-02T02:08:52.877Z"
+    },
+    {
+      "question": "Hvem skal jeg kontakte, hvis jeg opdager en fremmed i kældergangen?",
+      "document_id": "3c3ba8eda7ee3966",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 42,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-02T02:08:52.877Z"
+    },
+    {
+      "question": "Må jeg opbevare min barnevogn i trappeopgangen, hvis der er god plads?",
+      "document_id": "692314bd890445e2",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 31,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-02T02:08:52.877Z"
+    },
+    {
+      "question": "Hvad gør jeg, hvis jeg har mistet min nøglebrik og er bange for, at nogen uberettiget kan få adgang?",
+      "document_id": "564eb2bb69dae7ff",
+      "source_file": "noegler/index.html",
+      "source_url": "/noegler/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-02T02:08:52.877Z"
+    },
+    {
+      "question": "Hvordan er reglerne for, om jeg må fremleje et enkelt værelse i min lejlighed?",
+      "document_id": "e8fa52cf958761a8",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 79,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-02T02:08:52.877Z"
+    },
+    {
+      "question": "Er det foreningens eller min egen forsikring, der dækker, hvis der opstår en vandskade på mit badeværelse?",
+      "document_id": "97716fde28e88baa",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 77,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-02T02:08:52.877Z"
+    },
+    {
+      "question": "Hvem har ansvaret for vedligeholdelse af de indvendige vinduesrammer?",
+      "document_id": "465ffeea80f6d77b",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 63,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-02T02:08:52.877Z"
+    },
+    {
+      "question": "Kan jeg give min nabo fuldmagt til at stemme for mig, hvis jeg ikke kan deltage i generalforsamlingen?",
+      "document_id": "c8d4296f8fc49b52",
+      "source_file": "generalforsamling/index.html",
+      "source_url": "/generalforsamling/",
+      "answer_word_count": 27,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-02T02:08:52.877Z"
+    },
+    {
+      "question": "Hvem skal jeg kontakte, hvis Hebsoe Rengøring ikke har gjort rent som forventet?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-02T02:08:52.877Z"
     }
   ]
 }
