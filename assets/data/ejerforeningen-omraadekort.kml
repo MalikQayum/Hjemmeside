@@ -92,14 +92,6 @@
     <Folder>
       <name>Afstandsgrænse – 1,5 km</name>
       <Placemark>
-        <name>Centrum: Vigerslevvej 144</name>
-        <styleUrl>#center</styleUrl>
-        <description>Centrum for radiuscirklen. 55.6617458, 12.4828321.</description>
-        <Point>
-          <coordinates>12.48283210,55.66174580,0</coordinates>
-        </Point>
-      </Placemark>
-      <Placemark>
         <name>Radius 1,5 km – luftlinje</name>
         <styleUrl>#radiusCircle</styleUrl>
         <description>Cirklen har en radius på 1.500 meter fra Vigerslevvej 144. Afstande er målt i luftlinje; gang- og køreafstande kan være længere.</description>
@@ -111,31 +103,6 @@
             </LinearRing>
           </outerBoundaryIs>
         </Polygon>
-      </Placemark>
-    </Folder>
-    <Folder>
-      <name>Ejerforeningen</name>
-      <Placemark>
-        <name>Skyttegårdvej 1-11 (60 m)</name>
-        <styleUrl>#association</styleUrl>
-        <description>Adresse: Skyttegårdvej 1-11, 2500 Valby
-Del af Ejerforeningen Skyttegård/Vigerslev. Placeringen er vejledende og repræsenterer ejendommen på Skyttegårdvej.
-Afstand fra Vigerslevvej 144: ca. 60 m i luftlinje.
-Kilde: https://www.boligsiden.dk/</description>
-        <Point>
-          <coordinates>12.48187652,55.66168212,0</coordinates>
-        </Point>
-      </Placemark>
-      <Placemark>
-        <name>Vigerslevvej 144-148 (11 m)</name>
-        <styleUrl>#association</styleUrl>
-        <description>Adresse: Vigerslevvej 144-148, 2500 Valby
-Del af Ejerforeningen Skyttegård/Vigerslev. Radiusmålingens centrum er den konkrete adresse Vigerslevvej 144.
-Afstand fra Vigerslevvej 144: ca. 11 m i luftlinje.
-Kilde: https://www.boligiq.dk/ejendom/vigerslevvej-144-2500-valby/167454</description>
-        <Point>
-          <coordinates>12.48287147,55.66165206,0</coordinates>
-        </Point>
       </Placemark>
     </Folder>
     <Folder>
@@ -279,6 +246,17 @@ Kilde: https://mapcarta.com/N7022561215</description>
         </Point>
       </Placemark>
       <Placemark>
+        <name>Vigerslev Kirke (Vigerslev Allé) – bus 11 (555-570 m)</name>
+        <styleUrl>#bus</styleUrl>
+        <description>Adresse: Vigerslev Allé ved Vigerslev Kirke, 2500 Valby
+Nærmeste busstoppested for buslinje 11 i begge retninger (mod Rådhuspladsen St. og Avedøre St.).
+Afstand fra Vigerslevvej 144: ca. 555-570 m i luftlinje.
+Kilde: https://www.openstreetmap.org/node/1308199201</description>
+        <Point>
+          <coordinates>12.48982700,55.65868300,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
         <name>Lykkebovej – bus 10 (330 m)</name>
         <styleUrl>#bus</styleUrl>
         <description>Adresse: Lykkebovej ved Vigerslevvej, 2500 Valby
@@ -301,10 +279,10 @@ Kilde: https://stoppested.app/stoppesteder/1438-vigerslevvej-valby-langgade</des
         </Point>
       </Placemark>
       <Placemark>
-        <name>Valby Langgade (Vigerslevvej) – bus (993 m)</name>
+        <name>Valby Langgade (Vigerslevvej) – bus 10, 26 &amp; 93N (993 m)</name>
         <styleUrl>#bus</styleUrl>
         <description>Adresse: Valby Langgade ved Vigerslevvej, 2500 Valby
-Busstoppested for bl.a. linje 10.
+Busknudepunkt for buslinje 10, 26 og natbus 93N.
 Afstand fra Vigerslevvej 144: ca. 993 m i luftlinje.
 Kilde: https://stoppested.app/stoppesteder/7143-valby-langgade-vigerslevvej</description>
         <Point>
@@ -312,10 +290,10 @@ Kilde: https://stoppested.app/stoppesteder/7143-valby-langgade-vigerslevvej</des
         </Point>
       </Placemark>
       <Placemark>
-        <name>Ålholm Plads (Roskildevej) – bus (1260 m)</name>
+        <name>Ålholm Plads (Roskildevej) – bus 7A, 10, 21, 22, 26 &amp; 93N (1260 m)</name>
         <styleUrl>#bus</styleUrl>
         <description>Adresse: Ålholm Plads ved Roskildevej, 2500 Valby
-Busstoppested. Flere buslinjer betjener Ålholm Plads.
+Busknudepunkt med buslinje 7A, 10, 21, 22, 26 og natbus 93N ved Ålholm Plads.
 Afstand fra Vigerslevvej 144: ca. 1260 m i luftlinje.
 Kilde: https://stoppested.app/stoppesteder/4491-aalholm-plads-roskildevej</description>
         <Point>
@@ -370,20 +348,6 @@ Afstand fra Vigerslevvej 144: ca. 58 m i luftlinje.
 Kilde: https://www.kk.dk/borger/parkering-trafik-og-veje/parkering/priser-og-parkeringszoner</description>
         <Point>
           <coordinates>12.48195000,55.66158000,0</coordinates>
-        </Point>
-      </Placemark>
-    </Folder>
-    <Folder>
-      <name>Parkering – tidsbegrænset område</name>
-      <Placemark>
-        <name>Vigerslevvej – delvist i Ålholm-zonen (16 m)</name>
-        <styleUrl>#parkingLimited</styleUrl>
-        <description>Adresse: Vigerslevvej, 2500 Valby
-Vigerslevvej er delvist omfattet af Ålholm-zonen. I tidsbegrænsede dele er parkering gratis i op til 3 timer på hverdage kl. 08-22 med p-skive. Det gælder ikke nødvendigvis hele vejen eller denne side af vejen – følg altid skiltningen på stedet.
-Afstand fra Vigerslevvej 144: ca. 16 m i luftlinje.
-Kilde: https://www.kk.dk/borger/parkering-trafik-og-veje/parkering/priser-og-parkeringszoner</description>
-        <Point>
-          <coordinates>12.48288000,55.66160000,0</coordinates>
         </Point>
       </Placemark>
     </Folder>
