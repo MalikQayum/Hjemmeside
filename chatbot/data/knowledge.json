@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T19:44:24.576535+00:00",
+  "generated_at": "2026-12-04T07:55:29.124662+00:00",
   "source_count": 13,
   "chunk_count": 72,
   "documents": [
@@ -44,9 +44,9 @@
       "topic": "overview"
     },
     {
-      "id": "571cc76da86c46aa",
+      "id": "ce2e64456b35b088",
       "title": "Forside - Nærområde, transport og indkøb i Valby",
-      "content": "Ejendommene ligger centralt i det vestlige Valby med hurtig adgang til offentlig transport. Bus 10 stopper ved Landlystvej omkring 65 meter fra ejendommen, og inden for kort gå- eller cykelafstand ligger S-tog fra Hvidovre Station (ca. 590 m), Danshøj Station (ca. 740 m) og Ålholm Station (ca. 1,3 km). Daglige indkøb klares nemt lige om hjørnet med Dagli'Brugsen Skyttegården cirka 40 meter fra opgangen. Inden for en radius på 1,5 km ligger derudover både føtex, Netto, Lidl, 365discount og Kvickly. For børnefamilier og til fritiden ligger Lykkebo Skole (ca. 240 m), Hanssted Skole (ca. 540 m) og Ålholm Skole tæt på, ligesom grønne strøg som Vigerslevparken indbyder til gåture og løb. Kortet viser også nærliggende parkeringsforhold, herunder offentlig gadeparkering på Skyttegårdvej og tidsbegrænsede zoner langs Vigerslevvej. Tip: Klik på ikonerne i kortet for at se adresser og afstande, eller brug lagmenuen øverst til højre i kortet til at filtrere kategorier.",
+      "content": "Ejendommene ligger centralt i det vestlige Valby med hurtig adgang til offentlig transport. Bus 10 stopper ved Landlystvej omkring 65 meter fra ejendommen, og inden for kort gå- eller cykelafstand ligger S-tog fra Hvidovre Station (ca. 590 m), Danshøj Station (ca. 740 m) og Ålholm Station (ca. 1,3 km). Daglige indkøb klares nemt lige om hjørnet med Dagli'Brugsen Skyttegården cirka 40 meter fra opgangen. Inden for en radius på 1,5 km ligger derudover både føtex, Netto, Lidl, 365discount og Kvickly. For børnefamilier og til fritiden ligger Lykkebo Skole (ca. 240 m), Hanssted Skole (ca. 540 m) og Ålholm Skole tæt på, ligesom grønne strøg som Vigerslevparken indbyder til gåture og løb. Kortet viser også nærliggende parkeringsforhold, herunder offentlig gadeparkering på Skyttegårdvej. Tip: Klik på ikonerne i kortet for at se adresser og afstande, eller brug lagmenuen øverst til højre i kortet til at filtrere kategorier.",
       "source": {
         "file": "index.html",
         "url": "/"
@@ -346,9 +346,9 @@
       "topic": "keys"
     },
     {
-      "id": "3c3ba8eda7ee3966",
+      "id": "dc1eece8029a3829",
       "title": "Kontakt - Bestyrelse & Administration (DEAS)",
-      "content": "Bestyrelsen Varetager den overordnede drift af ejerforeningen, generalforsamling, fællesarealer, husorden og venteliste til parkering. bestyrelse@skyttegaardvej.dk Administration DEAS Varetager den daglige ejendomsadministration, opkrævning af fællesudgifter, ejerskifte og administrative spørgsmål. SANW@deas.dk +45 70 30 20 20 Anmeld forsikringsskade",
+      "content": "Bestyrelsen Varetager den overordnede drift af ejerforeningen, generalforsamling, fællesarealer, husorden og venteliste til parkering. bestyrelsen@skyttegaardvej.dk Administration DEAS Varetager den daglige ejendomsadministration, opkrævning af fællesudgifter, ejerskifte og administrative spørgsmål. Kundeteam1@deas.dk SANW@deas.dk +45 70 30 20 20 Anmeld forsikringsskade",
       "source": {
         "file": "kontakt/index.html",
         "url": "/kontakt/"
@@ -360,8 +360,8 @@
         "administration",
         "administrator",
         "bestyrelse",
-        "bestyrelse@skyttegaardvej.dk",
         "bestyrelsen",
+        "bestyrelsen@skyttegaardvej.dk",
         "cykelkælder",
         "cykelkælderen",
         "cykelrum",
@@ -373,12 +373,14 @@
         "ejerskab",
         "fællesarealer",
         "fællesejendom",
+        "fællesudgifter",
         "generalforsamling",
         "gårdareal",
         "haveanlæg",
         "husorden",
         "hvem ejer",
         "kontakt",
+        "kundeteam1@deas.dk",
         "ladcykel",
         "opgang",
         "opkrævning",
@@ -772,9 +774,9 @@
       "topic": "airbnb"
     },
     {
-      "id": "6dd751b0d16f93e6",
+      "id": "f4ec61bd31059a1d",
       "title": "Udlejning - procedure, udlejningsblanket og navneskilte",
-      "content": "Hvis du ønsker at udleje din ejerlejlighed, skal følgende trin gennemføres før eller senest samtidig med, at lejeren flytter ind: 1 Udfyld udlejningsblanket Hent foreningens officielle Udlejningsblanket herunder (PDF eller Word), og udfyld adresse, ejers oplysninger, lejers navn samt udlejningsperiode. 2 Send til bestyrelsen Den udfyldte og underskrevne blanket sendes til bestyrelsen på bestyrelse@skyttegaardvej.dk, så udlejningen kan blive registreret og godkendt. 3 Autoriseret navneskilt på postkassen Ved udlejning udskiftes navneskiltet på postkassen via foreningen. På dørtelefonen kommer der ikke navn på, der står kun adressen. Gebyret for nyt navneskilt ved udlejning er fastsat i det gældende prisblad. Egne klistermærker på dørtelefon og postkasse er ikke tilladt og afrenses for ejerens regning ( fastsat i det gældende prisblad ). 4 Instruér din lejer Gennemgå foreningens Husorden og vedtægter samt reglerne for Affalds- og storskraldssortering med lejeren før indflytning.",
+      "content": "Hvis du ønsker at udleje din ejerlejlighed, skal følgende trin gennemføres før eller senest samtidig med, at lejeren flytter ind: 1 Udfyld udlejningsblanket Hent foreningens officielle Udlejningsblanket herunder (PDF eller Word), og udfyld adresse, ejers oplysninger, lejers navn samt udlejningsperiode. 2 Send til bestyrelsen Den udfyldte og underskrevne blanket sendes til bestyrelsen på bestyrelsen@skyttegaardvej.dk, så udlejningen kan blive registreret og godkendt. 3 Autoriseret navneskilt på postkassen Ved udlejning udskiftes navneskiltet på postkassen via foreningen. På dørtelefonen kommer der ikke navn på, der står kun adressen. Gebyret for nyt navneskilt ved udlejning er fastsat i det gældende prisblad. Egne klistermærker på dørtelefon og postkasse er ikke tilladt og afrenses for ejerens regning ( fastsat i det gældende prisblad ). 4 Instruér din lejer Gennemgå foreningens Husorden og vedtægter samt reglerne for Affalds- og storskraldssortering med lejeren før indflytning.",
       "source": {
         "file": "udlejning/index.html",
         "url": "/udlejning/"

@@ -434,7 +434,7 @@ def parse_kontakt_html(text: str) -> list[dict[str, Any]]:
         return re.sub(r"\s+", " ", " ".join(collected)).strip()
 
     sections_spec = [
-        ("Kontakt - Bestyrelse & Administration (DEAS)", "Bestyrelsen", {"Bygningsforsikring", "Målere & Forbrug"}, ["bestyrelse", "bestyrelse@skyttegaardvej.dk", "deas", "sanw@deas.dk", "70 30 20 20", "administrator"], "board"),
+        ("Kontakt - Bestyrelse & Administration (DEAS)", "Bestyrelsen", {"Bygningsforsikring", "Målere & Forbrug"}, ["bestyrelse", "bestyrelsen@skyttegaardvej.dk", "deas", "kundeteam1@deas.dk", "sanw@deas.dk", "70 30 20 20", "administrator"], "board"),
         ("Kontakt - Forsikring & Skader (Protector Forsikring)", "Bygningsforsikring", {"Målere & Forbrug", "Forsyning"}, ["forsikring", "protector", "skade", "skadesanmeldelse", "selvrisiko", "bygningsforsikring", "indboforsikring"], "insurance"),
         ("Kontakt - Målere, Forsyning, VVS, Vaskeri, Rengøring & Parkering", "Målere & Forbrug", {"Login og digitale platforme"}, ["ista", "hofor", "fjernvarme", "drikkevand", "fiva", "vaskeri", "hebsoe", "rengøring", "fld", "vvs", "døgnvagt", "70 12 20 20", "dinparkering", "70 20 89 70"], "partners"),
         ("Kontakt - Beboerportaler & Digitale platforme", "Login og digitale platforme", set(), ["phm digital", "deas", "dinparkering", "beboerportal", "ttlock", "tapo", "parkeringstilladelse"], "portals"),

@@ -148,7 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const mailboxApproved =
         hasOrderFields && consentCheckbox ? consentCheckbox.checked : false;
 
-      const recipient = "bestyrelse@skyttegaardvej.dk";
+      const recipient = "bestyrelsen@skyttegaardvej.dk";
       const subject = `${subjectPrefix}${type ? " - " + type : ""}${address ? " - " + address : ""}`;
 
       const bodyLines = [
