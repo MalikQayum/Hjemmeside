@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const email = emailInput?.value.trim() || "";
     const message = messageInput?.value.trim() || "";
 
-    const recipient = "bestyrelse@skyttegaardvej.dk";
+    const recipient = "bestyrelsen@skyttegaardvej.dk";
     const subject = `Parkering - ${type}${address ? ` - ${address}` : ""}`;
     const bodyLines = [
       "Kære bestyrelse,",

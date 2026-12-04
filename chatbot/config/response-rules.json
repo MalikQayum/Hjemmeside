@@ -147,15 +147,6 @@
       "approved_at": "2026-11-25T07:00:05.969Z"
     },
     {
-      "question": "Skal jeg udfylde en udlejningsblanket når jeg udlejer min lejlighed?",
-      "document_id": "6dd751b0d16f93e6",
-      "source_file": "udlejning/index.html",
-      "source_url": "/udlejning/",
-      "answer_word_count": 74,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-25T07:00:05.969Z"
-    },
-    {
       "question": "Hvornår skal ordinær generalforsamling senest afholdes ifølge vedtægterne?",
       "document_id": "fca5be56986742c0",
       "source_file": "Vedtægter.pdf",
@@ -179,15 +170,6 @@
       "source_file": "kaelderrum/index.html",
       "source_url": "/kaelderrum/",
       "answer_word_count": 49,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-25T07:00:05.969Z"
-    },
-    {
-      "question": "Hvem varetager den daglige ejendomsadministration?",
-      "document_id": "3c3ba8eda7ee3966",
-      "source_file": "kontakt/index.html",
-      "source_url": "/kontakt/",
-      "answer_word_count": 36,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-11-25T07:00:05.969Z"
     },
@@ -489,15 +471,6 @@
       "approved_at": "2026-11-27T16:34:20.093Z"
     },
     {
-      "question": "Hvad skal jeg gøre, hvis jeg ønsker at udleje min ejerlejlighed?",
-      "document_id": "6dd751b0d16f93e6",
-      "source_file": "udlejning/index.html",
-      "source_url": "/udlejning/",
-      "answer_word_count": 74,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-27T16:34:20.093Z"
-    },
-    {
       "question": "Må jeg fodre fugle på ejendommens område?",
       "document_id": "339345fc42039ac6",
       "source_file": "Husorden.pdf",
@@ -611,15 +584,6 @@
       "source_file": "Husorden.pdf",
       "source_url": "/Husorden.pdf",
       "answer_word_count": 17,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-28T15:26:11.938Z"
-    },
-    {
-      "question": "Hvordan får jeg registreret en lejer, når jeg udlejer min lejlighed?",
-      "document_id": "6dd751b0d16f93e6",
-      "source_file": "udlejning/index.html",
-      "source_url": "/udlejning/",
-      "answer_word_count": 74,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-11-28T15:26:11.938Z"
     },
@@ -795,24 +759,6 @@
       "approved_at": "2026-11-29T10:07:31.347Z"
     },
     {
-      "question": "Hvad er mailadressen og telefonnummeret til vores ejendomsadministrator hos DEAS?",
-      "document_id": "3c3ba8eda7ee3966",
-      "source_file": "kontakt/index.html",
-      "source_url": "/kontakt/",
-      "answer_word_count": 36,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-29T10:07:31.347Z"
-    },
-    {
-      "question": "Hvor logger jeg ind for at se mine opkrævninger og dokumenter fra DEAS og bestyrelsen?",
-      "document_id": "3c3ba8eda7ee3966",
-      "source_file": "kontakt/index.html",
-      "source_url": "/kontakt/",
-      "answer_word_count": 36,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-29T10:07:31.347Z"
-    },
-    {
       "question": "Hvordan får jeg fat i referater fra tidligere generalforsamlinger og årsregnskaber?",
       "document_id": "c8d4296f8fc49b52",
       "source_file": "generalforsamling/index.html",
@@ -863,15 +809,6 @@
       "source_file": "Vedtægter.pdf",
       "source_url": "/Vedtægter.pdf",
       "answer_word_count": 47,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-29T10:07:31.347Z"
-    },
-    {
-      "question": "Hvor tæt på ligger den nærmeste dagligvarebutik og skoler i området?",
-      "document_id": "571cc76da86c46aa",
-      "source_file": "index.html",
-      "source_url": "/",
-      "answer_word_count": 41,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-11-29T10:07:31.347Z"
     },
@@ -1038,15 +975,6 @@
       "approved_at": "2026-11-29T15:28:56.774Z"
     },
     {
-      "question": "Hvem skal jeg kontakte, hvis der er en fremmed person, der opholder sig i kældergangen?",
-      "document_id": "3c3ba8eda7ee3966",
-      "source_file": "kontakt/index.html",
-      "source_url": "/kontakt/",
-      "answer_word_count": 42,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-30T19:00:37.691Z"
-    },
-    {
       "question": "Er det tilladt at opbevare min barnevogn i trappeopgangen?",
       "document_id": "692314bd890445e2",
       "source_file": "Husorden.pdf",
@@ -1182,15 +1110,6 @@
       "approved_at": "2026-11-30T19:00:37.691Z"
     },
     {
-      "question": "Hvem skal jeg kontakte, hvis jeg har spørgsmål til min opkrævning af fællesudgifter?",
-      "document_id": "3c3ba8eda7ee3966",
-      "source_file": "kontakt/index.html",
-      "source_url": "/kontakt/",
-      "answer_word_count": 36,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-30T19:00:37.691Z"
-    },
-    {
       "question": "Er det tilladt at bruge cykelkælderen til andet end cykler?",
       "document_id": "692314bd890445e2",
       "source_file": "Husorden.pdf",
@@ -1216,294 +1135,6 @@
       "answer_word_count": 43,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-11-30T19:00:37.691Z"
-    },
-    {
-      "question": "Er det tilladt for mig at fremleje et værelse i min lejlighed, mens jeg selv bor der?",
-      "document_id": "766b8c07b4dcf66e",
-      "source_file": "udlejning/index.html",
-      "source_url": "/udlejning/",
-      "answer_word_count": 43,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Hvem skal jeg kontakte, hvis der er en vandskade i kælderen eller en fælles vandledning, der er sprunget?",
-      "document_id": "97716fde28e88baa",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 53,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Hvorfor skal jeg lufte ud flere gange om dagen, og hvor længe anbefales det?",
-      "document_id": "265961b8d0027ed3",
-      "source_file": "Husorden.pdf",
-      "source_url": "/Husorden.pdf",
-      "answer_word_count": 35,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Hvad gør jeg, hvis jeg har mistet min nøglebrik til opgangen?",
-      "document_id": "564eb2bb69dae7ff",
-      "source_file": "noegler/index.html",
-      "source_url": "/noegler/",
-      "answer_word_count": 49,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Må jeg opbevare min cykel i trappeopgangen, hvis der ikke er plads i cykelkælderen?",
-      "document_id": "692314bd890445e2",
-      "source_file": "Husorden.pdf",
-      "source_url": "/Husorden.pdf",
-      "answer_word_count": 46,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Kan jeg få refunderet gebyret for en nøglebrik, hvis jeg finder den igen senere?",
-      "document_id": "564eb2bb69dae7ff",
-      "source_file": "noegler/index.html",
-      "source_url": "/noegler/",
-      "answer_word_count": 49,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Er det foreningens ansvar at reparere min vandhane, hvis den drypper?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 50,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Hvem skal jeg give besked til, når jeg udlejer min lejlighed til en ny lejer?",
-      "document_id": "e8fa52cf958761a8",
-      "source_file": "udlejning/index.html",
-      "source_url": "/udlejning/",
-      "answer_word_count": 79,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Hvor skal jeg henvende mig, hvis en fremmed parkerer på min faste parkeringsplads?",
-      "document_id": "be0f688d6378011f",
-      "source_file": "parkering/index.html",
-      "source_url": "/parkering/",
-      "answer_word_count": 25,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Må jeg stille min barnevogn i opgangen, hvis den ikke står i vejen for redningsvejen?",
-      "document_id": "692314bd890445e2",
-      "source_file": "Husorden.pdf",
-      "source_url": "/Husorden.pdf",
-      "answer_word_count": 31,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Hvad er fristen for at sende forslag til den ordinære generalforsamling?",
-      "document_id": "c8d4296f8fc49b52",
-      "source_file": "generalforsamling/index.html",
-      "source_url": "/generalforsamling/",
-      "answer_word_count": 27,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Hvordan kan jeg få adgang til referater fra tidligere generalforsamlinger?",
-      "document_id": "c8d4296f8fc49b52",
-      "source_file": "generalforsamling/index.html",
-      "source_url": "/generalforsamling/",
-      "answer_word_count": 27,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Hvor finder jeg miljøskabet til farligt affald som batterier og maling?",
-      "document_id": "fc9433b29403d4f7",
-      "source_file": "affald-storskrald/index.html",
-      "source_url": "/affald-storskrald/",
-      "answer_word_count": 43,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Hvad er konsekvensen, hvis jeg lejer min lejlighed ud via Airbnb i mere end 30 dage om året?",
-      "document_id": "766b8c07b4dcf66e",
-      "source_file": "udlejning/index.html",
-      "source_url": "/udlejning/",
-      "answer_word_count": 43,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Hvem er kontaktperson for vaskeriet på Skyttegårdvej 9?",
-      "document_id": "efc6b3416bbeef32",
-      "source_file": "kontakt/index.html",
-      "source_url": "/kontakt/",
-      "answer_word_count": 53,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Må jeg fodre fugle på ejendommens fællesarealer?",
-      "document_id": "339345fc42039ac6",
-      "source_file": "Husorden.pdf",
-      "source_url": "/Husorden.pdf",
-      "answer_word_count": 17,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Skal kælderdørene altid holdes aflåste, selvom jeg bare lige skal ind og hente noget?",
-      "document_id": "b62bed061a40ddc5",
-      "source_file": "Husorden.pdf",
-      "source_url": "/Husorden.pdf",
-      "answer_word_count": 42,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Hvad er forskellen på bygningsforsikring og min egen indboforsikring?",
-      "document_id": "97716fde28e88baa",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 71,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Hvordan varsler jeg naboerne, hvis jeg skal have lukket for vandet i forbindelse med renovering af mit badeværelse?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 50,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Hvem hæfter for en vandskade, hvis den stammer fra en utæt forgrening inde i min lejlighed?",
-      "document_id": "97716fde28e88baa",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 77,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Må jeg udleje mit ekstra kælderrum til en beboer i en anden opgang?",
-      "document_id": "bb7952d2e44d9499",
-      "source_file": "kaelderrum/index.html",
-      "source_url": "/kaelderrum/",
-      "answer_word_count": 49,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Skal jeg selv sørge for at få renset afløbet i min bruser?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 50,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Hvornår skal den ordinære generalforsamling senest afholdes?",
-      "document_id": "c8d4296f8fc49b52",
-      "source_file": "generalforsamling/index.html",
-      "source_url": "/generalforsamling/",
-      "answer_word_count": 27,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Hvad gør jeg, hvis jeg har set ubudne gæster i kælderen?",
-      "document_id": "b62bed061a40ddc5",
-      "source_file": "Husorden.pdf",
-      "source_url": "/Husorden.pdf",
-      "answer_word_count": 42,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Er det tilladt at holde hund i min lejlighed?",
-      "document_id": "7cf05b95e8d5a01a",
-      "source_file": "Husorden.pdf",
-      "source_url": "/Husorden.pdf",
-      "answer_word_count": 12,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Hvordan ved jeg, om mit toilet eller vandhane falder under foreningens vedligeholdelse?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 50,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Er der regler for, hvor højt jeg må spille musik sent om aftenen?",
-      "document_id": "f857c24a7e2fd061",
-      "source_file": "Husorden.pdf",
-      "source_url": "/Husorden.pdf",
-      "answer_word_count": 36,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Hvad skal jeg gøre, hvis rengøringen i opgangen ikke er blevet udført?",
-      "document_id": "fc9433b29403d4f7",
-      "source_file": "affald-storskrald/index.html",
-      "source_url": "/affald-storskrald/",
-      "answer_word_count": 43,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Hvor kan jeg se, hvad prisen er for at leje en parkeringsplads?",
-      "document_id": "be0f688d6378011f",
-      "source_file": "parkering/index.html",
-      "source_url": "/parkering/",
-      "answer_word_count": 25,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Kan jeg få en nøglebrik til min datter, der bor hjemme?",
-      "document_id": "564eb2bb69dae7ff",
-      "source_file": "noegler/index.html",
-      "source_url": "/noegler/",
-      "answer_word_count": 49,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Hvornår starter og slutter havesæsonen for bestilling af tømning af haveaffald?",
-      "document_id": "fc9433b29403d4f7",
-      "source_file": "affald-storskrald/index.html",
-      "source_url": "/affald-storskrald/",
-      "answer_word_count": 33,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
-    },
-    {
-      "question": "Hvad gør jeg, hvis jeg har glemt at låse kælderdøren?",
-      "document_id": "b62bed061a40ddc5",
-      "source_file": "Husorden.pdf",
-      "source_url": "/Husorden.pdf",
-      "answer_word_count": 9,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-04T07:39:09.545Z"
     }
   ]
 }

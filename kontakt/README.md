@@ -15,8 +15,8 @@ Oversigt over de 9 primære aktører omkring foreningens drift, administration o
 
 | Anker-ID | Aktør | Rolle & Henvendelse | Primære handlinger |
 |---|---|---|---|
-| `#bestyrelsen` | **Bestyrelsen** | Overordnet drift, husorden, generalforsamling og parkering | Send e-mail (`bestyrelse@skyttegaardvej.dk`) |
-| `#deas` | **DEAS A/S** | Ejendomsadministration, regnskab og skadeanmeldelse | Send e-mail (`SANW@deas.dk`), Ring op (`70 30 20 20`), Anmeld skade (DEAS Selvbetjening) |
+| `#bestyrelsen` | **Bestyrelsen** | Overordnet drift, husorden, generalforsamling og parkering | Send e-mail (`bestyrelsen@skyttegaardvej.dk`) |
+| `#deas` | **DEAS A/S** | Ejendomsadministration, regnskab og skadeanmeldelse | Send e-mail (`Kundeteam1@deas.dk` / `SANW@deas.dk`), Ring op (`70 30 20 20`), Anmeld skade (DEAS Selvbetjening) |
 | `#protector` | **Protector Forsikring** | Bygningsforsikring | Vejledning til skadeanmeldelse, Besøg hjemmeside |
 | `#ista` | **ISTA Danmark A/S** | Målere, vand- og varmeregnskab | Send e-mail (`ista@ista.dk`), Ring op (`77 32 33 34`) |
 | `#hofor` | **HOFOR** | Fjernvarme og vandforsyning | Send e-mail (`kundeservice@hofor.dk`), Ring op (`33 95 33 95`) |

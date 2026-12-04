@@ -16,7 +16,7 @@ Ejerforeningens vedtægter (§ 30) fastsætter strenge grænser for korttidsudle
 
 ### 2. Procedure for udlejning (2-kolonne layout)
 - **Trin 1: Udfyld udlejningsblanket:** Hent foreningens officielle blanket (PDF eller Word), og udfyld adresse, ejers oplysninger, lejers navn samt udlejningsperiode.
-- **Trin 2: Send til bestyrelsen:** Den udfyldte og underskrevne blanket sendes til bestyrelsen på `bestyrelse@skyttegaardvej.dk`, så udlejningen kan blive registreret og godkendt.
+- **Trin 2: Send til bestyrelsen:** Den udfyldte og underskrevne blanket sendes til bestyrelsen på `bestyrelsen@skyttegaardvej.dk`, så udlejningen kan blive registreret og godkendt.
 - **Trin 3: Autoriseret navneskilt på postkassen:** Navneskiltet på postkassen udskiftes via foreningen mod gældende gebyr (`price-004`). På dørtelefonen vises ikke navn, men kun adressen. Egne klistermærker er ikke tilladt og afrenses for ejerens regning (`price-005`).
 - **Trin 4: Instruér din lejer:** Gennemgå foreningens Husorden og vedtægter samt reglerne for affalds- og storskraldssortering med lejeren før indflytning.
 
@@ -34,7 +34,7 @@ Ved godkendelse af udlejning påtager ejeren sig bl.a. følgende forpligtelser:
 Nederst på siden findes direkte adgang til den officielle blanket i to formater:
 - **PDF-format:** `dokumenter/udlejning/udlejningsblanket.pdf` (til direkte gennemsyn eller udskrivning).
 - **Word-format (.docx):** `dokumenter/udlejning/udlejningsblanket.docx` (til digital udfyldelse på computer).
-- **Indsendelse:** Kan mailes direkte til bestyrelsen på `bestyrelse@skyttegaardvej.dk`.
+- **Indsendelse:** Kan mailes direkte til bestyrelsen på `bestyrelsen@skyttegaardvej.dk`.
 
 ---
 
