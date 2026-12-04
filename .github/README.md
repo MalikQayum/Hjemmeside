@@ -1,62 +1,44 @@
-# Arkiv: Nyheder og Nyhedsbrev (`nyhed/`)
+# GitHub - Automatisering, CI/CD og driftsmiljø
 
-Denne mappe indeholder en komplet sikkerhedskopi af hjemmesidens tidligere løsning til **Nyheder og nyhedsbreve** (`nyhed/index.html`, `Nyhedsbrev.docx`, DOCX-viseren samt automatisk synkronisering fra OneDrive).
+Denne mappe indeholder konfigurationer, scripts og automatiserede workflows, der sikrer den tekniske drift, dataintegritet og synkronisering for **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
 
-Løsningen er midlertidigt fjernet fra den aktive hjemmeside, da ejerforeningen er overgået til en ekstern service til udsendelse og visning af nyheder. Koden og workflows er arkiveret her under `.github/archive/nyheder/`, så de hverken udstilles på GitHub Pages eller køres af GitHub Actions, men nemt kan genetableres, hvis samarbejdet med den eksterne service ophører.
+Indholdet herunder afvikles af GitHub Actions eller lokale driftsværktøjer og er ikke direkte en del af hjemmesidens synlige HTML-præsentation for beboerne.
 
 ---
 
-## Arkiverede filer og oprindelige placeringer
+## Mappestruktur
 
-| Fil i arkivet | Oprindelig sti (i repositoryets rod) | Funktion |
+| Undermappe | Formål og indhold | Primære teknologier |
 |---|---|---|
-| `nyhed/index.html` | `nyhed/index.html` | Nyhedssiden med indlejret DOCX-viser |
-| `nyhed/README.md` | `nyhed/README.md` | Dokumentation for nyhedssiden |
-| `Nyhedsbrev.docx` | `Nyhedsbrev.docx` | Seneste synkroniserede nyhedsbrev i Word-format |
-| `assets/js/docx-viewer.js` | `assets/js/docx-viewer.js` | Browser-script der renderer DOCX via `JSZip` og `docx-preview` |
-| `assets/css/docx-viewer.css` | `assets/css/docx-viewer.css` | Styling til den indlejrede DOCX-viser |
-| `.github/workflows/sync-onedrive-to-github.yml` | `.github/workflows/sync-onedrive-to-github.yml` | Dagligt GitHub Actions-workflow til synkronisering fra OneDrive |
-| `.github/scripts/sync-onedrive-to-github.mjs` | `.github/scripts/sync-onedrive-to-github.mjs` | Node.js-script der henter nyeste `Nyhedsbrev.docx` fra OneDrive |
+| [`workflows/`](workflows/README.md) | **GitHub Actions workflows.** YAML-definitionsfiler, der styrer automatiske kørsler på skemalagte tidspunkter (cron) eller ved hændelser (push, pull request, manual dispatch). | YAML, GitHub Actions runners (Ubuntu). |
+| [`scripts/`](scripts/README.md) | **Støttescripts til workflows.** Node.js- og hjælpescripts til vedligeholdelse og arkiveret synkronisering. | Node.js (ES-moduler), Playwright. |
+| [`archive/`](archive/nyheder/README.md) | **Arkiverede funktioner.** Sikkerhedskopi af den tidligere nyheds- og OneDrive-løsning, som kan gendannes ved behov. | HTML, CSS, JS, GitHub Actions YAML. |
+| [`nemaffald/`](nemaffald/README.md) | **NemAffald-automatiseringsmodul.** Et selvstændigt delprojekt med egen `package.json` og Playwright-scripts til ugentlig bestilling af haveaffald og storskrald via Københavns Kommunes affaldsportal. | Node.js, Playwright, PowerShell. |
 
 ---
 
-## Sådan genetablerer du nyhedsløsningen
+## Sikkerhedspolitik for hemmeligheder og variabler
 
-Hvis den eksterne nyhedsservice ophører, kan løsningen genetableres med følgende trin:
+Automatiseringerne håndterer eksterne integrationer (Google AI Studio, Københavns Kommune og evt. OneDrive ved genaktivering af arkiveret nyhedssynk). For at beskytte foreningen og beboerne gælder strenge sikkerhedsprincipper:
 
-### 1. Flyt de arkiverede filer tilbage
-Flyt filerne fra `.github/archive/nyheder/` tilbage til deres oprindelige stier i repositoryets rod:
-- `.github/archive/nyheder/nyhed/` → `nyhed/`
-- `.github/archive/nyheder/Nyhedsbrev.docx` → `Nyhedsbrev.docx`
-- `.github/archive/nyheder/assets/js/docx-viewer.js` → `assets/js/docx-viewer.js`
-- `.github/archive/nyheder/assets/css/docx-viewer.css` → `assets/css/docx-viewer.css`
-- `.github/archive/nyheder/.github/workflows/sync-onedrive-to-github.yml` → `.github/workflows/sync-onedrive-to-github.yml`
-- `.github/archive/nyheder/.github/scripts/sync-onedrive-to-github.mjs` → `.github/scripts/sync-onedrive-to-github.mjs`
+1. **Ingen hemmeligheder i kildekoden:**
+   - Adgangskoder, tokens, private API-nøgler eller personfølsomme kontaktoplysninger må **aldrig** skrives direkte i scripts, JSON-filer eller YAML-workflows.
+2. **Repository Secrets:**
+   Følgende hemmeligheder konfigureres i GitHub under **Settings → Secrets and variables → Actions**:
+   - `GEMINI_API_KEY`: API-nøgle til Gemini Flash for automatisk generering af beboerspørgsmål under chatbot-træning. Hvis den udelades, falder systemet sikkert tilbage til en lokal generator.
+   - `ONEDRIVE_EMAIL` og `ONEDRIVE_PASSWORD`: Tjenesteadgang til foreningens fælles Microsoft OneDrive (bruges af det arkiverede nyheds-workflow i `archive/nyheder/`).
+   - `NEMAFFALD_CONTACT_JSON`: Sikker JSON-streng med kontaktpersonens navn, telefon og e-mail til brug for kommunens kvitteringer ved affaldsbestillinger.
+3. **Repository Variables (Sikkerhedslåse):**
+   - `NEMAFFALD_ENABLE_SUBMISSION`: Sikkerhedsafbryder for affaldsbestilling. Er denne variabel ikke eksplicit sat til `"true"`, vil workflowet udelukkende køre i testtilstand (dry-run) uden at indsende bindende bestillinger til kommunen.
 
-*(Bemærk: Kontroller også stien i `sync-onedrive-to-github.mjs`, hvis target-stien var `Nyhedsbrev.docx` i roden.)*
+---
 
-### 2. Gendan navigation og sitemap
-1. **`sidebar.html`**: Tilføj `<li><a href="/nyhed/">Nyheder</a></li>` under gruppen `Overblik &amp; nyt`.
-2. **`404.html`**: Tilføj evt. genvejsknappen `<li><a href="/nyhed/" class="button icon solid fa-newspaper">Nyheder</a></li>` under `.actions`.
-3. **`sitemap.xml`**: Tilføj `<url><loc>https://skyttegaardvej.dk/nyhed/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`.
+## Sammenhæng med foreningens GitHub-organisation
 
-### 3. Kontrollér GitHub Secrets til OneDrive-synkronisering
-Kontrollér under **Settings → Secrets and variables → Actions**, at følgende secrets stadig er aktive:
-- `ONEDRIVE_EMAIL`
-- `ONEDRIVE_PASSWORD`
+Repositoryet er en del af foreningens officielle GitHub-organisation:
+- **Organisation:** [github.com/Vigerslev-Skyttegard](https://github.com/Vigerslev-Skyttegard)
+- **Data-repository:** `Vigerslev-Skyttegard/bestyrelsen` leverer live-data til parkeringsventelisten (`parkering/data.json`) og generalforsamlingens prisblad (`generalforsamling/prisblad.json`).
 
-### 4. Genaktiver nyheder i chatbotten (valgfrit)
-Hvis chatbotten også skal søge i nyheder og `Nyhedsbrev.docx` igen:
-1. **`chatbot/config/knowledge-config.json`**: Tilføj `"nyhed/index.html"` og `"Nyhedsbrev.docx"` under `"include"`.
-2. **`.github/workflows/update-chatbot-knowledge.yml`**: Tilføj `- "nyhed/**"` og `- "Nyhedsbrev.docx"` under `on.push.paths`.
-3. **`scripts/chatbot/build-knowledge.py`**: Tilføj `(("nyhed",), "nyheder"),` i `category_for`.
-4. **`assets/js/chatbot.js`**: Tilføj emnet `nyheder` i `TOPICS`, `PREDEFINED_ANSWERS` og `intents`.
-5. **`scripts/chatbot/test-chatbot.js`**: Opdater `expectedTopics` og tilføj søgetesten for `nyheder`.
-6. Kør derefter:
-   ```bash
-   python scripts/chatbot/build-knowledge.py
-   python scripts/chatbot/validate-knowledge.py
-   node scripts/chatbot/test-chatbot.js
-   ```
+---
 
-*Arkiveret: 2026-11-30*
+[Tilbage til repositoryoversigten](../README.md)
