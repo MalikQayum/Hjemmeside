@@ -46,6 +46,20 @@
     overlays[categoryConfig[key].label] = layerGroups[key];
   });
 
+  function formatPublicDescription(rawDescription) {
+    if (!rawDescription) return "";
+    return rawDescription
+      .split(/\r?\n/)
+      .filter((line) => {
+        const trimmed = line.trim();
+        if (!trimmed) return false;
+        if (/^kilder?\s*:/i.test(trimmed)) return false;
+        if (/^https?:\/\/(www\.)?openstreetmap\.org\/?$/i.test(trimmed)) return false;
+        return true;
+      })
+      .join("\n");
+  }
+
   function popupContent(properties) {
     const wrapper = document.createElement("div");
 
@@ -54,10 +68,11 @@
     title.textContent = properties.name || "Sted";
     wrapper.appendChild(title);
 
-    if (properties.description) {
+    const publicDescription = formatPublicDescription(properties.description);
+    if (publicDescription) {
       const description = document.createElement("div");
       description.className = "map-popup-description";
-      description.textContent = properties.description;
+      description.textContent = publicDescription;
       wrapper.appendChild(description);
     }
 
