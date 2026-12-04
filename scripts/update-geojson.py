@@ -2,8 +2,9 @@
 """Build the public area-map GeoJSON from manual features and OpenStreetMap.
 
 Manual features always win and are never removed by this script.
-OpenStreetMap features are added for grocery stores, schools, bus stops and
-railway stations within the configured radius.
+OpenStreetMap features are added for grocery stores, schools and railway
+stations within the configured radius. Bus stops and transport hubs are
+curated in the manual GeoJSON so only the nearest stops and key hubs appear.
 """
 from __future__ import annotations
 
@@ -29,7 +30,7 @@ RADIUS_METERS = 1500
 OVERPASS_ENDPOINTS = [
     "https://overpass-api.de/api/interpreter",
     "https://overpass.kumi.systems/api/interpreter",
-    "https://overpass.nchc.org.tw/api/interpreter",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
 ]
 
 CATEGORY_LABELS = {
@@ -42,10 +43,14 @@ CATEGORY_LABELS = {
 # Conservative distance thresholds. A close manual feature suppresses an
 # automatic duplicate, but manual features themselves are never removed.
 DEDUP_METERS = {
-    "grocery": 35,
+    "grocery": 65,
     "school": 60,
-    "bus": 15,
-    "train": 60,
+    "train": 180,
+}
+
+# Sortliste over steder fra OpenStreetMap (case-insensitiv delstreng), der ikke må vises på kortet.
+EXCLUDED_NAMES = {
+    "pak foods",
 }
 
 
@@ -92,8 +97,6 @@ def overpass_query() -> str:
 (
   nwr{area}[shop~"^(supermarket|convenience)$"];
   nwr{area}[amenity=school];
-  nwr{area}[highway=bus_stop];
-  nwr{area}[public_transport=platform][bus=yes];
   nwr{area}[railway~"^(station|halt)$"];
   nwr{area}[public_transport=station];
 );
@@ -135,10 +138,7 @@ def fetch_overpass() -> list[dict[str, Any]]:
 def classify(tags: dict[str, str]) -> str | None:
     if tags.get("amenity") == "school":
         return "school"
-    if tags.get("highway") == "bus_stop":
-        return "bus"
-    if tags.get("public_transport") == "platform" and tags.get("bus") == "yes":
-        return "bus"
+    # Busstoppesteder/knudepunkter styres kurateret i den manuelle GeoJSON for at undgå stop-støj.
     if tags.get("railway") in {"station", "halt"}:
         return "train"
     if tags.get("public_transport") == "station":
@@ -174,6 +174,9 @@ def to_feature(element: dict[str, Any]) -> dict[str, Any] | None:
     name = tags.get("name") or tags.get("brand") or tags.get("operator")
     if not name:
         # Unnamed platforms/stops are not useful as public map markers.
+        return None
+    normalized_name = name.strip().casefold()
+    if any(excluded in normalized_name for excluded in EXCLUDED_NAMES):
         return None
 
     address_parts = [
@@ -237,9 +240,16 @@ def is_duplicate(candidate: dict[str, Any], existing: list[dict[str, Any]]) -> b
             return True
 
         existing_point = feature_point(item)
-        if existing_point and threshold:
+        if existing_point:
             distance = haversine_m(*candidate_point, *existing_point)
-            if distance <= threshold:
+            if threshold and distance <= threshold:
+                return True
+            if (
+                distance <= 150
+                and candidate_name
+                and existing_name
+                and (candidate_name in existing_name or existing_name in candidate_name)
+            ):
                 return True
     return False
 

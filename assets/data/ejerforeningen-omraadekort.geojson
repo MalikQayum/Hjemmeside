@@ -4,23 +4,6 @@
     {
       "type": "Feature",
       "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4828321,
-          55.6617458
-        ]
-      },
-      "properties": {
-        "name": "Centrum: Vigerslevvej 144",
-        "description": "Centrum for radiuscirklen. 55.6617458, 12.4828321.",
-        "category": "center",
-        "categoryLabel": "Centrum",
-        "source": "manual"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
         "type": "Polygon",
         "coordinates": [
           [
@@ -428,40 +411,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          12.48187652,
-          55.66168212
-        ]
-      },
-      "properties": {
-        "name": "Skyttegårdvej 1-11 (60 m)",
-        "description": "Adresse: Skyttegårdvej 1-11, 2500 Valby\nDel af Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148. Placeringen er vejledende og repræsenterer ejendommen på Skyttegårdvej.\nAfstand fra Vigerslevvej 144: ca. 60 m i luftlinje.\nKilde: https://www.boligsiden.dk/",
-        "category": "association",
-        "categoryLabel": "Ejerforeningen",
-        "source": "manual"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.48287147,
-          55.66165206
-        ]
-      },
-      "properties": {
-        "name": "Vigerslevvej 144-148 (11 m)",
-        "description": "Adresse: Vigerslevvej 144-148, 2500 Valby\nDel af Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148. Radiusmålingens centrum er den konkrete adresse Vigerslevvej 144.\nAfstand fra Vigerslevvej 144: ca. 11 m i luftlinje.\nKilde: https://www.boligiq.dk/ejendom/vigerslevvej-144-2500-valby/167454",
-        "category": "association",
-        "categoryLabel": "Ejerforeningen",
-        "source": "manual"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           12.483481,
           55.661835
         ]
@@ -654,8 +603,8 @@
         ]
       },
       "properties": {
-        "name": "Landlystvej - bus 10 (64 m)",
-        "description": "Adresse: Landlystvej ved Vigerslevvej, 2500 Valby\nBusstoppested. Buslinje 10. Placering fra OpenStreetMap.\nAfstand fra Vigerslevvej 144: ca. 64 m i luftlinje.\nKilde: https://mapcarta.com/N7022561215",
+        "name": "Landlystvej - bus 10 (begge retninger, 32-64 m)",
+        "description": "Adresse: Landlystvej ved Vigerslevvej, 2500 Valby\nNærmeste busstoppested til ejerforeningen for buslinje 10 i begge retninger (mod Brønshøj Torv ca. 64 m væk og på den modsatte side af Vigerslevvej mod Åmarken St. ca. 32 m væk).\nAfstand fra Vigerslevvej 144: ca. 32-64 m i luftlinje.\nKilde: https://mapcarta.com/N7022561215",
         "category": "bus",
         "categoryLabel": "Busstoppesteder",
         "source": "manual"
@@ -666,13 +615,13 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          12.48432,
-          55.6589
+          12.489827,
+          55.658683
         ]
       },
       "properties": {
-        "name": "Lykkebovej - bus 10 (330 m)",
-        "description": "Adresse: Lykkebovej ved Vigerslevvej, 2500 Valby\nBusstoppested. Buslinje 10.\nAfstand fra Vigerslevvej 144: ca. 330 m i luftlinje.\nKilde: https://stoppested.app/stoppesteder/7147-lykkebovej-vigerslevvej",
+        "name": "Vigerslev Kirke (Vigerslev Allé) - bus 11 (begge retninger, 555-570 m)",
+        "description": "Adresse: Vigerslev Allé ved Vigerslev Kirke, 2500 Valby\nNærmeste busstoppested for buslinje 11 i begge retninger (mod Rådhuspladsen St. og Avedøre St.; stoppestederne ligger på hver sin side af Vigerslev Allé, ca. 555-570 m væk).\nAfstand fra Vigerslevvej 144: ca. 555-570 m i luftlinje.\nKilde: https://www.openstreetmap.org/node/1308199201",
         "category": "bus",
         "categoryLabel": "Busstoppesteder",
         "source": "manual"
@@ -683,13 +632,47 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          12.4905,
-          55.67029
+          12.47421,
+          55.66484
         ]
       },
       "properties": {
-        "name": "Vigerslevvej (Valby Langgade) - bus (1065 m)",
-        "description": "Adresse: Vigerslevvej ved Valby Langgade, 2500 Valby\nBusstoppested ved Valby Langgade. Stoppestedets linjer og position fremgår af Rejseplanen/stopdata.\nAfstand fra Vigerslevvej 144: ca. 1065 m i luftlinje.\nKilde: https://stoppested.app/stoppesteder/1438-vigerslevvej-valby-langgade",
+        "name": "Hvidovre St. - busknudepunkt: bus 22 & 132 (641 m)",
+        "description": "Adresse: Hvidovrevej ved Hvidovre Station, 2650 Hvidovre\nBusterminal og knudepunkt ved Hvidovre Station med buslinje 22 og 132 samt omstigning til S-tog (linje B).\nAfstand fra Vigerslevvej 144: ca. 641 m i luftlinje.\nKilde: OpenStreetMap",
+        "category": "bus",
+        "categoryLabel": "Busstoppesteder",
+        "source": "manual"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.48586,
+          55.65486
+        ]
+      },
+      "properties": {
+        "name": "Vigerslevvej / Vigerslev Allé - busknudepunkt: bus 1A, 10 & 11 (789 m)",
+        "description": "Adresse: Vigerslevvej ved Vigerslev Allé / Folehaven, 2500 Valby\nBusknudepunkt mod syd med omstigning mellem buslinje 1A, 10 og 11 (stoppestederne i begge retninger ligger omkring krydset, ca. 693-838 m væk).\nAfstand fra Vigerslevvej 144: ca. 789 m i luftlinje.\nKilde: OpenStreetMap",
+        "category": "bus",
+        "categoryLabel": "Busstoppesteder",
+        "source": "manual"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.49294,
+          55.65691
+        ]
+      },
+      "properties": {
+        "name": "Hornemanns Vænge / Centerparken - bus 23 & 133 (831 m)",
+        "description": "Adresse: Hornemanns Vænge / Centerparken, 2500 Valby\nNærmeste stoppesteder mod sydøst for buslinje 23 og 133 (mod Klampenborg/Avedøre ved Hornemanns Vænge ca. 831 m væk og mod Valby St. ved Centerparken ca. 835 m væk).\nAfstand fra Vigerslevvej 144: ca. 831 m i luftlinje.\nKilde: OpenStreetMap",
         "category": "bus",
         "categoryLabel": "Busstoppesteder",
         "source": "manual"
@@ -705,8 +688,25 @@
         ]
       },
       "properties": {
-        "name": "Valby Langgade (Vigerslevvej) - bus (993 m)",
-        "description": "Adresse: Valby Langgade ved Vigerslevvej, 2500 Valby\nBusstoppested for bl.a. linje 10.\nAfstand fra Vigerslevvej 144: ca. 993 m i luftlinje.\nKilde: https://stoppested.app/stoppesteder/7143-valby-langgade-vigerslevvej",
+        "name": "Valby Langgade / Vigerslevvej - busknudepunkt: bus 10, 26 & 93N (993 m)",
+        "description": "Adresse: Valby Langgade ved Vigerslevvej, 2500 Valby\nBusknudepunkt i krydset Valby Langgade og Vigerslevvej med buslinje 10, 26 og natbus 93N (begge retninger ved krydset ligger ca. 993-1065 m fra ejendommen).\nAfstand fra Vigerslevvej 144: ca. 993 m i luftlinje.\nKilde: https://stoppested.app/stoppesteder/7143-valby-langgade-vigerslevvej",
+        "category": "bus",
+        "categoryLabel": "Busstoppesteder",
+        "source": "manual"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.48335,
+          55.67255
+        ]
+      },
+      "properties": {
+        "name": "Peter Bangs Vej / Roskildevej - bus 7A & 21 (1202 m)",
+        "description": "Adresse: Roskildevej ved Peter Bangs Vej, 2500 Valby\nNærmeste stoppested mod nord for buslinje 7A og 21 (begge retninger langs Roskildevej ligger ca. 1202-1222 m fra ejendommen).\nAfstand fra Vigerslevvej 144: ca. 1202 m i luftlinje.\nKilde: OpenStreetMap",
         "category": "bus",
         "categoryLabel": "Busstoppesteder",
         "source": "manual"
@@ -722,8 +722,8 @@
         ]
       },
       "properties": {
-        "name": "Ålholm Plads (Roskildevej) - bus (1260 m)",
-        "description": "Adresse: Ålholm Plads ved Roskildevej, 2500 Valby\nBusstoppested. Flere buslinjer betjener Ålholm Plads.\nAfstand fra Vigerslevvej 144: ca. 1260 m i luftlinje.\nKilde: https://stoppested.app/stoppesteder/4491-aalholm-plads-roskildevej",
+        "name": "Ålholm Plads (Roskildevej) - busknudepunkt: bus 7A, 10, 21, 22, 26 & 93N (1260 m)",
+        "description": "Adresse: Ålholm Plads ved Roskildevej, 2500 Valby\nStørre busknudepunkt på Roskildevej og Ålholmvej med buslinje 7A, 10, 21, 22, 26 og natbus 93N samt kort gåafstand til Ålholm Station (S-tog linje F).\nAfstand fra Vigerslevvej 144: ca. 1260 m i luftlinje.\nKilde: https://stoppested.app/stoppesteder/4491-aalholm-plads-roskildevej",
         "category": "bus",
         "categoryLabel": "Busstoppesteder",
         "source": "manual"
@@ -802,23 +802,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          12.48288,
-          55.6616
-        ]
-      },
-      "properties": {
-        "name": "Vigerslevvej - delvist i Ålholm-zonen (16 m)",
-        "description": "Adresse: Vigerslevvej, 2500 Valby\nVigerslevvej er delvist omfattet af Ålholm-zonen. I tidsbegrænsede dele er parkering gratis i op til 3 timer på hverdage kl. 08-22 med p-skive. Det gælder ikke nødvendigvis hele vejen eller denne side af vejen - følg altid skiltningen på stedet.\nAfstand fra Vigerslevvej 144: ca. 16 m i luftlinje.\nKilde: https://www.kk.dk/borger/parkering-trafik-og-veje/parkering/priser-og-parkeringszoner",
-        "category": "parkingLimited",
-        "categoryLabel": "Tidsbegrænset parkering",
-        "source": "manual"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           12.48187652,
           55.66168212
         ]
@@ -829,806 +812,6 @@
         "category": "parkingPrivate",
         "categoryLabel": "Privat parkering",
         "source": "manual"
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Centerparken",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 835 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 4691088068,
-        "osm_url": "https://www.openstreetmap.org/node/4691088068"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4896994,
-          55.6553079
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Damhustorvet",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 1305 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 4450182035,
-        "osm_url": "https://www.openstreetmap.org/node/4450182035"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4751342,
-          55.6726513
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Damhustorvet (Hvidovrevej)",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 1275 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 4450182036,
-        "osm_url": "https://www.openstreetmap.org/node/4450182036"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4742832,
-          55.6721508
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Damhustorvet (Roskildevej)",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 1386 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 4450182038,
-        "osm_url": "https://www.openstreetmap.org/node/4450182038"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4720826,
-          55.6726389
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Danhaven",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 1241 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 4688332561,
-        "osm_url": "https://www.openstreetmap.org/node/4688332561"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4934956,
-          55.6523452
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Fengersvej",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 1412 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 1191099071,
-        "osm_url": "https://www.openstreetmap.org/node/1191099071"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.5052953,
-          55.6609358
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Folehaven",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 1004 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 4459223565,
-        "osm_url": "https://www.openstreetmap.org/node/4459223565"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4881126,
-          55.6532259
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Gladbovej",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 726 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 1308199163,
-        "osm_url": "https://www.openstreetmap.org/node/1308199163"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.493755,
-          55.6595885
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Hansstedvej",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 446 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 7022561212,
-        "osm_url": "https://www.openstreetmap.org/node/7022561212"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4844693,
-          55.6656485
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Hendriksholm Kirke",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 1298 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 7130882697,
-        "osm_url": "https://www.openstreetmap.org/node/7130882697"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4663114,
-          55.6687773
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Hestehaven",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 1497 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 4688332564,
-        "osm_url": "https://www.openstreetmap.org/node/4688332564"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4987017,
-          55.6516944
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Holmelundsvej",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 577 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 4694141620,
-        "osm_url": "https://www.openstreetmap.org/node/4694141620"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4736399,
-          55.6615552
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Hornemanns Vænge",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 831 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 2456026897,
-        "osm_url": "https://www.openstreetmap.org/node/2456026897"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.492936,
-          55.6569109
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Hvidovre Butikstorv",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 1031 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 4694141625,
-        "osm_url": "https://www.openstreetmap.org/node/4694141625"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.474622,
-          55.6537148
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Hvidovre St.",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 641 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 4694141618,
-        "osm_url": "https://www.openstreetmap.org/node/4694141618"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4742125,
-          55.6648353
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Hvidovregade",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 1034 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 4688391745,
-        "osm_url": "https://www.openstreetmap.org/node/4688391745"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4791518,
-          55.652682
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Krogstens Alle",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 1273 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 4459223566,
-        "osm_url": "https://www.openstreetmap.org/node/4459223566"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4818284,
-          55.6503095
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Krogstens Allé",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 1226 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 4459223567,
-        "osm_url": "https://www.openstreetmap.org/node/4459223567"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4831662,
-          55.650718
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Landlystvej",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 32 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 7022561214,
-        "osm_url": "https://www.openstreetmap.org/node/7022561214"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4830303,
-          55.6614828
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Langgade Station",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 1421 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 1885687428,
-        "osm_url": "https://www.openstreetmap.org/node/1885687428"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.5034085,
-          55.6670918
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Lykkebovej",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 288 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 7022561216,
-        "osm_url": "https://www.openstreetmap.org/node/7022561216"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4843056,
-          55.6592889
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Maribovej",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 729 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 3883427209,
-        "osm_url": "https://www.openstreetmap.org/node/3883427209"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4874579,
-          55.6677607
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Nakskovvej",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 1077 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 1885687436,
-        "osm_url": "https://www.openstreetmap.org/node/1885687436"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4941263,
-          55.6690446
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Nøddehaven",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 1432 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 4688332567,
-        "osm_url": "https://www.openstreetmap.org/node/4688332567"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.5015154,
-          55.6543399
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Peter Bangs Vej",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 1222 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 6989725665,
-        "osm_url": "https://www.openstreetmap.org/node/6989725665"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4837699,
-          55.6727251
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Randrupvej",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 1442 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 4694141613,
-        "osm_url": "https://www.openstreetmap.org/node/4694141613"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4691632,
-          55.6721687
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Rosenhøj",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 1236 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 1308257426,
-        "osm_url": "https://www.openstreetmap.org/node/1308257426"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4761478,
-          55.6512895
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Skellet",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 1437 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 1785099188,
-        "osm_url": "https://www.openstreetmap.org/node/1785099188"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4960305,
-          55.6723079
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Søndervangs Allé",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 1099 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 4688332560,
-        "osm_url": "https://www.openstreetmap.org/node/4688332560"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4892472,
-          55.6525478
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Søndre Alle",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 1310 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 1885687424,
-        "osm_url": "https://www.openstreetmap.org/node/1885687424"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.5011607,
-          55.66739
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Vigerslev Allé",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 693 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 4459223569,
-        "osm_url": "https://www.openstreetmap.org/node/4459223569"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4860728,
-          55.6557863
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Vigerslev Allé St.",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 1030 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 1191126877,
-        "osm_url": "https://www.openstreetmap.org/node/1191126877"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.498977,
-          55.6600697
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Vigerslev Kirke",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 570 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 1308199151,
-        "osm_url": "https://www.openstreetmap.org/node/1308199151"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4900491,
-          55.658627
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Vigerslevvej",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 1046 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 1885687470,
-        "osm_url": "https://www.openstreetmap.org/node/1885687470"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4909187,
-          55.6699752
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Åhaven",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 1459 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 4691088065,
-        "osm_url": "https://www.openstreetmap.org/node/4691088065"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4911737,
-          55.6494966
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Ålholm Plads",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 1235 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 760668563,
-        "osm_url": "https://www.openstreetmap.org/node/760668563"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4892987,
-          55.6722328
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Ålholm St. (Roskildevej)",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 1354 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 298078807,
-        "osm_url": "https://www.openstreetmap.org/node/298078807"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4933876,
-          55.6723634
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Ålholm station",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 1363 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 1785106045,
-        "osm_url": "https://www.openstreetmap.org/node/1785106045"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4929745,
-          55.6725854
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Åstrupgårdsvej",
-        "description": "Busstoppesteder\nAfstand fra Vigerslevvej 144: ca. 733 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "bus",
-        "categoryLabel": "Busstoppesteder",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 4694141622,
-        "osm_url": "https://www.openstreetmap.org/node/4694141622"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4732806,
-          55.6579551
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "365discount",
-        "description": "Dagligvarebutikker\nAfstand fra Vigerslevvej 144: ca. 1306 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "grocery",
-        "categoryLabel": "Dagligvarebutikker",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 1085763290,
-        "osm_url": "https://www.openstreetmap.org/node/1085763290"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.5036091,
-          55.6610435
-        ]
       }
     },
     {
@@ -1694,46 +877,6 @@
     {
       "type": "Feature",
       "properties": {
-        "name": "Kvickly",
-        "description": "Dagligvarebutikker\nAfstand fra Vigerslevvej 144: ca. 1066 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "grocery",
-        "categoryLabel": "Dagligvarebutikker",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 13570034461,
-        "osm_url": "https://www.openstreetmap.org/node/13570034461"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4742568,
-          55.653473
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Lidl",
-        "description": "Dagligvarebutikker\nAfstand fra Vigerslevvej 144: ca. 1239 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "grocery",
-        "categoryLabel": "Dagligvarebutikker",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 6571048769,
-        "osm_url": "https://www.openstreetmap.org/node/6571048769"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4845042,
-          55.6728495
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
         "name": "Netto",
         "description": "Dagligvarebutikker\nAfstand fra Vigerslevvej 144: ca. 456 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
         "category": "grocery",
@@ -1748,26 +891,6 @@
         "coordinates": [
           12.4763866,
           55.6636494
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Pak Foods Store and Candy Shop",
-        "description": "Dagligvarebutikker\nAfstand fra Vigerslevvej 144: ca. 72 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
-        "category": "grocery",
-        "categoryLabel": "Dagligvarebutikker",
-        "source": "openstreetmap",
-        "osm_type": "node",
-        "osm_id": 7548959759,
-        "osm_url": "https://www.openstreetmap.org/node/7548959759"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4830866,
-          55.6611137
         ]
       }
     },

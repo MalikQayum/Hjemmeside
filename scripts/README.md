@@ -10,7 +10,7 @@ Denne mappe indeholder hjælpescripts i Python og JavaScript til databehandling,
 - **Formål:** Opdaterer og beriger GeoJSON-dataene for områdekortet på forsiden.
 - **Funktion:**
   - Læser de manuelt registrerede steder i `assets/data/ejerforeningen-omraadekort-manual.geojson`.
-  - Forespørger OpenStreetMap (Overpass API) efter relevante offentlige faciliteter (skoler, togstationer, busstoppesteder, supermarkeder m.v.) inden for 1,5 km fra ejerforeningen.
+  - Forespørger OpenStreetMap (Overpass API) efter relevante offentlige faciliteter (skoler, togstationer, supermarkeder m.v.) inden for 1,5 km fra ejerforeningen, mens busstoppesteder og knudepunkter holdes kurateret i den manuelle fil for at undgå kortstøj.
   - Filtrerer nærliggende dubletter og samler alt i `assets/data/ejerforeningen-omraadekort.geojson`.
 - **Kørsel:**
   ```bash

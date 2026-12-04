@@ -4,23 +4,6 @@
     {
       "type": "Feature",
       "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.4828321,
-          55.6617458
-        ]
-      },
-      "properties": {
-        "name": "Centrum: Vigerslevvej 144",
-        "description": "Centrum for radiuscirklen. 55.6617458, 12.4828321.",
-        "category": "center",
-        "categoryLabel": "Centrum",
-        "source": "manual"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
         "type": "Polygon",
         "coordinates": [
           [
@@ -428,40 +411,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          12.48187652,
-          55.66168212
-        ]
-      },
-      "properties": {
-        "name": "Skyttegårdvej 1-11 (60 m)",
-        "description": "Adresse: Skyttegårdvej 1-11, 2500 Valby\nDel af Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148. Placeringen er vejledende og repræsenterer ejendommen på Skyttegårdvej.\nAfstand fra Vigerslevvej 144: ca. 60 m i luftlinje.\nKilde: https://www.boligsiden.dk/",
-        "category": "association",
-        "categoryLabel": "Ejerforeningen",
-        "source": "manual"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.48287147,
-          55.66165206
-        ]
-      },
-      "properties": {
-        "name": "Vigerslevvej 144-148 (11 m)",
-        "description": "Adresse: Vigerslevvej 144-148, 2500 Valby\nDel af Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148. Radiusmålingens centrum er den konkrete adresse Vigerslevvej 144.\nAfstand fra Vigerslevvej 144: ca. 11 m i luftlinje.\nKilde: https://www.boligiq.dk/ejendom/vigerslevvej-144-2500-valby/167454",
-        "category": "association",
-        "categoryLabel": "Ejerforeningen",
-        "source": "manual"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           12.483481,
           55.661835
         ]
@@ -654,8 +603,8 @@
         ]
       },
       "properties": {
-        "name": "Landlystvej - bus 10 (64 m)",
-        "description": "Adresse: Landlystvej ved Vigerslevvej, 2500 Valby\nBusstoppested. Buslinje 10. Placering fra OpenStreetMap.\nAfstand fra Vigerslevvej 144: ca. 64 m i luftlinje.\nKilde: https://mapcarta.com/N7022561215",
+        "name": "Landlystvej - bus 10 (begge retninger, 32-64 m)",
+        "description": "Adresse: Landlystvej ved Vigerslevvej, 2500 Valby\nNærmeste busstoppested til ejerforeningen for buslinje 10 i begge retninger (mod Brønshøj Torv ca. 64 m væk og på den modsatte side af Vigerslevvej mod Åmarken St. ca. 32 m væk).\nAfstand fra Vigerslevvej 144: ca. 32-64 m i luftlinje.\nKilde: https://mapcarta.com/N7022561215",
         "category": "bus",
         "categoryLabel": "Busstoppesteder",
         "source": "manual"
@@ -666,13 +615,13 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          12.48432,
-          55.6589
+          12.489827,
+          55.658683
         ]
       },
       "properties": {
-        "name": "Lykkebovej - bus 10 (330 m)",
-        "description": "Adresse: Lykkebovej ved Vigerslevvej, 2500 Valby\nBusstoppested. Buslinje 10.\nAfstand fra Vigerslevvej 144: ca. 330 m i luftlinje.\nKilde: https://stoppested.app/stoppesteder/7147-lykkebovej-vigerslevvej",
+        "name": "Vigerslev Kirke (Vigerslev Allé) - bus 11 (begge retninger, 555-570 m)",
+        "description": "Adresse: Vigerslev Allé ved Vigerslev Kirke, 2500 Valby\nNærmeste busstoppested for buslinje 11 i begge retninger (mod Rådhuspladsen St. og Avedøre St.; stoppestederne ligger på hver sin side af Vigerslev Allé, ca. 555-570 m væk).\nAfstand fra Vigerslevvej 144: ca. 555-570 m i luftlinje.\nKilde: https://www.openstreetmap.org/node/1308199201",
         "category": "bus",
         "categoryLabel": "Busstoppesteder",
         "source": "manual"
@@ -683,13 +632,47 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          12.4905,
-          55.67029
+          12.47421,
+          55.66484
         ]
       },
       "properties": {
-        "name": "Vigerslevvej (Valby Langgade) - bus (1065 m)",
-        "description": "Adresse: Vigerslevvej ved Valby Langgade, 2500 Valby\nBusstoppested ved Valby Langgade. Stoppestedets linjer og position fremgår af Rejseplanen/stopdata.\nAfstand fra Vigerslevvej 144: ca. 1065 m i luftlinje.\nKilde: https://stoppested.app/stoppesteder/1438-vigerslevvej-valby-langgade",
+        "name": "Hvidovre St. - busknudepunkt: bus 22 & 132 (641 m)",
+        "description": "Adresse: Hvidovrevej ved Hvidovre Station, 2650 Hvidovre\nBusterminal og knudepunkt ved Hvidovre Station med buslinje 22 og 132 samt omstigning til S-tog (linje B).\nAfstand fra Vigerslevvej 144: ca. 641 m i luftlinje.\nKilde: OpenStreetMap",
+        "category": "bus",
+        "categoryLabel": "Busstoppesteder",
+        "source": "manual"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.48586,
+          55.65486
+        ]
+      },
+      "properties": {
+        "name": "Vigerslevvej / Vigerslev Allé - busknudepunkt: bus 1A, 10 & 11 (789 m)",
+        "description": "Adresse: Vigerslevvej ved Vigerslev Allé / Folehaven, 2500 Valby\nBusknudepunkt mod syd med omstigning mellem buslinje 1A, 10 og 11 (stoppestederne i begge retninger ligger omkring krydset, ca. 693-838 m væk).\nAfstand fra Vigerslevvej 144: ca. 789 m i luftlinje.\nKilde: OpenStreetMap",
+        "category": "bus",
+        "categoryLabel": "Busstoppesteder",
+        "source": "manual"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.49294,
+          55.65691
+        ]
+      },
+      "properties": {
+        "name": "Hornemanns Vænge / Centerparken - bus 23 & 133 (831 m)",
+        "description": "Adresse: Hornemanns Vænge / Centerparken, 2500 Valby\nNærmeste stoppesteder mod sydøst for buslinje 23 og 133 (mod Klampenborg/Avedøre ved Hornemanns Vænge ca. 831 m væk og mod Valby St. ved Centerparken ca. 835 m væk).\nAfstand fra Vigerslevvej 144: ca. 831 m i luftlinje.\nKilde: OpenStreetMap",
         "category": "bus",
         "categoryLabel": "Busstoppesteder",
         "source": "manual"
@@ -705,8 +688,25 @@
         ]
       },
       "properties": {
-        "name": "Valby Langgade (Vigerslevvej) - bus (993 m)",
-        "description": "Adresse: Valby Langgade ved Vigerslevvej, 2500 Valby\nBusstoppested for bl.a. linje 10.\nAfstand fra Vigerslevvej 144: ca. 993 m i luftlinje.\nKilde: https://stoppested.app/stoppesteder/7143-valby-langgade-vigerslevvej",
+        "name": "Valby Langgade / Vigerslevvej - busknudepunkt: bus 10, 26 & 93N (993 m)",
+        "description": "Adresse: Valby Langgade ved Vigerslevvej, 2500 Valby\nBusknudepunkt i krydset Valby Langgade og Vigerslevvej med buslinje 10, 26 og natbus 93N (begge retninger ved krydset ligger ca. 993-1065 m fra ejendommen).\nAfstand fra Vigerslevvej 144: ca. 993 m i luftlinje.\nKilde: https://stoppested.app/stoppesteder/7143-valby-langgade-vigerslevvej",
+        "category": "bus",
+        "categoryLabel": "Busstoppesteder",
+        "source": "manual"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.48335,
+          55.67255
+        ]
+      },
+      "properties": {
+        "name": "Peter Bangs Vej / Roskildevej - bus 7A & 21 (1202 m)",
+        "description": "Adresse: Roskildevej ved Peter Bangs Vej, 2500 Valby\nNærmeste stoppested mod nord for buslinje 7A og 21 (begge retninger langs Roskildevej ligger ca. 1202-1222 m fra ejendommen).\nAfstand fra Vigerslevvej 144: ca. 1202 m i luftlinje.\nKilde: OpenStreetMap",
         "category": "bus",
         "categoryLabel": "Busstoppesteder",
         "source": "manual"
@@ -722,8 +722,8 @@
         ]
       },
       "properties": {
-        "name": "Ålholm Plads (Roskildevej) - bus (1260 m)",
-        "description": "Adresse: Ålholm Plads ved Roskildevej, 2500 Valby\nBusstoppested. Flere buslinjer betjener Ålholm Plads.\nAfstand fra Vigerslevvej 144: ca. 1260 m i luftlinje.\nKilde: https://stoppested.app/stoppesteder/4491-aalholm-plads-roskildevej",
+        "name": "Ålholm Plads (Roskildevej) - busknudepunkt: bus 7A, 10, 21, 22, 26 & 93N (1260 m)",
+        "description": "Adresse: Ålholm Plads ved Roskildevej, 2500 Valby\nStørre busknudepunkt på Roskildevej og Ålholmvej med buslinje 7A, 10, 21, 22, 26 og natbus 93N samt kort gåafstand til Ålholm Station (S-tog linje F).\nAfstand fra Vigerslevvej 144: ca. 1260 m i luftlinje.\nKilde: https://stoppested.app/stoppesteder/4491-aalholm-plads-roskildevej",
         "category": "bus",
         "categoryLabel": "Busstoppesteder",
         "source": "manual"
@@ -794,23 +794,6 @@
         "description": "Adresse: Skyttegårdvej, 2500 Valby\nVejledende område for offentlig gadeparkering. De kontrollerede kommunale zoneoversigter viste ikke Skyttegårdvej som betalings- eller tidsbegrænset zone. Dette er ikke en garanti for ledige pladser. Følg altid lokal skiltning og afmærkning.\nAfstand fra Vigerslevvej 144: ca. 58 m i luftlinje.\nKilde: https://www.kk.dk/borger/parkering-trafik-og-veje/parkering/priser-og-parkeringszoner",
         "category": "parkingFree",
         "categoryLabel": "Offentlig gadeparkering",
-        "source": "manual"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          12.48288,
-          55.6616
-        ]
-      },
-      "properties": {
-        "name": "Vigerslevvej - delvist i Ålholm-zonen (16 m)",
-        "description": "Adresse: Vigerslevvej, 2500 Valby\nVigerslevvej er delvist omfattet af Ålholm-zonen. I tidsbegrænsede dele er parkering gratis i op til 3 timer på hverdage kl. 08-22 med p-skive. Det gælder ikke nødvendigvis hele vejen eller denne side af vejen - følg altid skiltningen på stedet.\nAfstand fra Vigerslevvej 144: ca. 16 m i luftlinje.\nKilde: https://www.kk.dk/borger/parkering-trafik-og-veje/parkering/priser-og-parkeringszoner",
-        "category": "parkingLimited",
-        "categoryLabel": "Tidsbegrænset parkering",
         "source": "manual"
       }
     },
