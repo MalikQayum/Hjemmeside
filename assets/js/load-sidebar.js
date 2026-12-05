@@ -66,7 +66,8 @@
     loadChatbot();
   };
 
-  fetch(new URL("/sidebar.html", document.baseURI))
+  const sidebarUrl = new URL("/sidebar.html", document.baseURI);
+  fetch(sidebarUrl, { cache: "no-store" })
     .then((response) => {
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);

@@ -130,7 +130,16 @@
 
 @media screen and (max-width: 600px) {
   .contact-card-box {
-    padding: 1.35em;
+    padding: 1.15em;
+  }
+
+  .info-contact-form input[type="checkbox"] + label.info-contact-checkbox-label {
+    min-height: 44px;
+  }
+
+  .info-contact-status .status-actions .button {
+    flex: 1 1 100%;
+    width: 100%;
   }
 }
 

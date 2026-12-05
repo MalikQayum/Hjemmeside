@@ -51,6 +51,10 @@
   }
 }
 
+.home-video-section h2 {
+  margin-top: 1.15em;
+}
+
 
 /* =========================================================
    Homepage - nederste række: områdekort og information
@@ -130,6 +134,10 @@
 }
 
 @media screen and (max-width: 980px) {
+  .home-lower-section {
+    margin-top: 1.75em;
+  }
+
   .home-lower-columns > .col-6 {
     display: block;
   }
@@ -146,8 +154,19 @@
 
 @media screen and (max-width: 480px) {
   .home-area-map {
-    height: 400px;
-    min-height: 340px;
+    height: clamp(320px, 52vh, 410px);
+    min-height: 320px;
+  }
+
+  .home-area-map .leaflet-popup-content {
+    max-width: min(240px, 68vw);
+    margin: 10px 12px;
+  }
+
+  .home-area-map .leaflet-control-layers-expanded {
+    max-width: calc(100vw - 64px);
+    max-height: 230px;
+    overflow-y: auto;
   }
 }
 
@@ -312,7 +331,21 @@
 }
 
 @media screen and (max-width: 480px) {
+  .waste-layout,
+  .waste-media-col,
+  .waste-videos-row {
+    gap: 1rem;
+  }
+
   .waste-videos-row {
     grid-template-columns: 1fr;
+  }
+
+  .waste-image-item h4,
+  .waste-video-item h4 {
+    top: 8px;
+    left: 8px;
+    max-width: calc(100% - 16px);
+    font-size: 0.8rem;
   }
 }
