@@ -638,6 +638,14 @@
       input.focus();
     }
   });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !panel.hidden) {
+      panel.hidden = true;
+      launcher.setAttribute("aria-expanded", "false");
+      launcher.setAttribute("aria-label", TEXT.open);
+      launcher.focus();
+    }
+  });
   form.addEventListener("submit", async event => {
     event.preventDefault();
     await submitQuestion(input.value);

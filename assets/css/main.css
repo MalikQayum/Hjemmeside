@@ -72,13 +72,15 @@ body {
     min-width: 320px; } }
 
 html {
-  box-sizing: border-box; }
+  box-sizing: border-box;
+  overflow-x: clip; }
 
 *, *:before, *:after {
   box-sizing: inherit; }
 
 body {
-  background: #ffffff; }
+  background: #ffffff;
+  overflow-x: clip; }
   body.is-preload *, body.is-preload *:before, body.is-preload *:after, body.is-resizing *, body.is-resizing *:before, body.is-resizing *:after {
     -moz-animation: none !important;
     -webkit-animation: none !important;
@@ -101,10 +103,22 @@ body, input, select, textarea {
       font-size: 11pt; } }
   @media screen and (max-width: 1280px) {
     body, input, select, textarea {
-      font-size: 10pt; } }
-  @media screen and (max-width: 360px) {
-    body, input, select, textarea {
-      font-size: 9pt; } }
+      font-size: 10.5pt; } }
+  @media screen and (max-width: 736px) {
+    body {
+      font-size: 10.5pt;
+      line-height: 1.6; } }
+  @media screen and (max-width: 980px) {
+    input[type="text"],
+    input[type="password"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="search"],
+    input[type="url"],
+    input[type="number"],
+    select,
+    textarea {
+      font-size: 16px; } }
 
 a {
   -moz-transition: color 0.2s ease-in-out, border-bottom-color 0.2s ease-in-out;
@@ -172,10 +186,19 @@ h6 {
 
 @media screen and (max-width: 736px) {
   h1 {
-    font-size: 2em;
-    line-height: 1.4; }
+    font-size: clamp(1.55rem, 6.2vw, 2.05rem);
+    line-height: 1.3;
+    hyphens: auto; }
   h2 {
-    font-size: 1.5em; } }
+    font-size: clamp(1.25rem, 4.6vw, 1.5rem);
+    line-height: 1.35; }
+  header p {
+    font-size: 0.92em;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+    margin-top: 0; }
+  header.major > :last-child {
+    margin: 0 0 1.35em 0; } }
 
 sub {
   font-size: 0.8em;
@@ -989,6 +1012,40 @@ hr {
           margin-top: -3em; }
           .row.gtr-200.gtr-uniform > * {
             padding-top: 3em; } }
+  @media screen and (max-width: 736px) {
+    .row.gtr-150 {
+      margin-left: -1.1em; }
+      .row.gtr-150 > * {
+        padding-left: 1.1em; }
+      .row.gtr-150.gtr-uniform {
+        margin-top: -1.1em; }
+        .row.gtr-150.gtr-uniform > * {
+          padding-top: 1.1em; }
+    .row.gtr-200 {
+      margin-left: -1.25em; }
+      .row.gtr-200 > * {
+        padding-left: 1.25em; }
+      .row.gtr-200.gtr-uniform {
+        margin-top: -1.25em; }
+        .row.gtr-200.gtr-uniform > * {
+          padding-top: 1.25em; } }
+  @media screen and (max-width: 480px) {
+    .row {
+      margin-left: -0.9em; }
+      .row > * {
+        padding-left: 0.9em; }
+      .row.gtr-uniform {
+        margin-top: -0.9em; }
+        .row.gtr-uniform > * {
+          padding-top: 0.9em; }
+    .row.gtr-150 {
+      margin-left: -0.9em; }
+      .row.gtr-150 > * {
+        padding-left: 0.9em; }
+      .row.gtr-150.gtr-uniform {
+        margin-top: -0.9em; }
+        .row.gtr-150.gtr-uniform > * {
+          padding-top: 0.9em; } }
 
 /* Section/Article */
 section.special, article.special {
@@ -1357,6 +1414,19 @@ ul.actions {
         width: 100%; }
     ul.actions.fit.stacked {
       width: 100%; }
+  @media screen and (max-width: 480px) {
+    ul.actions:not(.special) {
+      margin-left: 0;
+      max-width: 100%;
+      row-gap: 0.65em; }
+      ul.actions:not(.special) li {
+        padding-left: 0;
+        flex: 1 1 100%; }
+        ul.actions:not(.special) li > .button,
+        ul.actions:not(.special) li > button,
+        ul.actions:not(.special) li > input[type="submit"],
+        ul.actions:not(.special) li > input[type="button"] {
+          width: 100%; } }
 
 /* Icons */
 ul.icons {
@@ -1671,9 +1741,21 @@ button,
   input[type="button"].small,
   button.small,
   .button.small {
-    font-size: 0.68em;
-    min-height: 3.3em;
-    padding: 0.65em 1.35em; }
+    font-size: 0.72em;
+    min-height: 40px;
+    padding: 0.65em 1.2em; }
+  @media screen and (max-width: 736px) {
+    input[type="submit"],
+    input[type="reset"],
+    input[type="button"],
+    button,
+    .button,
+    input[type="submit"].small,
+    input[type="reset"].small,
+    input[type="button"].small,
+    button.small,
+    .button.small {
+      min-height: 44px; } }
   input[type="submit"].large,
   input[type="reset"].large,
   input[type="button"].large,
@@ -1976,7 +2058,8 @@ button,
   -webkit-flex-direction: row-reverse;
   -ms-flex-direction: row-reverse;
   flex-direction: row-reverse;
-  min-height: 100vh; }
+  min-height: 100vh;
+  overflow-x: clip; }
 
 /* Main */
 #main {
@@ -1989,6 +2072,7 @@ button,
   -ms-flex-shrink: 1;
   flex-shrink: 1;
   min-width: 0;
+  overflow-x: clip;
   width: 100%; }
   #main > .inner {
     box-sizing: border-box;
@@ -2015,9 +2099,14 @@ button,
         padding: 4em 0 2em 0 ; } }
   @media screen and (max-width: 736px) {
     #main > .inner {
-      padding: 0 2em 0.1em 2em ; }
+      padding: 0 1.4em 0.1em 1.4em ; }
       #main > .inner > section {
-        padding: 3em 0 1em 0 ; } }
+        padding: 2.25em 0 1.5em 0 ; } }
+  @media screen and (max-width: 480px) {
+    #main > .inner {
+      padding: 0 1em 0.1em 1em ; }
+      #main > .inner > section {
+        padding: 1.75em 0 1.25em 0 ; } }
 
 /* Sidebar */
 #search form {
@@ -2191,23 +2280,44 @@ button,
         display: none; } }
   @media screen and (max-width: 736px) {
     #sidebar .toggle {
-      text-indent: 7.25em;
-      width: 7.25em; }
+      height: 4.5em;
+      left: 100%;
+      line-height: 4.5em;
+      text-indent: 999px;
+      width: 4.5em; }
       #sidebar .toggle:before {
-        color: #7f888f;
-        margin-left: -0.0625em;
-        margin-top: -0.25em;
-        font-size: 1.1rem;
+        color: #3d4449;
+        height: 44px;
+        left: 10px;
+        line-height: 44px;
+        margin: 0;
+        top: 10px;
+        width: 48px;
+        font-size: 1.25rem;
         z-index: 1; }
       #sidebar .toggle:after {
-        background: rgba(222, 225, 226, 0.75);
-        border-radius: 0.375em;
+        background: rgba(245, 246, 247, 0.94);
+        backdrop-filter: blur(6px);
+        border: 1px solid rgba(210, 215, 217, 0.9);
+        border-radius: 0.45em;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
         content: '';
-        height: 3.5em;
-        left: 1em;
+        height: 44px;
+        left: 10px;
         position: absolute;
-        top: 1em;
-        width: 5em; } }
+        top: 10px;
+        width: 48px; } }
+  @media screen and (max-width: 480px) {
+    #sidebar {
+      width: min(21em, calc(100vw - 68px)); }
+      #sidebar > .inner {
+        padding: 1.35em 1.25em 5em;
+        width: 100%; }
+      #sidebar.inactive {
+        margin-left: calc(-1 * min(21em, calc(100vw - 68px))); }
+      #sidebar .toggle {
+        left: 100%;
+        width: 68px; } }
 
 /* Header */
 #header {
@@ -2239,13 +2349,15 @@ button,
       padding-top: 5em; } }
   @media screen and (max-width: 736px) {
     #header {
-      padding-top: 6.5em; }
+      padding: 4.75em 0 0.9em 0; }
       #header .logo {
-        font-size: 1.25em;
+        display: block;
+        font-size: 1.05em;
+        line-height: 1.35;
         margin: 0; }
       #header .icons {
-        height: 5em;
-        line-height: 5em;
+        height: 4.5em;
+        line-height: 4.5em;
         position: absolute;
         right: -0.5em;
         top: 0; } }
@@ -2257,6 +2369,12 @@ button,
   display: -webkit-flex;
   display: -ms-flex;
   display: flex; }
+  @media screen and (max-width: 980px) {
+    #banner {
+      padding: 2.75em 0 2em 0; } }
+  @media screen and (max-width: 480px) {
+    #banner {
+      padding: 1.75em 0 1.5em 0; } }
   #banner h1 {
     margin-top: -0.125em; }
   #banner .content {
@@ -2335,6 +2453,13 @@ button,
   font-size: 0.9em; }
   #footer .copyright a {
     color: inherit; }
+  #footer .copyright .copyright-build {
+    display: block;
+    margin-top: 0.45em;
+    font-size: 0.85em;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.03em;
+    color: #7f888f; }
 
 /* Menu */
 #menu ul {
@@ -2357,6 +2482,12 @@ button,
     display: block;
     font-size: 0.9em;
     padding: 0.625em 0; }
+    @media screen and (max-width: 1280px) {
+      #menu ul a, #menu ul span {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0.55em 0; } }
     #menu ul a:hover, #menu ul span:hover {
       color: #f56a6a; }
     #menu ul a.opener, #menu ul span.opener {

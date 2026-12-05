@@ -130,6 +130,7 @@
 .admin-table-wrap {
   width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .admin-table {
@@ -264,7 +265,25 @@
   .admin-login-card,
   .admin-editor-card,
   .admin-list-card {
-    padding: 1.2em;
+    padding: 1.15em;
+  }
+
+  .admin-save-panel {
+    padding: 1.1em;
+  }
+
+  .admin-row-actions button,
+  .admin-price-actions button {
+    min-height: 44px;
+    padding: 0.45em 0.8em;
+  }
+
+  .admin-field input,
+  .admin-field select,
+  .admin-field textarea,
+  .admin-cellar-table select {
+    font-size: 16px;
+    min-height: 44px;
   }
 
   .admin-save-panel .button {

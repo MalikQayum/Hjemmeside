@@ -94,7 +94,7 @@
 					.appendTo($head);
 
 		// Toggle.
-			$('<a href="#sidebar" class="toggle">Toggle</a>')
+			var $toggle = $('<a href="#sidebar" class="toggle" aria-label="Åbn eller luk navigation" aria-controls="sidebar">Toggle</a>')
 				.appendTo($sidebar)
 				.on('click', function(event) {
 
@@ -104,8 +104,11 @@
 
 					// Toggle.
 						$sidebar.toggleClass('inactive');
+						$toggle.attr('aria-expanded', String(!$sidebar.hasClass('inactive')));
 
 				});
+
+			$toggle.attr('aria-expanded', String(!$sidebar.hasClass('inactive')));
 
 		// Events.
 

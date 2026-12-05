@@ -29,6 +29,11 @@
         margin: 1.5em 0 2em 0;
       }
       .gf-nav a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4em;
+        min-height: 44px;
         font-size: 0.85em;
         font-weight: 700;
         text-transform: uppercase;
@@ -250,13 +255,55 @@
       }
       @media screen and (max-width: 600px) {
         .gf-card {
-          padding: 1.35em;
+          padding: 1.15em;
         }
         .doc-item {
-          padding: 0.75em;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0.75em;
+          padding: 0.85em;
+        }
+        .doc-item-info {
+          flex: none;
+        }
+        .doc-actions {
+          width: 100%;
+        }
+        .doc-actions .button {
+          flex: 1 1 0;
+          min-height: 44px;
+        }
+        .archive-details summary {
+          min-height: 44px;
+          display: flex;
+          align-items: center;
+        }
+        .price-table th,
+        .price-table td {
+          padding: 0.6em 0.5em;
+          font-size: 0.9em;
         }
         .price-amount {
           white-space: normal;
+        }
+        .gf-card > div[style*="justify-content: space-between"] {
+          flex-direction: column;
+          align-items: stretch !important;
+        }
+        .gf-card > div[style*="justify-content: space-between"] .button {
+          width: 100%;
+          min-height: 44px;
+        }
+      }
+      @media screen and (max-width: 480px) {
+        .gf-nav {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.5em;
+          margin: 1.25em 0 1.5em 0;
+        }
+        .gf-nav a:last-child:nth-child(odd) {
+          grid-column: 1 / -1;
         }
       }
     </style>

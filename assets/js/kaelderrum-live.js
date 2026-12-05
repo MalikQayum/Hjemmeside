@@ -64,6 +64,7 @@
 
   function render(rooms, ratePerM2) {
     const fragment = document.createDocumentFragment();
+    const labels = ["Lokale nr.", "Lejeradresse", "Størrelse", "Leje pr. måned"];
     rooms.forEach((room) => {
       const rented = room.tenantAddress.trim().length > 0;
       const tr = document.createElement("tr");
@@ -71,10 +72,12 @@
       values.forEach((value, index) => {
         const td = document.createElement("td");
         td.textContent = value;
+        td.setAttribute("data-label", labels[index]);
         if (index === 3) td.className = "kaelderrum-live-rent";
         tr.appendChild(td);
       });
       const statusCell = document.createElement("td");
+      statusCell.setAttribute("data-label", "Status");
       const pill = document.createElement("span");
       pill.className = `kaelderrum-live-status-pill ${rented ? "is-rented" : "is-available"}`;
       pill.textContent = rented ? "Udlejet" : "Ledigt";

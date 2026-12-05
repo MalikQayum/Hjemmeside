@@ -191,10 +191,23 @@
 @media screen and (max-width: 640px) {
   .contact-grid {
     grid-template-columns: 1fr;
+    gap: 1.15em;
+    margin-bottom: 2em;
   }
 
   .contact-card {
-    padding: 1.25em;
+    padding: 1.15em;
+  }
+
+  .contact-card__actions .button {
+    min-height: 44px;
+  }
+}
+
+@media screen and (max-width: 420px) {
+  .contact-card__actions .button {
+    flex: 1 1 100%;
+    width: 100%;
   }
 }
 

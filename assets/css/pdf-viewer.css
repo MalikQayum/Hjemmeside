@@ -1,26 +1,93 @@
 /* PDF viewer */
 
 .pdf-container {
+  box-sizing: border-box;
   width: 100%;
   margin-bottom: 40px;
-  padding: 15px;
+  padding: 14px;
   background: #f1f1f1;
-  overflow: hidden;
   border-radius: 4px;
+}
+
+.pdf-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(127, 136, 143, 0.22);
+}
+
+.pdf-zoom-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pdf-toolbar .pdf-toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  height: 2rem;
+  padding: 0 0.7rem;
+  background: #fff;
+  border: 1px solid rgba(127, 136, 143, 0.35);
+  border-radius: 4px;
+  box-shadow: none;
+  color: #3d4449 !important;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pdf-toolbar .pdf-toolbar-btn:hover:not(:disabled) {
+  background: #fafafa;
+  border-color: #f56a6a;
+  color: #f56a6a !important;
+}
+
+.pdf-toolbar .pdf-toolbar-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.pdf-toolbar .pdf-zoom-label {
+  min-width: 3.6rem;
+}
+
+.pdf-pages-viewport {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .pdf-page {
   display: block;
   width: 100%;
+  max-width: none;
   height: auto;
   margin: 0 auto 20px;
   background: #fff;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
+.pdf-page:last-child {
+  margin-bottom: 0;
+}
+
 .pdf-loading {
   text-align: center;
   padding: 30px;
+  margin: 0;
 }
 
 .pdf-error {
@@ -35,13 +102,22 @@
 
 @media screen and (max-width: 736px) {
   .pdf-container {
-    padding: 5px;
+    padding: 8px;
+    margin-bottom: 28px;
+  }
+
+  .pdf-toolbar {
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+  }
+
+  .pdf-toolbar .pdf-toolbar-btn {
+    min-height: 40px;
+    min-width: 40px;
+    padding: 0 0.85rem;
   }
 
   .pdf-page {
     margin-bottom: 10px;
   }
 }
-
-/* Sidst opdateret: 2026-11-08 11:43 */
-

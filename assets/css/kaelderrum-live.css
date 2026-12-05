@@ -71,3 +71,60 @@
     padding: 1.1em;
   }
 }
+
+@media screen and (max-width: 640px) {
+  .kaelderrum-live-table {
+    min-width: 0;
+  }
+
+  .kaelderrum-live-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .kaelderrum-live-table tbody,
+  .kaelderrum-live-table tr {
+    display: block;
+    width: 100%;
+  }
+
+  .kaelderrum-live-table tbody tr {
+    background: #fbfcfd !important;
+    border: 1px solid rgba(210, 215, 217, 0.85);
+    border-radius: 0.4em;
+    padding: 0.6em 0.85em;
+    margin-bottom: 0.85em;
+  }
+
+  .kaelderrum-live-table tbody tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .kaelderrum-live-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75em;
+    padding: 0.4em 0;
+    border-bottom: 1px solid rgba(210, 215, 217, 0.4);
+    text-align: right;
+    white-space: normal !important;
+  }
+
+  .kaelderrum-live-table td:last-child {
+    border-bottom: 0;
+  }
+
+  .kaelderrum-live-table td[data-label]::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #64748b;
+    font-size: 0.85em;
+    text-align: left;
+    flex-shrink: 0;
+  }
+}
