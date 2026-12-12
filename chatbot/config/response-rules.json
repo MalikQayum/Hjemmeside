@@ -1135,6 +1135,213 @@
       "answer_word_count": 43,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-11-30T19:00:37.691Z"
+    },
+    {
+      "question": "Hvor mange ejerlejligheder er vi i alt i foreningen, og hvem står for den daglige ejendomsadministration?",
+      "document_id": "b08845f34fed1fa6",
+      "source_file": "index.html",
+      "source_url": "/",
+      "answer_word_count": 57,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-12T22:00:49.636Z"
+    },
+    {
+      "question": "Der holder en ukendt bil på min lejede parkeringsplads lige nu, hvem ringer jeg til og hvad skal jeg oplyse?",
+      "document_id": "37045bd9fac779f9",
+      "source_file": "parkering/index.html",
+      "source_url": "/parkering/",
+      "answer_word_count": 20,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-12T22:00:49.636Z"
+    },
+    {
+      "question": "Hvordan bliver den månedlige leje beregnet når man lejer et ekstra kælderrum i foreningen?",
+      "document_id": "bb7952d2e44d9499",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-12T22:00:49.636Z"
+    },
+    {
+      "question": "Min elektroniske nøglebrik virker ikke længere, kan jeg få den byttet til en ny?",
+      "document_id": "564eb2bb69dae7ff",
+      "source_file": "noegler/index.html",
+      "source_url": "/noegler/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-12T22:00:49.636Z"
+    },
+    {
+      "question": "Hvis jeg bestiller et ekstra nøglekort til opgangen, hvordan bliver beløbet så opkrævet?",
+      "document_id": "564eb2bb69dae7ff",
+      "source_file": "noegler/index.html",
+      "source_url": "/noegler/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-12T22:00:49.636Z"
+    },
+    {
+      "question": "Jeg har spørgsmål om opkrævningen af mine fællesudgifter og ejerskifte, skal jeg skrive til bestyrelsen eller DEAS?",
+      "document_id": "dc1eece8029a3829",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 37,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-12T22:00:49.636Z"
+    },
+    {
+      "question": "Hvem leverer vores varme og drikkevand, og hvem står for aflæsningen af vores forbrugsmålere?",
+      "document_id": "efc6b3416bbeef32",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 53,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-12T22:00:49.636Z"
+    },
+    {
+      "question": "Vaskeriet i kælderen på Skyttegårdvej 9 trænger til service, skal jeg skrive til ejerforeningens bestyrelse om det?",
+      "document_id": "efc6b3416bbeef32",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 53,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-12T22:00:49.636Z"
+    },
+    {
+      "question": "Hvor logger jeg ind på nettet hvis jeg vil se mine egne opkrævninger og ejendomsdokumenter hos DEAS?",
+      "document_id": "dc1eece8029a3829",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 37,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-12T22:00:49.636Z"
+    },
+    {
+      "question": "Hvor ligger vores skralderum og storskraldsrum egentlig, og kan jeg åbne skralderummet med min almindelige opgangsbrik?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-12T22:00:49.636Z"
+    },
+    {
+      "question": "Jeg har stillet en affaldspose ved siden af containeren fordi den var fuld, risikerer jeg et gebyr for det?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-12T22:00:49.636Z"
+    },
+    {
+      "question": "Hvorfor er det så vigtigt at lågene på affaldscontainerne altid kan lukkes helt?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-12T22:00:49.636Z"
+    },
+    {
+      "question": "Hvad er konsekvensen hvis en ejer udlejer for mange dage om året på Airbnb eller glemmer at underrette bestyrelsen?",
+      "document_id": "766b8c07b4dcf66e",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-12T22:00:49.636Z"
+    },
+    {
+      "question": "Hvor skal jeg sende udlejningsblanketten hen når jeg udlejer min lejlighed, og hvordan får min lejer navn på postkassen?",
+      "document_id": "f4ec61bd31059a1d",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 74,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-12T22:00:49.636Z"
+    },
+    {
+      "question": "Min radiator i stuen varmer ikke og ventilen sidder fast, er det mig selv eller ejerforeningen der skal betale for at få den fikset?",
+      "document_id": "465ffeea80f6d77b",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 63,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-12T22:00:49.636Z"
+    },
+    {
+      "question": "Et rør under min håndvask lækker lige efter forgreningen fra den lodrette stamme, hører det under mit eget ansvar?",
+      "document_id": "465ffeea80f6d77b",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 50,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-12T22:00:49.636Z"
+    },
+    {
+      "question": "Tagrenden på bygningen er utæt og yderdøren til opgangen binder, er det foreningen der står for det?",
+      "document_id": "d1c8355921a7c966",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 56,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-12T22:00:49.636Z"
+    },
+    {
+      "question": "Et vandrør er sprunget og der fosser vand ud på badeværelsesgulvet lige nu, hvad skal jeg gøre med det samme?",
+      "document_id": "9703ea0c9cec90a6",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 53,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-12T22:00:49.636Z"
+    },
+    {
+      "question": "Hvor mange dage før skal jeg sætte en seddel op i opgangen hvis min VVS'er skal lukke for vandet, og hvad skal der stå på den?",
+      "document_id": "9703ea0c9cec90a6",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 50,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-12T22:00:49.636Z"
+    },
+    {
+      "question": "Dækker ejerforeningens bygningsforsikring hvis mit gamle toilet eller blandingsbatteri går i stykker på grund af almindeligt slid?",
+      "document_id": "97716fde28e88baa",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 50,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-12T22:00:49.636Z"
+    },
+    {
+      "question": "Behøver jeg min egen indboforsikring når ejerforeningen allerede har tegnet en bygningsforsikring?",
+      "document_id": "97716fde28e88baa",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 71,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-12T22:00:49.636Z"
+    },
+    {
+      "question": "Hvorfor må vi ikke stille vores cykler eller barnevogne nede ved trappen i opgangen?",
+      "document_id": "692314bd890445e2",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 46,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-12T22:00:49.636Z"
+    },
+    {
+      "question": "Hvor stor en bod kan ejerforeningen pålægge en ejer der groft eller gentagne gange forsømmer sine pligter?",
+      "document_id": "385933ffff2e8c79",
+      "source_file": "Vedtægter.pdf",
+      "source_url": "/Vedtægter.pdf",
+      "answer_word_count": 55,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-12T22:00:49.636Z"
     }
   ]
 }
