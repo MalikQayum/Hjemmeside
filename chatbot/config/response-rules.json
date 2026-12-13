@@ -1342,6 +1342,150 @@
       "answer_word_count": 55,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-12T22:00:49.636Z"
+    },
+    {
+      "question": "Der holder en fremmed bil på min lejede parkeringsplads, hvem skal jeg kontakte, og hvad skal jeg oplyse?",
+      "document_id": "37045bd9fac779f9",
+      "source_file": "parkering/index.html",
+      "source_url": "/parkering/",
+      "answer_word_count": 20,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-13T21:24:23.028Z"
+    },
+    {
+      "question": "Hvordan bliver lejen for et ekstra kælderrum beregnet, og er mine ting dækket af foreningen, hvis der sker noget?",
+      "document_id": "bb7952d2e44d9499",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-13T21:24:23.028Z"
+    },
+    {
+      "question": "Hvem må bestille ekstra nøglebrikker eller nøglekort til lejligheden, og hvordan bliver de betalt?",
+      "document_id": "564eb2bb69dae7ff",
+      "source_file": "noegler/index.html",
+      "source_url": "/noegler/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-13T21:24:23.028Z"
+    },
+    {
+      "question": "Jeg er i tvivl om, hvem jeg skal skrive til om et problem med fællesarealerne i forhold til et spørgsmål om opkrævning – er det bestyrelsen eller DEAS?",
+      "document_id": "dc1eece8029a3829",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 37,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-13T21:24:23.028Z"
+    },
+    {
+      "question": "Hvor kan jeg logge ind som beboer for at hente foreningens dokumenter og se mine opkrævninger fra DEAS?",
+      "document_id": "dc1eece8029a3829",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 37,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-13T21:24:23.028Z"
+    },
+    {
+      "question": "Hvor ligger storskraldsrummet præcist, og hvilken brik bruger man til at låse skralderummene op med?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-13T21:24:23.028Z"
+    },
+    {
+      "question": "Vi har en del byggeaffald fra en ombygning i lejligheden, må vi stille det i storskraldsrummet?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-13T21:24:23.028Z"
+    },
+    {
+      "question": "Hvor ofte kommer rengøringsfirmaet og vasker vores opgange, og slår de også græsset i gården?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-13T21:24:23.028Z"
+    },
+    {
+      "question": "Hvor langt tilbage kan man finde gamle referater og årsregnskaber fra tidligere generalforsamlinger?",
+      "document_id": "c8d4296f8fc49b52",
+      "source_file": "generalforsamling/index.html",
+      "source_url": "/generalforsamling/",
+      "answer_word_count": 27,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-13T21:24:23.028Z"
+    },
+    {
+      "question": "Hvad kan konsekvensen blive, hvis en ejer udlejer via Airbnb mere end de tilladte dage eller glemmer at give bestyrelsen besked?",
+      "document_id": "766b8c07b4dcf66e",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-13T21:24:23.028Z"
+    },
+    {
+      "question": "Røret under min køkkenvask er utæt på min egen forgrening efter faldstammen, hvem skal betale for reparationen?",
+      "document_id": "465ffeea80f6d77b",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-13T21:24:23.028Z"
+    },
+    {
+      "question": "Faldstammen der løber ned gennem etagerne er begyndt at lække vand i min lejlighed, er det ejerforeningen der står for at få den lavet?",
+      "document_id": "465ffeea80f6d77b",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 50,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-13T21:24:23.028Z"
+    },
+    {
+      "question": "Der er lige sprunget et vandrør i lejligheden, og vandet fosser ud nu, hvem skal jeg ringe til akut?",
+      "document_id": "9703ea0c9cec90a6",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 53,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-13T21:24:23.028Z"
+    },
+    {
+      "question": "Dækker ejerforeningens bygningsforsikring mine møbler og ting ved en vandskade, eller skal jeg bruge min egen indboforsikring?",
+      "document_id": "97716fde28e88baa",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 77,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-13T21:24:23.028Z"
+    },
+    {
+      "question": "Må jeg stille min knallert nede i opgangen, eller hvor skal den stå?",
+      "document_id": "692314bd890445e2",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 46,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-13T21:24:23.028Z"
+    },
+    {
+      "question": "Hvem har tegningsret og kan underskrive bindende aftaler på vegne af hele ejerforeningen?",
+      "document_id": "a7ad8acfc2f3d2ea",
+      "source_file": "Vedtægter.pdf",
+      "source_url": "/Vedtægter.pdf",
+      "answer_word_count": 21,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-13T21:24:23.028Z"
     }
   ]
 }
