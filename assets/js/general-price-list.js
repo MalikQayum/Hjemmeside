@@ -8,10 +8,19 @@
   const DATA_URL = `https://api.github.com/repos/${OWNER}/${REPOSITORY}/contents/generalforsamling/prisblad.json?ref=${encodeURIComponent(BRANCH)}`;
   const tableBody = document.getElementById("price-table-body");
   const updatedLabel = document.getElementById("price-last-updated");
+  const pricing = window.EfoCellarPricing;
 
   function formatPrice(row) {
-    const amount = new Intl.NumberFormat("da-DK", { maximumFractionDigits: 0 }).format(row.amount);
-    return `Kr. ${amount},-${row.unit ? ` ${row.unit}` : ""}`;
+    if (pricing) {
+      return pricing.formatRowPrice(row, "prisblad");
+    }
+    const rounded = Math.round((Number(row.amount) + Number.EPSILON) * 100) / 100;
+    const hasDecimals = Math.abs(rounded - Math.round(rounded)) > 1e-6;
+    const amount = new Intl.NumberFormat("da-DK", {
+      minimumFractionDigits: hasDecimals ? 2 : 0,
+      maximumFractionDigits: 2
+    }).format(rounded);
+    return `Kr. ${amount}${hasDecimals ? "" : ",-"}${row.unit ? ` ${row.unit}` : ""}`;
   }
 
   function validatePriceData(data) {
@@ -22,7 +31,7 @@
       if (!row || typeof row.id !== "string" || ids.has(row.id)) throw new Error("Prisbladet indeholder en ugyldig række.");
       if (typeof row.title !== "string" || !row.title.trim() || row.title.length > 160) throw new Error("En ydelse mangler en gyldig titel.");
       if (typeof row.description !== "string" || row.description.length > 400) throw new Error("En prisbeskrivelse har et ugyldigt format.");
-      if (!Number.isInteger(row.amount) || row.amount < 0 || row.amount > 1000000) throw new Error("En pris har et ugyldigt beløb.");
+      if (typeof row.amount !== "number" || !Number.isFinite(row.amount) || row.amount < 0 || row.amount > 1000000) throw new Error("En pris har et ugyldigt beløb.");
       if (typeof row.unit !== "string" || row.unit.length > 40) throw new Error("En pris har en ugyldig enhed.");
       ids.add(row.id);
     });
@@ -62,6 +71,17 @@
         description.style.color = "#64748b";
         description.textContent = item.description;
         descriptionCell.appendChild(description);
+      }
+      if (pricing) {
+        const regNote = pricing.formatRegulationNote(item);
+        if (regNote) {
+          const regulation = document.createElement("div");
+          regulation.style.fontSize = "0.82em";
+          regulation.style.color = "#475569";
+          regulation.style.marginTop = "0.2em";
+          regulation.textContent = regNote;
+          descriptionCell.appendChild(regulation);
+        }
       }
       const amount = document.createElement("td");
       amount.className = "price-amount";

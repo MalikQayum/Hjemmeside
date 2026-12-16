@@ -21,7 +21,7 @@
     <meta name="twitter:description" content="Information om leje af kælderrum, priser, lejevilkår og henvendelse i Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148." />
     <link rel="stylesheet" href="/assets/css/main.css" />
     <link rel="stylesheet" href="/assets/css/contact-form.css" />
-    <link rel="stylesheet" href="/assets/css/kaelderrum-live.css?v=20261121-fixed-areas-2" />
+    <link rel="stylesheet" href="/assets/css/kaelderrum-live.css?v=20261216-auto-1" />
   </head>
 
   <body class="is-preload">
@@ -55,14 +55,14 @@
 
                     <h3>Ledige kælderrum &amp; Venteliste</h3>
                     <p>
-                      Da efterspørgslen på kælderrum varierer, fører bestyrelsen en venteliste. Hvis der ikke er et ledigt kælderrum med det samme, bliver du skrevet op på ventelisten i datorækkefølge.
+                      Da efterspørgslen på kælderrum varierer, fører bestyrelsen en samlet venteliste i datorækkefølge. Du skriver dig blot op på ventelisten – når et kælderrum bliver ledigt, tilbydes det af bestyrelsen efter rækkefølgen.
                     </p>
 
                     <hr style="margin: 1.5em 0;" />
 
                     <h3>Lejevilkår &amp; Priser</h3>
                     <ul>
-                      <li><strong>Månedlig leje:</strong> Lejen er pt. <strong><span data-price-id="price-008" data-price-format="currency-unit">Indlæser pris …</span></strong> efter rummets faste areal (jf. <a href="/generalforsamling/#prisblad">det gældende prisblad</a>) og opkræves månedligt sammen med fællesudgifterne via DEAS.</li>
+                      <li><strong>Månedlig leje:</strong> Lejen er pt. <strong><span data-price-id="price-008" data-price-format="currency-unit">Indlæser pris …</span></strong> efter rummets faste areal (jf. <a href="/generalforsamling/#prisblad">det gældende prisblad</a>) og opkræves månedligt sammen med fællesudgifterne via DEAS. <span data-price-regulation-id="price-008">Prisen reguleres automatisk pr. 1. januar efter gældende sats i prisbladet.</span></li>
                       <li><strong>Brugsret:</strong> Kælderrummet må kun benyttes af beboere i ejerforeningen og må ikke fremlejes.</li>
                       <li><strong>Sikkerhed:</strong> Kælderrum skal holdes aflåst, og opbevaring sker på eget ansvar (dækkes af din indbo- eller husstandsforsikring).</li>
                     </ul>
@@ -76,7 +76,7 @@
                   <header style="margin-bottom: 1.5em;">
                     <h3>Henvendelse om kælderrum</h3>
                     <p style="font-size: 0.9em; color: #7f888f; margin-top: 0.25em;">
-                      Udfyld formularen for at henvende dig om leje eller opskrivning til venteliste.
+                      Udfyld formularen for at blive skrevet op på ventelisten eller henvende dig om leje.
                     </p>
                   </header>
 
@@ -126,12 +126,12 @@
                       </div>
 
                       <div class="col-12">
-                        <label for="kaelder-message">Besked / Ønsker (valgfrit)</label>
+                        <label for="kaelder-message">Besked (valgfrit)</label>
                         <textarea
                           name="besked"
                           id="kaelder-message"
                           rows="4"
-                          placeholder="Beskriv gerne dine ønsker til rumstørrelse eller placering..."
+                          placeholder="Eventuel kommentar eller bemærkning (valgfrit)..."
                         ></textarea>
                       </div>
                     </div>
@@ -156,8 +156,9 @@
             <section class="kaelderrum-live-section" aria-labelledby="kaelderrum-overview-heading">
               <header>
                 <h2 id="kaelderrum-overview-heading">Oversigt over kælderrum</h2>
-                <p>Her kan du se de 11 kælderrum, deres størrelse, lejeradresse og aktuelle månedlige leje. Lejen beregnes automatisk ud fra den gældende kvadratmeterpris i prisbladet.</p>
+                <p>Her kan du se de 11 kælderrum, deres størrelse, lejeradresse og aktuelle månedlige leje. Lejen beregnes automatisk ud fra kvadratmeterprisen og den årlige procentregulering i prisbladet.</p>
               </header>
+              <p id="kaelderrum-rate-summary" class="kaelderrum-rate-summary"></p>
               <div class="table-wrapper kaelderrum-live-table-wrap">
                 <table class="kaelderrum-live-table">
                   <thead>
@@ -178,6 +179,18 @@
             </section>
           </section>
 
+          <!-- Kælderrumsventeliste: data hentes fra Vigerslev-Skyttegard/bestyrelsen/kaelderrum/venteliste.json. -->
+          <section aria-labelledby="kaelderrum-waitlist-heading">
+            <header class="major">
+              <h2 id="kaelderrum-waitlist-heading">Venteliste til kælderrum</h2>
+              <p id="kaelderrum-waitlist-updated" class="kaelderrum-waitlist-updated">Indlæser ventelisten …</p>
+            </header>
+
+            <div id="kaelderrum-waitlist-table-wrap" class="kaelderrum-waitlist-table-wrap" aria-live="polite" aria-busy="true">
+              <p>Ventelisten indlæses …</p>
+            </div>
+          </section>
+
         </div>
       </main>
 
@@ -189,9 +202,11 @@
     <script src="/assets/js/breakpoints.min.js"></script>
     <script src="/assets/js/util.js"></script>
     <script src="/assets/js/load-sidebar.js"></script>
-    <script src="/assets/js/public-price-bindings.js?v=20261121-2"></script>
+    <script src="/assets/js/cellar-pricing.js?v=20261216-pct-1"></script>
+    <script src="/assets/js/public-price-bindings.js?v=20261216-pct-1"></script>
     <script src="/assets/js/contact-form.js"></script>
-    <script src="/assets/js/kaelderrum-live.js?v=20261121-fixed-areas-2"></script>
+    <script src="/assets/js/kaelderrum-live.js?v=20261216-auto-1"></script>
+    <script src="/assets/js/kaelderrum-waitlist.js?v=20261216-active-1"></script>
   </body>
 </html>
 

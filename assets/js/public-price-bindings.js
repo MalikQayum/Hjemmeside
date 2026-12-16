@@ -9,17 +9,32 @@
 
   const priceElements = Array.from(document.querySelectorAll("[data-price-id]"));
   const unitPriceElements = Array.from(document.querySelectorAll("[data-price-unit-id]"));
-  if (!priceElements.length && !unitPriceElements.length) return;
+  const regulationElements = Array.from(document.querySelectorAll("[data-price-regulation-id]"));
+  if (!priceElements.length && !unitPriceElements.length && !regulationElements.length) return;
 
-  function formatAmount(value) {
-    return new Intl.NumberFormat("da-DK", { maximumFractionDigits: 0 }).format(value);
+  const pricing = window.EfoCellarPricing;
+
+  function formatAmountFallback(value) {
+    const rounded = Math.round((Number(value) + Number.EPSILON) * 100) / 100;
+    const hasDecimals = Math.abs(rounded - Math.round(rounded)) > 1e-6;
+    return {
+      hasDecimals,
+      text: new Intl.NumberFormat("da-DK", {
+        minimumFractionDigits: hasDecimals ? 2 : 0,
+        maximumFractionDigits: 2
+      }).format(rounded)
+    };
   }
 
   function formatPrice(row, format) {
-    const amount = formatAmount(row.amount);
+    if (pricing) {
+      return pricing.formatRowPrice(row, format);
+    }
+    const { hasDecimals, text: amount } = formatAmountFallback(row.amount);
     const unitSuffix = row.unit ? ` ${row.unit}` : "";
-    if (format === "kr-dash") return `kr. ${amount},-`;
-    if (format === "kr-dash-unit") return `kr. ${amount},-${unitSuffix}`;
+    const dash = hasDecimals ? "" : ",-";
+    if (format === "kr-dash") return `kr. ${amount}${dash}`;
+    if (format === "kr-dash-unit") return `kr. ${amount}${dash}${unitSuffix}`;
     if (format === "currency-unit") return `${amount} kr.${unitSuffix}`;
     if (format === "amount") return amount;
     return `${amount} kr.`;
@@ -38,7 +53,7 @@
       if (!row || typeof row.id !== "string" || byId.has(row.id)) {
         throw new Error("Prisbladet indeholder en ugyldig række.");
       }
-      if (!Number.isInteger(row.amount) || row.amount < 0 || row.amount > 1000000) {
+      if (typeof row.amount !== "number" || !Number.isFinite(row.amount) || row.amount < 0 || row.amount > 1000000) {
         throw new Error("Prisbladet indeholder et ugyldigt beløb.");
       }
       byId.set(row.id, row);
@@ -78,7 +93,8 @@
       const byId = validate(data);
       const requiredIds = new Set([
         ...priceElements.map((element) => element.dataset.priceId),
-        ...unitPriceElements.map((element) => element.dataset.priceUnitId)
+        ...unitPriceElements.map((element) => element.dataset.priceUnitId),
+        ...regulationElements.map((element) => element.dataset.priceRegulationId)
       ]);
       for (const id of requiredIds) {
         if (!byId.has(id)) throw new Error(`Prisbladet mangler prisposten ${id}.`);
@@ -99,8 +115,16 @@
           element.dataset.priceReady = "false";
           return;
         }
-        element.dataset.unitPrice = String(row.amount);
+        const effectiveAmount = pricing ? pricing.calculateIndexedAmount(row) : row.amount;
+        element.dataset.unitPrice = String(effectiveAmount);
         element.dataset.priceReady = "true";
+      });
+
+      regulationElements.forEach((element) => {
+        const row = byId.get(element.dataset.priceRegulationId);
+        if (!row || !pricing) return;
+        const note = pricing.formatRegulationNote(row);
+        element.textContent = note;
       });
 
       document.dispatchEvent(new CustomEvent("efo:prices-loaded", {

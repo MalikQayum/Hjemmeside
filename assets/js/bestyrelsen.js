@@ -8,6 +8,7 @@
   const WORKFLOW_FILE = "update-data.yml";
   const PRICE_WORKFLOW_FILE = "update-price-list.yml";
   const CELLAR_WORKFLOW_FILE = "update-cellar-rooms.yml";
+  const CELLAR_WAITLIST_WORKFLOW_FILE = "update-cellar-waitlist.yml";
   const DEPOT_WORKFLOW_FILE = "update-depot-rooms.yml";
   const CHATBOT_WORKFLOW_FILE = "update-chatbot-config.yml";
   const API_VERSION = "2026-03-10";
@@ -16,17 +17,20 @@
   const RUN_NAME_PREFIX = "Update parking data ";
   const PRICE_RUN_NAME_PREFIX = "Update price list ";
   const CELLAR_RUN_NAME_PREFIX = "Update cellar rooms ";
+  const CELLAR_WAITLIST_RUN_NAME_PREFIX = "Update cellar waitlist ";
   const DEPOT_RUN_NAME_PREFIX = "Update depot rooms ";
   const CHATBOT_RUN_NAME_PREFIX = "Update chatbot config ";
   const API_ROOT = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPOSITORY}`;
   const DATA_URL = `${API_ROOT}/contents/parkering/data.json?ref=${encodeURIComponent(GITHUB_BRANCH)}`;
   const PRICE_DATA_URL = `${API_ROOT}/contents/generalforsamling/prisblad.json?ref=${encodeURIComponent(GITHUB_BRANCH)}`;
   const CELLAR_DATA_URL = `${API_ROOT}/contents/kaelderrum/data.json?ref=${encodeURIComponent(GITHUB_BRANCH)}`;
+  const CELLAR_WAITLIST_DATA_URL = `${API_ROOT}/contents/kaelderrum/venteliste.json?ref=${encodeURIComponent(GITHUB_BRANCH)}`;
   const DEPOT_DATA_URL = `${API_ROOT}/contents/depotrum/data.json?ref=${encodeURIComponent(GITHUB_BRANCH)}`;
   const CHATBOT_DATA_URL = `${API_ROOT}/contents/chatbot/config.json?ref=${encodeURIComponent(GITHUB_BRANCH)}`;
   const DISPATCH_URL = `${API_ROOT}/actions/workflows/${WORKFLOW_FILE}/dispatches`;
   const PRICE_DISPATCH_URL = `${API_ROOT}/actions/workflows/${PRICE_WORKFLOW_FILE}/dispatches`;
   const CELLAR_DISPATCH_URL = `${API_ROOT}/actions/workflows/${CELLAR_WORKFLOW_FILE}/dispatches`;
+  const CELLAR_WAITLIST_DISPATCH_URL = `${API_ROOT}/actions/workflows/${CELLAR_WAITLIST_WORKFLOW_FILE}/dispatches`;
   const DEPOT_DISPATCH_URL = `${API_ROOT}/actions/workflows/${DEPOT_WORKFLOW_FILE}/dispatches`;
   const CHATBOT_DISPATCH_URL = `${API_ROOT}/actions/workflows/${CHATBOT_WORKFLOW_FILE}/dispatches`;
   const LOCAL_CHATBOT_CONFIG_URL = "/chatbot/config/config.json";
@@ -69,6 +73,9 @@
   const priceDescriptionInput = document.getElementById("price-description");
   const priceAmountInput = document.getElementById("price-amount");
   const priceUnitInput = document.getElementById("price-unit");
+  const priceIndexationFields = document.getElementById("price-indexation-fields");
+  const priceBaseYearInput = document.getElementById("price-base-year");
+  const priceAnnualIncreaseInput = document.getElementById("price-annual-increase");
   const priceFormHeading = document.getElementById("price-editor-heading");
   const priceFormSubmit = document.getElementById("price-editor-submit");
   const priceFormCancel = document.getElementById("price-editor-cancel");
@@ -80,11 +87,26 @@
   const priceRefreshButton = document.getElementById("price-refresh");
   const priceStatus = document.getElementById("admin-price-status");
   const cellarRowsBody = document.getElementById("admin-cellar-rows");
+  const cellarRateSummary = document.getElementById("admin-cellar-rate-summary");
   const cellarSaveButton = document.getElementById("cellar-save");
   const cellarRefreshButton = document.getElementById("cellar-refresh");
   const cellarChangeState = document.getElementById("admin-cellar-change-state");
   const cellarSaveHelp = document.getElementById("admin-cellar-save-help");
   const cellarStatus = document.getElementById("admin-cellar-status");
+  const cellarWaitlistForm = document.getElementById("cellar-waitlist-form");
+  const cellarWaitlistAddressInput = document.getElementById("cellar-waitlist-address");
+  const cellarWaitlistValueInput = document.getElementById("cellar-waitlist-value");
+  const cellarWaitlistValueLabel = document.getElementById("cellar-waitlist-value-label");
+  const cellarWaitlistHelp = document.getElementById("cellar-waitlist-help");
+  const cellarWaitlistSubmit = document.getElementById("cellar-waitlist-submit");
+  const cellarWaitlistClear = document.getElementById("cellar-waitlist-clear");
+  const cellarWaitlistCancel = document.getElementById("cellar-waitlist-cancel");
+  const cellarWaitlistCount = document.getElementById("admin-cellar-waitlist-count");
+  const cellarWaitlistChangeState = document.getElementById("admin-cellar-waitlist-change-state");
+  const cellarWaitlistSaveHelp = document.getElementById("admin-cellar-waitlist-save-help");
+  const cellarWaitlistSaveButton = document.getElementById("cellar-waitlist-save");
+  const cellarWaitlistRefreshButton = document.getElementById("cellar-waitlist-refresh");
+  const cellarWaitlistStatus = document.getElementById("admin-cellar-waitlist-status");
   const chatbotEnabledTrue = document.getElementById("chatbot-enabled-true");
   const chatbotEnabledFalse = document.getElementById("chatbot-enabled-false");
   const chatbotSaveButton = document.getElementById("chatbot-save");
@@ -224,9 +246,13 @@
   let priceRows = [];
   let priceUpdatedAt = null;
   let hasUnsavedPriceChanges = false;
+  const pricing = window.EfoCellarPricing;
   let cellarRooms = [];
   let cellarUpdatedAt = null;
   let hasUnsavedCellarChanges = false;
+  let cellarWaitlistRows = [];
+  let cellarWaitlistUpdatedAt = null;
+  let hasUnsavedCellarWaitlistChanges = false;
   let depotRooms = [];
   let depotUpdatedAt = null;
   let hasUnsavedDepotChanges = false;
@@ -260,7 +286,7 @@
     const dirtyMap = {
       parking: hasUnsavedChanges,
       price: hasUnsavedPriceChanges,
-      cellar: hasUnsavedCellarChanges,
+      cellar: hasUnsavedCellarChanges || hasUnsavedCellarWaitlistChanges,
       depot: hasUnsavedDepotChanges,
       chatbot: hasUnsavedChatbotChanges
     };
@@ -384,6 +410,11 @@
     throw new Error("Workflowet er gennemført, men GitHub har endnu ikke vist den nye datafil. Prøv at genindlæse om et øjeblik.");
   }
 
+  function roundPriceAmount(value) {
+    const rounded = Math.round((Number(value) + Number.EPSILON) * 100) / 100;
+    return Math.abs(rounded - Math.round(rounded)) < 1e-9 ? Math.round(rounded) : rounded;
+  }
+
   function normalizePriceRows(value) {
     if (!Array.isArray(value)) throw new Error("Prisbladet indeholder ikke en liste over priser.");
     if (value.length < 1 || value.length > 100) throw new Error("Prisbladet skal indeholde mellem 1 og 100 ydelser.");
@@ -392,15 +423,53 @@
       const id = String(item?.id || `price-${String(index + 1).padStart(3, "0")}`).trim();
       const title = String(item?.title || "").trim();
       const description = String(item?.description || "").trim();
-      const amount = Number(item?.amount);
+      const rawAmount = Number(item?.amount);
       const unit = String(item?.unit || "").trim();
       if (!/^[A-Za-z0-9_-]{1,80}$/.test(id) || seenIds.has(id)) throw new Error("Prisbladet indeholder et ugyldigt eller gentaget række-id.");
       if (!title || title.length > 160) throw new Error("Hver ydelse skal have en titel på højst 160 tegn.");
       if (description.length > 400) throw new Error("En prisbeskrivelse er længere end 400 tegn.");
-      if (!Number.isInteger(amount) || amount < 0 || amount > 1000000) throw new Error(`Prisen for “${title}” skal være et helt beløb mellem 0 og 1.000.000 kr.`);
+      if (!Number.isFinite(rawAmount) || rawAmount < 0 || rawAmount > 1000000) throw new Error(`Prisen for “${title}” skal være et beløb mellem 0 og 1.000.000 kr.`);
       if (unit.length > 40) throw new Error("En pris-enhed må højst være 40 tegn.");
+      const amount = roundPriceAmount(rawAmount);
+      const cleanRow = { id, title, description, amount, unit };
+      const hasBaseYear = item && item.baseYear !== undefined && item.baseYear !== null && item.baseYear !== "";
+      const hasAnnualInc = item && item.annualIncreasePercent !== undefined && item.annualIncreasePercent !== null && item.annualIncreasePercent !== "";
+      if (hasBaseYear) {
+        const baseYear = Number(item.baseYear);
+        if (!Number.isInteger(baseYear) || baseYear < 2000 || baseYear > 2100) {
+          throw new Error(`Basisår for “${title}” skal være et helt årstal mellem 2000 og 2100.`);
+        }
+        cleanRow.baseYear = baseYear;
+      }
+      if (hasAnnualInc) {
+        const annualIncreasePercent = Number(item.annualIncreasePercent);
+        if (!Number.isFinite(annualIncreasePercent) || annualIncreasePercent < 0 || annualIncreasePercent > 50) {
+          throw new Error(`Årlig stigning for “${title}” skal være mellem 0 og 50 %.`);
+        }
+        cleanRow.annualIncreasePercent = roundPriceAmount(annualIncreasePercent);
+      }
+      if (hasBaseYear || hasAnnualInc || item?._persistIndexFields) {
+        cleanRow._persistIndexFields = true;
+      }
       seenIds.add(id);
-      return { id, title, description, amount, unit };
+      return cleanRow;
+    });
+  }
+
+  function serializePriceRowsForSave(list) {
+    return normalizePriceRows(list).map((item) => {
+      const payloadRow = {
+        id: item.id,
+        title: item.title,
+        description: item.description,
+        amount: item.amount,
+        unit: item.unit
+      };
+      if (item._persistIndexFields) {
+        if (Number.isInteger(item.baseYear)) payloadRow.baseYear = item.baseYear;
+        if (typeof item.annualIncreasePercent === "number") payloadRow.annualIncreasePercent = item.annualIncreasePercent;
+      }
+      return payloadRow;
     });
   }
 
@@ -477,6 +546,55 @@
       if (attempt < 4) await sleep(800);
     }
     throw new Error("Workflowet er gennemført, men GitHub har endnu ikke vist de nye kælderrumsdata. Prøv at genindlæse om et øjeblik.");
+  }
+
+  function normalizeCellarWaitlistRows(value) {
+    const incoming = new Map();
+    if (Array.isArray(value)) {
+      value.forEach((item) => {
+        const address = String(item?.address || "").trim();
+        if (ADDRESSES.includes(address) && !incoming.has(address)) incoming.set(address, item);
+      });
+    }
+    return ADDRESSES.map((address, index) => {
+      const item = incoming.get(address) || {};
+      return {
+        id: String(item.id || `apt-${String(index + 1).padStart(3, "0")}`),
+        address,
+        waitlist: String(item.waitlist ?? "").trim()
+      };
+    });
+  }
+
+  async function fetchPublicCellarWaitlistData() {
+    const cacheBuster = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    const response = await fetch(`${CELLAR_WAITLIST_DATA_URL}&_=${cacheBuster}`, {
+      headers: { Accept: "application/vnd.github.raw+json", "X-GitHub-Api-Version": API_VERSION },
+      cache: "no-store"
+    });
+    if (response.status === 404) {
+      return { rows: normalizeCellarWaitlistRows([]), updatedAt: null, missingInRepo: true };
+    }
+    if (!response.ok) {
+      if (response.status === 403 && response.headers?.get("X-RateLimit-Remaining") === "0") {
+        throw new Error("GitHubs offentlige API har midlertidigt nået sin grænse. Prøv igen om lidt.");
+      }
+      throw new Error(`Kælderrumsventelisten kunne ikke hentes (HTTP ${response.status}).`);
+    }
+    const parsed = await response.json();
+    if (!parsed || parsed.schemaVersion !== 1 || !Array.isArray(parsed.rows)) {
+      throw new Error("kaelderrum/venteliste.json har ikke det forventede format.");
+    }
+    return { rows: normalizeCellarWaitlistRows(parsed.rows), updatedAt: parsed.updatedAt || null, missingInRepo: false };
+  }
+
+  async function fetchSavedCellarWaitlistData(expectedUpdatedAt) {
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+      const data = await fetchPublicCellarWaitlistData();
+      if (!data.missingInRepo && data.updatedAt === expectedUpdatedAt) return data;
+      if (attempt < 4) await sleep(800);
+    }
+    throw new Error("Workflowet er gennemført, men GitHub har endnu ikke vist den nye kælderrumsventeliste. Prøv at genindlæse om et øjeblik.");
   }
 
   function normalizeDepotText(value) {
@@ -744,6 +862,53 @@
     throw new Error("GitHub returnerede et uventet svar på kælderrumsworkflow-anmodningen.");
   }
 
+  async function waitForCellarWaitlistWorkflowById(runId, token) {
+    const startedAt = Date.now();
+    while (Date.now() - startedAt < RUN_TIMEOUT_MS) {
+      const run = await githubRequest(`${API_ROOT}/actions/runs/${encodeURIComponent(runId)}`, token);
+      if (run.status === "completed") {
+        if (run.conclusion !== "success") throw new Error(`Kælderrumsventeliste-workflowet sluttede med status: ${run.conclusion || "ukendt"}. Se Actions i repositoryet bestyrelsen.`);
+        return run;
+      }
+      if (cellarWaitlistStatus) setStatus(cellarWaitlistStatus, "GitHub opdaterer ventelisten til kælderrum …");
+      await sleep(POLL_INTERVAL_MS);
+    }
+    throw new Error("GitHub accepterede ændringerne, men venteliste-workflowet blev ikke færdigt inden for tidsgrænsen.");
+  }
+
+  async function waitForCellarWaitlistWorkflowByRequestId(requestId, token) {
+    const startedAt = Date.now();
+    const runsUrl = `${API_ROOT}/actions/workflows/${encodeURIComponent(CELLAR_WAITLIST_WORKFLOW_FILE)}/runs?branch=${encodeURIComponent(GITHUB_BRANCH)}&event=workflow_dispatch&per_page=100`;
+    const expectedTitle = `${CELLAR_WAITLIST_RUN_NAME_PREFIX}${requestId}`;
+    while (Date.now() - startedAt < RUN_TIMEOUT_MS) {
+      const result = await githubRequest(runsUrl, token);
+      const run = Array.isArray(result?.workflow_runs) ? result.workflow_runs.find((item) => item.display_title === expectedTitle) : null;
+      if (run) {
+        if (run.status === "completed") {
+          if (run.conclusion !== "success") throw new Error(`Kælderrumsventeliste-workflowet sluttede med status: ${run.conclusion || "ukendt"}. Se Actions i repositoryet bestyrelsen.`);
+          return run;
+        }
+        if (cellarWaitlistStatus) setStatus(cellarWaitlistStatus, "GitHub opdaterer ventelisten til kælderrum …");
+      }
+      await sleep(POLL_INTERVAL_MS);
+    }
+    throw new Error("GitHub modtog gemmeanmodningen, men venteliste-workflowet blev ikke færdigt inden for tidsgrænsen.");
+  }
+
+  async function dispatchCellarWaitlistWorkflow(token, data) {
+    const payload = JSON.stringify(data);
+    if (payload.length > 40000) throw new Error("Kælderrumsventelisten er for stor til at blive sendt til GitHub.");
+    const requestId = `save-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+    const result = await githubRequest(CELLAR_WAITLIST_DISPATCH_URL, token, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ref: GITHUB_BRANCH, inputs: { payload, request_id: requestId } })
+    });
+    if (result && Number.isInteger(result.workflow_run_id)) return waitForCellarWaitlistWorkflowById(result.workflow_run_id, token);
+    if (result === null) return waitForCellarWaitlistWorkflowByRequestId(requestId, token);
+    throw new Error("GitHub returnerede et uventet svar på venteliste-workflow-anmodningen.");
+  }
+
   async function waitForDepotWorkflowById(runId, token) {
     const startedAt = Date.now();
     while (Date.now() - startedAt < RUN_TIMEOUT_MS) {
@@ -952,7 +1117,10 @@
   }
 
   function formatAdminPrice(row) {
-    const amount = new Intl.NumberFormat("da-DK", { maximumFractionDigits: 0 }).format(row.amount);
+    if (pricing) {
+      return pricing.formatRowPrice(row, "prisblad");
+    }
+    const amount = new Intl.NumberFormat("da-DK", { maximumFractionDigits: 2 }).format(row.amount);
     return `Kr. ${amount},-${row.unit ? ` ${row.unit}` : ""}`;
   }
 
@@ -969,6 +1137,15 @@
         description.className = "admin-price-description";
         description.textContent = item.description;
         nameCell.appendChild(description);
+      }
+      if (pricing) {
+        const regNote = pricing.formatRegulationNote(item);
+        if (regNote) {
+          const regulation = document.createElement("div");
+          regulation.className = "admin-price-description";
+          regulation.textContent = regNote;
+          nameCell.appendChild(regulation);
+        }
       }
       const amountCell = document.createElement("td");
       amountCell.className = "admin-price-amount";
@@ -998,6 +1175,10 @@
   function clearPriceEditor() {
     priceForm.reset();
     priceRowIdInput.value = "";
+    if (priceIndexationFields) priceIndexationFields.hidden = false;
+    const defaultBaseYear = pricing ? pricing.getCurrentCopenhagenYear() : new Date().getFullYear();
+    if (priceBaseYearInput) priceBaseYearInput.value = String(defaultBaseYear);
+    if (priceAnnualIncreaseInput) priceAnnualIncreaseInput.value = "0";
     priceFormHeading.textContent = "Tilføj pris";
     priceFormSubmit.textContent = "Tilføj pris";
     priceFormCancel.hidden = true;
@@ -1011,21 +1192,62 @@
     updateTabDirtyIndicators();
   }
 
-  function getCellarPricePerM2() {
-    const price = priceRows.find((item) => item.id === CELLAR_PRICE_ID);
-    return price ? price.amount : null;
+  function getCellarPriceRow() {
+    return priceRows.find((item) => item.id === CELLAR_PRICE_ID) || null;
+  }
+
+  function getActiveCellarYear() {
+    return pricing ? pricing.getCurrentCopenhagenYear() : new Date().getFullYear();
+  }
+
+  function getCellarPricePerM2(year = getActiveCellarYear()) {
+    const price = getCellarPriceRow();
+    if (!price) return null;
+    return pricing ? pricing.calculateIndexedAmount(price, year) : price.amount;
   }
 
   function formatCellarMoney(amount) {
+    if (pricing) {
+      return `${pricing.formatCurrency(amount, { style: "currency" })} / md.`;
+    }
     return `${new Intl.NumberFormat("da-DK", { maximumFractionDigits: 2 }).format(amount)} kr. / md.`;
   }
 
+  function updateAdminCellarRateSummary() {
+    if (!cellarRateSummary) return;
+    const price = getCellarPriceRow();
+    if (!price) {
+      cellarRateSummary.textContent = "M²-pris fra prisbladet afventer indlæsning.";
+      return;
+    }
+    const currentYear = getActiveCellarYear();
+    const rule = pricing ? pricing.getIndexationRule(price) : { isIndexed: false, baseYear: 2026, annualIncreasePercent: 0, baseAmount: price.amount };
+    const activeRate = getCellarPricePerM2(currentYear);
+    if (rule.isIndexed) {
+      const rateText = pricing ? pricing.formatCurrency(activeRate, { style: "currency" }) : `${activeRate} kr.`;
+      const baseText = pricing ? pricing.formatCurrency(rule.baseAmount, { style: "currency" }) : `${rule.baseAmount} kr.`;
+      const pctText = pricing ? pricing.formatDanishNumber(rule.annualIncreasePercent) : "2";
+      cellarRateSummary.textContent = `Gældende takst i ${currentYear}: ${rateText} pr. m² pr. md. (+${pctText} % automatisk pr. 1. januar fra basisår ${rule.baseYear}: ${baseText}/m²).`;
+    } else {
+      cellarRateSummary.textContent = `Gældende takst: ${formatCellarMoney(activeRate)} pr. m².`;
+    }
+  }
+
   function setCellarRowCalculatedCells(tr, room) {
-    const rate = getCellarPricePerM2();
+    const currentYear = getActiveCellarYear();
+    const price = getCellarPriceRow();
+    const rate = getCellarPricePerM2(currentYear);
     const rentCell = tr.querySelector("[data-cellar-rent]");
     const stateCell = tr.querySelector("[data-cellar-state]");
     const validArea = Number.isFinite(Number(room.areaM2)) && Number(room.areaM2) > 0;
-    rentCell.textContent = rate === null || !validArea ? "Pris ikke tilgængelig" : formatCellarMoney(Number(room.areaM2) * rate);
+    if (rate === null || !validArea) {
+      rentCell.textContent = "Pris ikke tilgængelig";
+    } else {
+      const monthlyRent = pricing
+        ? pricing.calculateRoomMonthlyRent(room.areaM2, price, currentYear)
+        : Number(room.areaM2) * rate;
+      rentCell.textContent = formatCellarMoney(monthlyRent);
+    }
     const rented = String(room.tenantAddress || "").trim().length > 0;
     stateCell.textContent = rented ? "Udlejet" : "Ledigt";
     stateCell.classList.toggle("is-rented", rented);
@@ -1033,6 +1255,7 @@
   }
 
   function renderCellarRooms() {
+    updateAdminCellarRateSummary();
     if (!cellarRowsBody) return;
     const fragment = document.createDocumentFragment();
     cellarRooms.forEach((room) => {
@@ -1137,6 +1360,131 @@
     setStatus(cellarStatus, "Alle 11 kælderrum er indlæst fra repositoryet bestyrelsen.", "success");
   }
 
+  function populateCellarWaitlistAddressOptions() {
+    if (!cellarWaitlistAddressInput) return;
+    const currentValue = cellarWaitlistAddressInput.value;
+    const statusByAddress = new Map(
+      cellarWaitlistRows
+        .filter((item) => Boolean(item && item.address && item.waitlist))
+        .map((item) => [item.address, String(item.waitlist).trim()])
+    );
+    const fragment = document.createDocumentFragment();
+    const emptyOption = document.createElement("option");
+    emptyOption.value = "";
+    emptyOption.textContent = "Vælg adresse …";
+    fragment.appendChild(emptyOption);
+    ADDRESSES.forEach((address) => {
+      const option = document.createElement("option");
+      option.value = address;
+      const existing = statusByAddress.get(address);
+      option.textContent = existing ? `${address} (${existing})` : address;
+      fragment.appendChild(option);
+    });
+    cellarWaitlistAddressInput.replaceChildren(fragment);
+    cellarWaitlistAddressInput.value = ADDRESSES.includes(currentValue) ? currentValue : "";
+  }
+
+  function getSelectedCellarWaitlistRow() {
+    if (!cellarWaitlistAddressInput) return null;
+    const address = cellarWaitlistAddressInput.value.trim();
+    if (!address) return null;
+    const row = cellarWaitlistRows.find((item) => item.address === address);
+    return row ? { row, value: String(row.waitlist || "").trim() } : null;
+  }
+
+  function updateCellarWaitlistField() {
+    if (!cellarWaitlistValueInput) return;
+    const selection = getSelectedCellarWaitlistRow();
+    if (!selection) {
+      cellarWaitlistValueLabel.textContent = "Ventelistedato / lokale nr.";
+      cellarWaitlistValueInput.value = "";
+      cellarWaitlistValueInput.disabled = true;
+      cellarWaitlistValueInput.readOnly = true;
+      cellarWaitlistValueInput.placeholder = "Vælg først adresse";
+      cellarWaitlistHelp.textContent = "Når du tilmelder en bolig til ventelisten, registreres dags dato automatisk. Når et kælderrum tildeles, erstattes datoen med lokale nr. (fx Kælderrum 33).";
+      cellarWaitlistSubmit.disabled = true;
+      cellarWaitlistSubmit.textContent = "Tilmeld på venteliste";
+      cellarWaitlistClear.hidden = true;
+      return;
+    }
+
+    cellarWaitlistValueInput.disabled = false;
+    cellarWaitlistSubmit.disabled = false;
+    if (!selection.value) {
+      cellarWaitlistValueLabel.textContent = "Ventelistedato - kælderrum";
+      cellarWaitlistValueInput.value = formatTodayInCopenhagen();
+      cellarWaitlistValueInput.readOnly = true;
+      cellarWaitlistValueInput.placeholder = "Dags dato sættes automatisk";
+      cellarWaitlistHelp.textContent = `Når du tilmelder ${selection.row.address} til kælderrumsventelisten, registreres dags dato automatisk. Når et kælderrum tildeles, kan datoen erstattes med lokale nr.`;
+      cellarWaitlistSubmit.textContent = "Tilmeld på venteliste";
+      cellarWaitlistClear.hidden = true;
+    } else {
+      cellarWaitlistValueLabel.textContent = "Ventelistedato / lokale nr.";
+      cellarWaitlistValueInput.value = selection.value;
+      cellarWaitlistValueInput.readOnly = false;
+      cellarWaitlistValueInput.placeholder = "Fx Kælderrum 33";
+      cellarWaitlistHelp.textContent = `Nuværende værdi for ${selection.row.address}: ${selection.value}. Når et kælderrum tildeles, erstatter du ventelistedatoen med lokale nr. og vælger Opdater.`;
+      cellarWaitlistSubmit.textContent = "Opdater dato / lokale nr.";
+      cellarWaitlistClear.hidden = false;
+    }
+  }
+
+  function clearCellarWaitlistEditor() {
+    if (!cellarWaitlistAddressInput) return;
+    cellarWaitlistAddressInput.value = "";
+    updateCellarWaitlistField();
+  }
+
+  function markCellarWaitlistDirty() {
+    hasUnsavedCellarWaitlistChanges = true;
+    if (cellarWaitlistSaveButton) cellarWaitlistSaveButton.disabled = false;
+    if (cellarWaitlistChangeState) cellarWaitlistChangeState.textContent = "Du har ændringer i kælderrumsventelisten, som ikke er gemt";
+    if (cellarWaitlistSaveHelp) cellarWaitlistSaveHelp.textContent = "Når du gemmer, starter et kontrolleret GitHub Actions-workflow. Det opdaterer kun kaelderrum/venteliste.json.";
+    updateTabDirtyIndicators();
+  }
+
+  function renderCellarWaitlistRows() {
+    populateCellarWaitlistAddressOptions();
+    const activeEntries = cellarWaitlistRows.filter((item) => Boolean(item.waitlist));
+    if (cellarWaitlistCount) {
+      cellarWaitlistCount.textContent = activeEntries.length > 0
+        ? `Aktive registreringer (${activeEntries.length}): ${activeEntries.map((item) => `${item.address} (${item.waitlist})`).join(" · ")}`
+        : "Ingen boliger er registreret på ventelisten endnu.";
+    }
+  }
+
+  function applyCellarWaitlistData(data) {
+    cellarWaitlistRows = normalizeCellarWaitlistRows(data.rows);
+    cellarWaitlistUpdatedAt = data.updatedAt || null;
+    hasUnsavedCellarWaitlistChanges = false;
+    clearCellarWaitlistEditor();
+    renderCellarWaitlistRows();
+    if (cellarWaitlistSaveButton) cellarWaitlistSaveButton.disabled = true;
+    if (cellarWaitlistChangeState) cellarWaitlistChangeState.textContent = "Ingen ikke-gemte ændringer";
+    if (cellarWaitlistSaveHelp) {
+      if (data.missingInRepo) {
+        cellarWaitlistSaveHelp.textContent = "Viser standardoversigten med tomme felter. Læg kaelderrum/venteliste.json og update-cellar-waitlist.yml i repositoryet bestyrelsen for at gemme live via GitHub Actions.";
+      } else {
+        cellarWaitlistSaveHelp.textContent = cellarWaitlistUpdatedAt
+          ? `Seneste gemte ændring: ${new Intl.DateTimeFormat("da-DK", { dateStyle: "medium", timeStyle: "short" }).format(new Date(cellarWaitlistUpdatedAt))}. Kun kaelderrum/venteliste.json bliver opdateret her.`
+          : "Standardoversigten indeholder alle 69 boliger med tomme felter. Kun kaelderrum/venteliste.json bliver opdateret her.";
+      }
+    }
+    updateTabDirtyIndicators();
+  }
+
+  async function loadCurrentCellarWaitlistData() {
+    const data = await fetchPublicCellarWaitlistData();
+    applyCellarWaitlistData(data);
+    if (cellarWaitlistStatus) {
+      if (data.missingInRepo) {
+        setStatus(cellarWaitlistStatus, "Standardoversigten for ventelisten er indlæst. Læg kaelderrum/venteliste.json og update-cellar-waitlist.yml i repositoryet bestyrelsen for at gemme live.", "");
+      } else {
+        setStatus(cellarWaitlistStatus, "Kælderrumsventelisten er indlæst fra repositoryet bestyrelsen.", "success");
+      }
+    }
+  }
+
   function renderChatbotRadios() {
     if (!chatbotEnabledTrue || !chatbotEnabledFalse) return;
     chatbotEnabledTrue.checked = chatbotEnabled === true;
@@ -1202,7 +1550,7 @@
     try {
       const githubUser = await verifyGitHubToken(candidateToken);
       sessionToken = candidateToken;
-      await Promise.all([loadCurrentData(), loadCurrentPriceData(), loadCurrentCellarData(), loadCurrentChatbotConfig(), loadCurrentDepotData()]);
+      await Promise.all([loadCurrentData(), loadCurrentPriceData(), loadCurrentCellarData(), loadCurrentCellarWaitlistData(), loadCurrentChatbotConfig(), loadCurrentDepotData()]);
       signedInAs.textContent = `GitHub-token bekræftet for ${githubUser.login}.`;
       loginView.hidden = true;
       adminView.hidden = false;
@@ -1301,21 +1649,23 @@
   }
 
   refreshButton.addEventListener("click", async () => {
-    if ((hasUnsavedChanges || hasUnsavedPriceChanges || hasUnsavedCellarChanges || hasUnsavedDepotChanges || hasUnsavedChatbotChanges) && !window.confirm("Dine ikke-gemte ændringer i chatbot, parkering, prisblad, kælderrum eller kælder/depotrum bliver kasseret. Vil du fortsætte?")) return;
+    if ((hasUnsavedChanges || hasUnsavedPriceChanges || hasUnsavedCellarChanges || hasUnsavedCellarWaitlistChanges || hasUnsavedDepotChanges || hasUnsavedChatbotChanges) && !window.confirm("Dine ikke-gemte ændringer i chatbot, parkering, prisblad, kælderrum, venteliste eller kælder/depotrum bliver kasseret. Vil du fortsætte?")) return;
     refreshButton.disabled = true;
     priceRefreshButton.disabled = true;
     cellarRefreshButton.disabled = true;
+    if (cellarWaitlistRefreshButton) cellarWaitlistRefreshButton.disabled = true;
     if (depotRefreshButton) depotRefreshButton.disabled = true;
     if (chatbotRefreshButton) chatbotRefreshButton.disabled = true;
     setStatus(globalStatus || mainStatus, "Genindlæser alle faner …");
     try {
-      await Promise.all([loadCurrentData(), loadCurrentPriceData(), loadCurrentCellarData(), loadCurrentChatbotConfig(), loadCurrentDepotData()]);
+      await Promise.all([loadCurrentData(), loadCurrentPriceData(), loadCurrentCellarData(), loadCurrentCellarWaitlistData(), loadCurrentChatbotConfig(), loadCurrentDepotData()]);
       setStatus(globalStatus || mainStatus, "Alle data på fanerne er genindlæst.", "success");
     } catch (error) { setStatus(globalStatus || mainStatus, error.message || "Data kunne ikke genindlæses.", "error"); }
     finally {
       refreshButton.disabled = false;
       priceRefreshButton.disabled = false;
       cellarRefreshButton.disabled = false;
+      if (cellarWaitlistRefreshButton) cellarWaitlistRefreshButton.disabled = false;
       if (depotRefreshButton) depotRefreshButton.disabled = false;
       if (chatbotRefreshButton) chatbotRefreshButton.disabled = false;
     }
@@ -1439,21 +1789,141 @@
     } finally { cellarRefreshButton.disabled = false; }
   });
 
+  if (cellarWaitlistAddressInput) {
+    cellarWaitlistAddressInput.addEventListener("change", updateCellarWaitlistField);
+  }
+
+  if (cellarWaitlistForm) {
+    cellarWaitlistForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const selection = getSelectedCellarWaitlistRow();
+      if (!selection) {
+        if (cellarWaitlistStatus) setStatus(cellarWaitlistStatus, "Vælg først en adresse.", "error");
+        return;
+      }
+
+      const { row, value: currentValue } = selection;
+      if (!currentValue) {
+        row.waitlist = formatTodayInCopenhagen();
+        if (cellarWaitlistStatus) {
+          setStatus(cellarWaitlistStatus, `${row.address} er tilmeldt kælderrumsventelisten med datoen ${row.waitlist}. Husk at gemme.`);
+        }
+      } else {
+        const nextValue = cellarWaitlistValueInput.value.trim();
+        if (!nextValue) {
+          if (cellarWaitlistStatus) {
+            setStatus(cellarWaitlistStatus, "Feltet kan ikke gemmes tomt her. Brug Ryd felt, hvis registreringen skal fjernes.", "error");
+          }
+          return;
+        }
+        if (nextValue === currentValue) {
+          if (cellarWaitlistStatus) setStatus(cellarWaitlistStatus, "Værdien er uændret.");
+          return;
+        }
+        row.waitlist = nextValue;
+        if (cellarWaitlistStatus) setStatus(cellarWaitlistStatus, `${row.address}: værdien er opdateret. Husk at gemme ventelisten.`);
+      }
+
+      renderCellarWaitlistRows();
+      updateCellarWaitlistField();
+      markCellarWaitlistDirty();
+    });
+  }
+
+  if (cellarWaitlistClear) {
+    cellarWaitlistClear.addEventListener("click", () => {
+      const selection = getSelectedCellarWaitlistRow();
+      if (!selection || !selection.value) return;
+      const { row, value } = selection;
+      if (!window.confirm(`Vil du fjerne værdien “${value}” for ${row.address} fra kælderrumsventelisten? Adressen bliver stående i oversigten.`)) return;
+      row.waitlist = "";
+      renderCellarWaitlistRows();
+      updateCellarWaitlistField();
+      markCellarWaitlistDirty();
+      if (cellarWaitlistStatus) setStatus(cellarWaitlistStatus, `Registreringen for ${row.address} er fjernet fra kladden. Husk at gemme.`);
+    });
+  }
+
+  if (cellarWaitlistCancel) {
+    cellarWaitlistCancel.addEventListener("click", clearCellarWaitlistEditor);
+  }
+
+  if (cellarWaitlistRefreshButton) {
+    cellarWaitlistRefreshButton.addEventListener("click", async () => {
+      if (hasUnsavedCellarWaitlistChanges && !window.confirm("Dine ikke-gemte ændringer i kælderrumsventelisten bliver kasseret. Vil du fortsætte?")) return;
+      cellarWaitlistRefreshButton.disabled = true;
+      if (cellarWaitlistStatus) setStatus(cellarWaitlistStatus, "Genindlæser ventelisten …");
+      try { await loadCurrentCellarWaitlistData(); }
+      catch (error) { if (cellarWaitlistStatus) setStatus(cellarWaitlistStatus, error.message || "Ventelisten kunne ikke genindlæses.", "error"); }
+      finally { cellarWaitlistRefreshButton.disabled = false; }
+    });
+  }
+
+  if (cellarWaitlistSaveButton) {
+    cellarWaitlistSaveButton.addEventListener("click", async () => {
+      if (!sessionToken || !hasUnsavedCellarWaitlistChanges) return;
+      cellarWaitlistSaveButton.disabled = true;
+      if (cellarWaitlistRefreshButton) cellarWaitlistRefreshButton.disabled = true;
+      if (cellarWaitlistStatus) setStatus(cellarWaitlistStatus, "Sender ventelisteændringerne til GitHub Actions …");
+      try {
+        const nextData = {
+          schemaVersion: 1,
+          updatedAt: new Date().toISOString(),
+          rows: normalizeCellarWaitlistRows(cellarWaitlistRows)
+        };
+        await dispatchCellarWaitlistWorkflow(sessionToken, nextData);
+        const savedData = await fetchSavedCellarWaitlistData(nextData.updatedAt);
+        applyCellarWaitlistData(savedData);
+        if (cellarWaitlistStatus) setStatus(cellarWaitlistStatus, "Kælderrumsventelisten er gemt. Kun kaelderrum/venteliste.json er opdateret.", "success");
+      } catch (error) {
+        cellarWaitlistSaveButton.disabled = !hasUnsavedCellarWaitlistChanges;
+        if (cellarWaitlistStatus) setStatus(cellarWaitlistStatus, error.message || "Kælderrumsventelisten kunne ikke gemmes.", "error");
+      } finally {
+        if (cellarWaitlistRefreshButton) cellarWaitlistRefreshButton.disabled = false;
+      }
+    });
+  }
+
   priceForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const id = priceRowIdInput.value.trim();
     const title = priceTitleInput.value.trim();
     const description = priceDescriptionInput.value.trim();
-    const amount = Number(priceAmountInput.value);
+    const rawAmount = Number(String(priceAmountInput.value).replace(",", "."));
     const unit = priceUnitInput.value.trim();
-    if (!title || title.length > 160 || description.length > 400 || !Number.isInteger(amount) || amount < 0 || amount > 1000000 || unit.length > 40) {
-      setStatus(priceStatus, "Kontrollér ydelse, beskrivelse og pris. Prisen skal være et helt beløb mellem 0 og 1.000.000 kr.", "error");
+    if (!title || title.length > 160 || description.length > 400 || !Number.isFinite(rawAmount) || rawAmount < 0 || rawAmount > 1000000 || unit.length > 40) {
+      setStatus(priceStatus, "Kontrollér ydelse, beskrivelse og pris. Prisen skal være mellem 0 og 1.000.000 kr.", "error");
       return;
     }
+    const amount = roundPriceAmount(rawAmount);
+    const defaultBaseYear = pricing ? pricing.getCurrentCopenhagenYear() : new Date().getFullYear();
+    let baseYear = defaultBaseYear;
+    let annualIncreasePercent = 0;
+    if (priceBaseYearInput && priceAnnualIncreaseInput) {
+      baseYear = Number(priceBaseYearInput.value || defaultBaseYear);
+      annualIncreasePercent = Number(String(priceAnnualIncreaseInput.value || "0").replace(",", "."));
+      if (!Number.isInteger(baseYear) || baseYear < 2000 || baseYear > 2100) {
+        setStatus(priceStatus, "Basisår skal være et helt årstal mellem 2000 og 2100.", "error");
+        return;
+      }
+      if (!Number.isFinite(annualIncreasePercent) || annualIncreasePercent < 0 || annualIncreasePercent > 50) {
+        setStatus(priceStatus, "Årlig stigning skal være mellem 0 og 50 %.", "error");
+        return;
+      }
+      annualIncreasePercent = roundPriceAmount(annualIncreasePercent);
+    }
+
     if (id) {
       const index = priceRows.findIndex((item) => item.id === id);
       if (index < 0) { setStatus(priceStatus, "Den valgte prispost findes ikke længere. Genindlæs prisbladet.", "error"); return; }
-      priceRows[index] = { id, title, description, amount, unit };
+      const existing = priceRows[index];
+      const updatedRow = { id, title, description, amount, unit };
+      if (annualIncreasePercent > 0 || id === CELLAR_PRICE_ID || existing._persistIndexFields) {
+        updatedRow.baseYear = baseYear;
+        updatedRow.annualIncreasePercent = annualIncreasePercent;
+        updatedRow._persistIndexFields = true;
+      }
+      priceRows[index] = updatedRow;
       setStatus(priceStatus, `“${title}” er ændret i kladden. Husk at gemme prisbladet.`);
     } else {
       if (priceRows.length >= 100) {
@@ -1461,7 +1931,13 @@
         return;
       }
       const newId = `price-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-      priceRows.push({ id: newId, title, description, amount, unit });
+      const newRow = { id: newId, title, description, amount, unit };
+      if (annualIncreasePercent > 0) {
+        newRow.baseYear = baseYear;
+        newRow.annualIncreasePercent = annualIncreasePercent;
+        newRow._persistIndexFields = true;
+      }
+      priceRows.push(newRow);
       setStatus(priceStatus, `“${title}” er tilføjet i kladden. Husk at gemme prisbladet.`);
     }
     clearPriceEditor();
@@ -1481,6 +1957,18 @@
       priceDescriptionInput.value = item.description;
       priceAmountInput.value = String(item.amount);
       priceUnitInput.value = item.unit;
+      if (priceIndexationFields) {
+        priceIndexationFields.hidden = false;
+        const hasIndexRule = item.id === CELLAR_PRICE_ID || Number.isInteger(item.baseYear) || typeof item.annualIncreasePercent === "number";
+        if (hasIndexRule && pricing) {
+          const rule = pricing.getIndexationRule(item);
+          priceBaseYearInput.value = String(rule.baseYear);
+          priceAnnualIncreaseInput.value = String(rule.annualIncreasePercent);
+        } else {
+          priceBaseYearInput.value = String(Number.isInteger(item.baseYear) ? item.baseYear : (pricing ? pricing.getCurrentCopenhagenYear() : new Date().getFullYear()));
+          priceAnnualIncreaseInput.value = String(typeof item.annualIncreasePercent === "number" ? item.annualIncreasePercent : 0);
+        }
+      }
       priceFormHeading.textContent = "Rediger pris";
       priceFormSubmit.textContent = "Opdater pris";
       priceFormCancel.hidden = false;
@@ -1527,7 +2015,7 @@
       const nextData = {
         schemaVersion: 1,
         updatedAt: new Date().toISOString(),
-        rows: normalizePriceRows(priceRows)
+        rows: serializePriceRowsForSave(priceRows)
       };
       await dispatchPriceWorkflow(sessionToken, nextData);
       const savedData = await fetchSavedPriceData(nextData.updatedAt);
@@ -1880,6 +2368,9 @@
     cellarRooms = [];
     cellarUpdatedAt = null;
     hasUnsavedCellarChanges = false;
+    cellarWaitlistRows = normalizeCellarWaitlistRows([]);
+    cellarWaitlistUpdatedAt = null;
+    hasUnsavedCellarWaitlistChanges = false;
     depotRooms = normalizeDepotRooms(DEPOT_DEFAULTS);
     depotUpdatedAt = null;
     hasUnsavedDepotChanges = false;
@@ -1896,6 +2387,7 @@
     saveButton.disabled = true;
     priceSaveButton.disabled = true;
     cellarSaveButton.disabled = true;
+    if (cellarWaitlistSaveButton) cellarWaitlistSaveButton.disabled = true;
     if (depotSaveButton) depotSaveButton.disabled = true;
     if (chatbotSaveButton) chatbotSaveButton.disabled = true;
     renderChatbotRadios();
@@ -1907,6 +2399,10 @@
     renderCellarRooms();
     cellarChangeState.textContent = "Ingen ikke-gemte ændringer";
     setStatus(cellarStatus, "");
+    clearCellarWaitlistEditor();
+    renderCellarWaitlistRows();
+    if (cellarWaitlistChangeState) cellarWaitlistChangeState.textContent = "Ingen ikke-gemte ændringer";
+    if (cellarWaitlistStatus) setStatus(cellarWaitlistStatus, "");
     renderDepotRooms();
     if (depotChangeState) depotChangeState.textContent = "Ingen ikke-gemte ændringer";
     if (depotStatus) setStatus(depotStatus, "");
@@ -1920,13 +2416,17 @@
   }
 
   logoutButton.addEventListener("click", () => {
-    if ((hasUnsavedChanges || hasUnsavedPriceChanges || hasUnsavedCellarChanges || hasUnsavedDepotChanges || hasUnsavedChatbotChanges) && !window.confirm("Du har ikke-gemte ændringer i chatbot, parkering, prisblad, kælderrum eller kælder/depotrum. Log ud alligevel?")) return;
+    if ((hasUnsavedChanges || hasUnsavedPriceChanges || hasUnsavedCellarChanges || hasUnsavedCellarWaitlistChanges || hasUnsavedDepotChanges || hasUnsavedChatbotChanges) && !window.confirm("Du har ikke-gemte ændringer i chatbot, parkering, prisblad, kælderrum, venteliste eller kælder/depotrum. Log ud alligevel?")) return;
     logout();
   });
 
   window.addEventListener("pagehide", () => { sessionToken = ""; });
+  populateCellarWaitlistAddressOptions();
+  cellarWaitlistRows = normalizeCellarWaitlistRows([]);
   depotRooms = normalizeDepotRooms(DEPOT_DEFAULTS);
   updateRegistrationField();
+  updateCellarWaitlistField();
+  renderCellarWaitlistRows();
   renderDepotRooms();
   updateTabDirtyIndicators();
   setActiveTab(resolveInitialTab(), { updateHash: false });
