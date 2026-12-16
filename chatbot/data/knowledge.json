@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T20:04:35.301925+00:00",
+  "generated_at": "2026-12-16T11:27:18.614904+00:00",
   "source_count": 13,
   "chunk_count": 72,
   "documents": [
@@ -237,9 +237,9 @@
       "topic": "prices"
     },
     {
-      "id": "bb7952d2e44d9499",
+      "id": "1d87d55f2a6946f7",
       "title": "Kælderrum - leje af ekstra kælderrum, venteliste og vilkår",
-      "content": "Ejerforeningen råder over et antal ekstra kælderrum i ejendommens kældre, som kan lejes af foreningens beboere til opbevaring. Ledige kælderrum & Venteliste Da efterspørgslen på kælderrum varierer, fører bestyrelsen en venteliste. Hvis der ikke er et ledigt kælderrum med det samme, bliver du skrevet op på ventelisten i datorækkefølge. Lejevilkår & Priser Månedlig leje: Lejen er fastsat i det gældende prisblad efter rummets faste areal (jf. det gældende prisblad ) og opkræves månedligt sammen med fællesudgifterne via DEAS. Brugsret: Kælderrummet må kun benyttes af beboere i ejerforeningen og må ikke fremlejes. Sikkerhed: Kælderrum skal holdes aflåst, og opbevaring sker på eget ansvar (dækkes af din indbo- eller husstandsforsikring). Månedlig leje: Lejen er fastsat i det gældende prisblad efter rummets faste areal (jf. det gældende prisblad ) og opkræves månedligt sammen med fællesudgifterne via DEAS. Brugsret: Kælderrummet må kun benyttes af beboere i ejerforeningen og må ikke fremlejes. Sikkerhed: Kælderrum skal holdes aflåst, og opbevaring sker på eget ansvar (dækkes af din indbo- eller husstandsforsikring).",
+      "content": "Ejerforeningen råder over et antal ekstra kælderrum i ejendommens kældre, som kan lejes af foreningens beboere til opbevaring. Ledige kælderrum & Venteliste Da efterspørgslen på kælderrum varierer, fører bestyrelsen en samlet venteliste i datorækkefølge. Du skriver dig blot op på ventelisten – når et kælderrum bliver ledigt, tilbydes det af bestyrelsen efter rækkefølgen. Lejevilkår & Priser Månedlig leje: Lejen er fastsat i det gældende prisblad efter rummets faste areal (jf. det gældende prisblad ) og opkræves månedligt sammen med fællesudgifterne via DEAS. Prisen reguleres automatisk pr. 1. januar efter gældende sats i prisbladet. Brugsret: Kælderrummet må kun benyttes af beboere i ejerforeningen og må ikke fremlejes. Sikkerhed: Kælderrum skal holdes aflåst, og opbevaring sker på eget ansvar (dækkes af din indbo- eller husstandsforsikring). Månedlig leje: Lejen er fastsat i det gældende prisblad efter rummets faste areal (jf. det gældende prisblad ) og opkræves månedligt sammen med fællesudgifterne via DEAS. Prisen reguleres automatisk pr. 1. januar efter gældende sats i prisbladet. Brugsret: Kælderrummet må kun benyttes af beboere i ejerforeningen og må ikke fremlejes. Sikkerhed: Kælderrum skal holdes aflåst, og opbevaring sker på eget ansvar (dækkes af din indbo- eller husstandsforsikring).",
       "source": {
         "file": "kaelderrum/index.html",
         "url": "/kaelderrum/"
@@ -262,6 +262,7 @@
         "ferieudlejning",
         "foreningens",
         "forsikring",
+        "forsikring kælderrum",
         "fremleje",
         "fremmede",
         "fører",
@@ -273,12 +274,15 @@
         "kældre",
         "ledige",
         "leje",
+        "leje kælderrum",
         "lejekontrakt",
         "lejes",
         "låse døre",
         "mistet brik",
         "opbevaring",
+        "opbevaring i kælder",
         "opgangsdør",
+        "pris på kælderrum",
         "prisblad",
         "råder",
         "sikkerhed",
@@ -286,7 +290,8 @@
         "ubudne gæster",
         "udlejningsblanket",
         "varierer",
-        "venteliste"
+        "venteliste",
+        "venteliste kælderrum"
       ],
       "topic": "storage"
     },
@@ -433,9 +438,9 @@
       "topic": "insurance"
     },
     {
-      "id": "efc6b3416bbeef32",
+      "id": "26e625eb220f7373",
       "title": "Kontakt - Målere, Forsyning, VVS, Vaskeri, Rengøring & Parkering",
-      "content": "Målere & Forbrug ISTA Danmark A/S Står for målerudstyr, aflæsning af varme og vand samt udarbejdelse af det årlige forbrugs- og varmeregnskab. ista@ista.dk +45 77 32 33 34 Forsyning HOFOR Hovedstadsområdets Forsyningsselskab, som leverer drikkevand og fjernvarme samt drifter spildevands- og forsyningsnettet. kundeservice@hofor.dk +45 33 95 33 95 Håndværker / Døgnvagt Finn L. & Davidsen A/S Foreningens faste samarbejdspartner til autoriseret el-, VVS- og teknisk vedligeholdelse samt akutte VVS- og el-opgaver. Se retningslinjer for vandlukning og rør på siden for Generel vedligeholdelse. salg@fld.dk +45 70 12 20 20 Selvstændig forening Andelsvaskeriforeningen FIVA FIVA driver og administrerer andelsvaskeriet i kælderen på Skyttegårdvej 9. Foreningen er selvstændig og administrerer selv medlemskab, andele og vaskeriets drift. Henvendelser vedrørende vaskeriet skal derfor rettes direkte til FIVA og ikke til ejerforeningens bestyrelse. vaskeri@skyttegaardvej.dk Skyttegårdvej 9, kælderen, 2500 Valby CVR-nr.: 41670754 Rengøring & ejendomsservice Hebsoe Rengøring Hebsoe Rengøring varetager rengøring og ejendomsservice for foreningen. Virksomheden har udelukkende kontakt med bestyrelsen. Beboere skal derfor kontakte bestyrelsen ved spørgsmål, bemærkninger eller ønsker til rengøringen og fællesarealerne. hebsoe.dk Læs om virksomheden Parkeringskontrol DinParkering Varetager parkeringskontrol på foreningens område. Kontakt DinParkering hvis en uvedkommende bil holder på din p-plads. +45 70 20 89 70",
+      "content": "Målere & Forbrug ISTA Danmark A/S Står for målerudstyr, aflæsning af varme og vand samt udarbejdelse af det årlige forbrugs- og varmeregnskab. ista@ista.dk +45 77 32 33 34 Forsyning HOFOR Hovedstadsområdets Forsyningsselskab, som leverer drikkevand og fjernvarme samt drifter spildevands- og forsyningsnettet. kundeservice@hofor.dk +45 33 95 33 95 Håndværker / Døgnvagt Finn L. & Davidsen A/S Foreningens faste samarbejdspartner til autoriseret el-, VVS- og teknisk vedligeholdelse samt akutte VVS- og el-opgaver. Se retningslinjer for vandlukning og rør på siden for Generel vedligeholdelse. salg@fld.dk +45 70 12 20 20 Selvstændig forening Andelsvaskeriforeningen FIVA FIVA driver og administrerer andelsvaskeriet i kælderen på Skyttegårdvej 9. Foreningen er selvstændig og administrerer selv medlemskab, andele og vaskeriets drift. Henvendelser vedrørende vaskeriet skal derfor rettes direkte til FIVA og ikke til ejerforeningens bestyrelse. Skyttegårdvej 9, kælderen, 2500 Valby vaskeri@skyttegaardvej.dk CVR-nr.: 41670754 Rengøring & ejendomsservice Hebsoe Rengøring Hebsoe Rengøring varetager rengøring og ejendomsservice for foreningen. Virksomheden har udelukkende kontakt med bestyrelsen. Beboere skal derfor kontakte bestyrelsen ved spørgsmål, bemærkninger eller ønsker til rengøringen og fællesarealerne. hebsoe.dk Parkeringskontrol DinParkering Varetager parkeringskontrol på foreningens område. Kontakt DinParkering hvis en uvedkommende bil holder på din p-plads. +45 70 20 89 70",
       "source": {
         "file": "kontakt/index.html",
         "url": "/kontakt/"
@@ -446,6 +451,8 @@
         "70 12 20 20",
         "70 20 89 70",
         "aflæsning",
+        "aflæsning af vand og varme",
+        "akut el og vvs",
         "badeværelse",
         "blandingsbatteri",
         "bruser",
@@ -461,6 +468,7 @@
         "ejerskab",
         "fiva",
         "fjernvarme",
+        "fjernvarme og vand",
         "fld",
         "forbrug",
         "forbrugs",
@@ -473,6 +481,7 @@
         "hofor",
         "hovedstadsområdets",
         "hvem ejer",
+        "håndværker kontakt",
         "indvendig vedligeholdelse",
         "ista",
         "kontakt",
@@ -492,15 +501,17 @@
         "varme",
         "varmeregnskab",
         "vaskeri",
+        "vaskeri kontakt",
         "vvs",
+        "vvs døgnvagt",
         "årlige"
       ],
       "topic": "partners"
     },
     {
-      "id": "3d96a2c4419a3f80",
+      "id": "815a5693c4844ee0",
       "title": "Kontakt - Beboerportaler & Digitale platforme",
-      "content": "Login og digitale platforme Herunder finder du direkte links til de eksterne portaler og login-platforme, som beboere eller bestyrelsen har adgang til. Disse er ikke kontaktpersoner, men digitale selvbetjenings- og administrationssystemer. Ejendomsportal PHM Digital Digital portal fra PHM Group og DEAS med adgang til foreningens dokumenter, meddelelser, opkrævninger og bestyrelsesværktøjer. PHM Digital Beboerportal DEAS Onlineadgang Beboerlogin hos foreningens administrator DEAS med adgang til ejendomsdokumenter, opkrævninger og personlige oplysninger. DEAS Onlineadgang Domæne, webhotel & e-mail DanDomain Administration af foreningens domæne, webhotel og DNS-indstillinger samt webmail-login til officielle e-mailkonti under skyttegaardvej.dk. DanDomain Kundecenter DanDomain Webmail Kundecenter Webmail Hjemmeside & kode GitHub Login til GitHub til administration af ejerforeningens hjemmeside, dokumenter og automatiske arbejdsgange. GitHub Login GitHub-organisation Log ind Organisation Intern administration Bestyrelsens administration Login for bestyrelsen til administration af prisblad, kælderrum samt venteliste og nummerplader til parkering. Bestyrelsens administration Gå til bestyrelsens login Parkeringsportal DinParkering Login til DinParkering til administration af digitale parkeringstilladelser og parkeringskontrol på området. DinParkering Filer & dokumenter OneDrive Login til foreningens OneDrive med delte dokumenter og filer for bestyrelsen. OneDrive Adgangskontrol & låse TTLock Webportal til TTLock til administration af ejendommens elektroniske låsesystem, nøglebrikker og nøglekort. TTLock Videoovervågning TP-Link Tapo Adgang og vejledning til visning af foreningens overvågningskameraer via TP-Link Tapo-platformen og appen. TP-Link Tapo Åbn Tapo kameraoversigt",
+      "content": "Login og digitale platforme Herunder finder du direkte links til de eksterne portaler og login-platforme, som beboere eller bestyrelsen har adgang til. Disse er ikke kontaktpersoner, men digitale selvbetjenings- og administrationssystemer. Ejendomsportal PHM Digital Digital portal fra PHM Group og DEAS med adgang til foreningens dokumenter, meddelelser, opkrævninger og bestyrelsesværktøjer. Log ind · phmdigital.dk Beboerportal DEAS Onlineadgang Beboerlogin hos foreningens administrator DEAS med adgang til ejendomsdokumenter, opkrævninger og personlige oplysninger. Log ind · onlineadgang.deas.dk Domæne, webhotel & e-mail DanDomain Administration af foreningens domæne, webhotel og DNS-indstillinger samt webmail-login til officielle e-mailkonti under skyttegaardvej.dk. DanDomain Kundecenter DanDomain Webmail Hjemmeside & kode GitHub Login til GitHub til administration af ejerforeningens hjemmeside, dokumenter og automatiske arbejdsgange. GitHub Login github.com/Vigerslev-Skyttegard Intern administration Bestyrelsens administration Login for bestyrelsen til administration af prisblad, kælderrum samt venteliste og nummerplader til parkering. Gå til bestyrelsens login Parkeringsportal DinParkering Login til DinParkering til administration af digitale parkeringstilladelser og parkeringskontrol på området. Filer & dokumenter OneDrive Login til foreningens OneDrive med delte dokumenter og filer for bestyrelsen. Log ind · onedrive.live.com Adgangskontrol & låse TTLock Webportal til TTLock til administration af ejendommens elektroniske låsesystem, nøglebrikker og nøglekort. Log ind · lock2.ttlock.com Videoovervågning TP-Link Tapo Adgang og vejledning til visning af foreningens overvågningskameraer via TP-Link Tapo-platformen og appen. Åbn Tapo kameraoversigt",
       "source": {
         "file": "kontakt/index.html",
         "url": "/kontakt/"
@@ -511,14 +522,17 @@
         "adgang",
         "administrationssystemer",
         "beboere",
+        "beboerlogin",
         "beboerportal",
         "bestyrelsen",
         "deas",
+        "deas onlineadgang",
         "digitale",
         "dinparkering",
         "direkte",
         "disse",
         "eksterne",
+        "find dokumenter",
         "finder",
         "fremmede",
         "herunder",
@@ -534,14 +548,17 @@
         "opgangsdør",
         "parkeringstilladelse",
         "phm digital",
+        "phm digital login",
         "platforme",
         "portaler",
+        "se opkrævninger",
         "selvbetjenings",
         "sikkerhed",
         "spærring",
         "tapo",
         "ttlock",
-        "ubudne gæster"
+        "ubudne gæster",
+        "webmail bestyrelse"
       ],
       "topic": "portals"
     },
