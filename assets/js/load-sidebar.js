@@ -141,8 +141,13 @@
       return response.text();
     })
     .then((html) => {
-      if (html && html.includes('id="menu"')) {
-        sidebar.innerHTML = html;
+      if (!html || !html.includes('id="menu"')) return;
+      const temp = document.createElement("div");
+      temp.innerHTML = html;
+      const fetchedInner = temp.querySelector(".inner");
+      const currentInner = sidebar.querySelector(".inner");
+      if (fetchedInner && currentInner) {
+        currentInner.innerHTML = fetchedInner.innerHTML;
         highlightCurrentLink();
       }
     })
