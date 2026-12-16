@@ -15,7 +15,7 @@
     <title>Bestyrelsen | Administration</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="/assets/css/main.css" />
-    <link rel="stylesheet" href="/assets/css/bestyrelsen.css?v=20261211-faner-2" />
+    <link rel="stylesheet" href="/assets/css/bestyrelsen.css?v=20261216-auto-1" />
   </head>
 
   <body class="is-preload">
@@ -238,12 +238,25 @@
                     <div class="admin-price-fields">
                       <div class="admin-field">
                         <label for="price-amount">Pris i kroner</label>
-                        <input id="price-amount" name="amount" type="number" min="0" max="1000000" step="1" required />
+                        <input id="price-amount" name="amount" type="number" min="0" max="1000000" step="0.01" required />
                       </div>
                       <div class="admin-field">
                         <label for="price-unit">Enhed / tillæg</label>
                         <input id="price-unit" name="unit" type="text" maxlength="40" placeholder="Fx / md. (valgfri)" />
                       </div>
+                    </div>
+                    <div id="price-indexation-fields" class="admin-price-fields admin-price-indexation-fields">
+                      <div class="admin-field">
+                        <label for="price-base-year">Basisår</label>
+                        <input id="price-base-year" name="baseYear" type="number" min="2000" max="2100" step="1" required />
+                      </div>
+                      <div class="admin-field">
+                        <label for="price-annual-increase">Årlig stigning (%)</label>
+                        <input id="price-annual-increase" name="annualIncreasePercent" type="number" min="0" max="50" step="0.01" required />
+                      </div>
+                      <small class="admin-price-indexation-help">
+                        Sæt til 0 for fast pris uden stigning, eller angiv en procent (fx 2) for automatisk årlig stigning pr. 1. januar fra basisåret.
+                      </small>
                     </div>
                     <div class="admin-form-actions">
                       <button id="price-editor-submit" type="submit" class="button primary">Tilføj pris</button>
@@ -292,13 +305,76 @@
               data-tab-panel="cellar"
               hidden
             >
+              <section class="admin-cellar-waitlist-section" aria-labelledby="cellar-waitlist-admin-heading">
+                <header class="admin-cellar-heading">
+                  <div>
+                    <h2 id="cellar-waitlist-admin-heading">Venteliste til kælderrum</h2>
+                    <p class="admin-muted">
+                      Administrér boligernes plads på ventelisten til kælderrum. Ved første tilmelding sættes dags dato automatisk. Når et kælderrum tildeles, erstattes datoen med lokale nr. (fx Kælderrum 33).
+                    </p>
+                  </div>
+                  <button id="cellar-waitlist-refresh" type="button" class="button">Genindlæs venteliste</button>
+                </header>
+
+                <section id="cellar-waitlist-editor-card" class="admin-editor-card" aria-labelledby="cellar-waitlist-editor-title">
+                  <h3 id="cellar-waitlist-editor-title">Venteliste og tildeling af kælderrum</h3>
+                  <form id="cellar-waitlist-form">
+                    <div class="admin-field">
+                      <label for="cellar-waitlist-address">Adresse</label>
+                      <select id="cellar-waitlist-address" name="address" required>
+                        <option value="">Vælg adresse …</option>
+                      </select>
+                      <small>Vælg bolig i listen for at tilmelde, redigere eller fjerne fra ventelisten.</small>
+                    </div>
+                    <div class="admin-field">
+                      <label id="cellar-waitlist-value-label" for="cellar-waitlist-value">Ventelistedato / lokale nr.</label>
+                      <input
+                        id="cellar-waitlist-value"
+                        name="waitlist"
+                        type="text"
+                        maxlength="60"
+                        placeholder="Vælg først adresse"
+                        disabled
+                        readonly
+                        autocomplete="off"
+                      />
+                      <small id="cellar-waitlist-help">
+                        Når du tilmelder en bolig til ventelisten, registreres dags dato automatisk.
+                        Når et kælderrum tildeles, erstattes datoen med lokale nr.
+                      </small>
+                    </div>
+                    <div class="admin-form-actions">
+                      <button id="cellar-waitlist-submit" type="submit" class="button primary" disabled>Tilmeld på venteliste</button>
+                      <button id="cellar-waitlist-clear" type="button" class="button" hidden>Ryd felt</button>
+                      <button id="cellar-waitlist-cancel" type="button" class="button">Nulstil valg</button>
+                    </div>
+                  </form>
+                  <p id="admin-cellar-waitlist-count" class="admin-muted admin-cellar-waitlist-active-summary"></p>
+                </section>
+
+                <div class="admin-save-panel">
+                  <div>
+                    <strong id="admin-cellar-waitlist-change-state">Ingen ikke-gemte ændringer</strong>
+                    <p id="admin-cellar-waitlist-save-help" class="admin-muted">
+                      Vælg bolig under “Venteliste og tildeling af kælderrum” ovenfor. Ved første tilmelding sættes dags dato automatisk, og ved tildeling erstattes datoen med lokale nr. Gemning opdaterer kun kaelderrum/venteliste.json.
+                    </p>
+                  </div>
+                  <button id="cellar-waitlist-save" type="button" class="button primary" disabled>Gem venteliste</button>
+                </div>
+
+                <p id="admin-cellar-waitlist-status" class="admin-status" role="status" aria-live="polite"></p>
+              </section>
+
+              <hr class="admin-cellar-divider" />
+
               <header class="admin-cellar-heading">
                 <div>
                   <h2 id="cellar-admin-heading">Kælderrum - administration</h2>
-                  <p class="admin-muted">De 11 kælderrum og deres m²-størrelser er faste. Vælg lejeradresse i dropdown-listen. Ændr den fælles m²-pris i prisbladet via posten “Leje af kælderrum”; lejen beregnes automatisk for alle rum.</p>
+                  <p class="admin-muted">De 11 kælderrum og deres m²-størrelser er faste. Vælg lejeradresse i dropdown-listen. Lejen beregnes automatisk ud fra m²-prisen og den årlige procentregulering i prisbladet.</p>
                 </div>
                 <button id="cellar-refresh" type="button" class="button">Genindlæs kælderrum</button>
               </header>
+              <p id="admin-cellar-rate-summary" class="admin-cellar-rate-note"></p>
               <div class="admin-table-wrap">
                 <table class="admin-table admin-cellar-table">
                   <thead>
@@ -541,6 +617,7 @@
       </main>
     </div>
 
-    <script src="/assets/js/bestyrelsen.js?v=20261211-faner-2"></script>
+    <script src="/assets/js/cellar-pricing.js?v=20261216-pct-1"></script>
+    <script src="/assets/js/bestyrelsen.js?v=20261216-pct-1"></script>
   </body>
 </html>

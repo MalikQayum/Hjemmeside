@@ -622,6 +622,62 @@
   }
 }
 
+.admin-cellar-divider {
+  margin: 2.25em 0;
+  border: 0;
+  border-top: 1px solid rgba(210, 215, 217, 0.9);
+}
+
+.admin-cellar-waitlist-active-summary {
+  margin: 1.15em 0 0;
+  padding-top: 0.9em;
+  border-top: 1px solid rgba(210, 215, 217, 0.7);
+  line-height: 1.55;
+}
+
+#cellar-waitlist-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1em;
+}
+
+#cellar-waitlist-form .admin-field {
+  margin-bottom: 0;
+}
+
+#cellar-waitlist-form .admin-form-actions {
+  grid-column: 1 / -1;
+}
+
+@media screen and (max-width: 980px) {
+  #cellar-waitlist-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+.admin-price-indexation-fields {
+  grid-column: 1 / -1;
+}
+
+.admin-price-indexation-help {
+  grid-column: 1 / -1;
+  color: #64748b;
+  font-size: 0.84em;
+  line-height: 1.45;
+}
+
+.admin-cellar-rate-note {
+  margin: 0 0 1em;
+  padding: 0.75em 1.05em;
+  border: 1px solid rgba(210, 215, 217, 0.85);
+  border-radius: 0.375em;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 0.9em;
+  line-height: 1.45;
+}
+
 /* Chatbot activation administration */
 .admin-chatbot-section {
   margin-bottom: 0;
