@@ -66,40 +66,88 @@
     loadChatbot();
   };
 
-  const sidebarUrl = new URL("/sidebar.html", document.baseURI);
-  fetch(sidebarUrl, { cache: "no-store" })
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
+  const DEFAULT_SIDEBAR_HTML = `<div class="inner">
+  <nav id="menu" aria-label="Hovednavigation">
+    <header class="major">
+      <h2>Menu</h2>
+    </header>
+
+    <div class="menu-group">
+      <h3 class="menu-group__label">Overblik</h3>
+      <ul>
+        <li><a href="/">Forside</a></li>
+      </ul>
+    </div>
+
+    <div class="menu-group">
+      <h3 class="menu-group__label">Hverdag &amp; praktisk</h3>
+      <ul>
+        <li><a href="/affald-storskrald/">Affald &amp; storskrald</a></li>
+        <li><a href="/parkering/">Parkering</a></li>
+        <li><a href="/noegler/">Nøglekort &amp; nøglebrikker</a></li>
+        <li><a href="/vedligeholdelse/">Vedligeholdelse</a></li>
+        <li><a href="/kaelderrum/">Leje af kælderrum</a></li>
+      </ul>
+    </div>
+
+    <div class="menu-group">
+      <h3 class="menu-group__label">Regler &amp; forening</h3>
+      <ul>
+        <li><a href="/husorden-vedtaegter/">Husorden &amp; vedtægter</a></li>
+        <li><a href="/udlejning/">Udlejning</a></li>
+        <li><a href="/generalforsamling/">Generalforsamling</a></li>
+        <li><a href="/kontakt/">Kontakt</a></li>
+      </ul>
+    </div>
+  </nav>
+  
+  <footer id="footer">
+    <p class="copyright"><i class="fa fa-copyright"></i>Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148 CVR: 78234512<span class="copyright-build">Build: 2026-12-16</span></p>
+  </footer>
+</div>`;
+
+  const highlightCurrentLink = () => {
+    const getPageKey = (pathname) => {
+      const segments = pathname.split("/").filter(Boolean);
+      if (segments.length && segments[segments.length - 1].toLowerCase() === "index.html") {
+        segments.pop();
       }
+      return segments.length ? segments[segments.length - 1] : "index";
+    };
 
-      return response.text();
-    })
-    .then((html) => {
-      sidebar.innerHTML = html;
+    const currentPage = getPageKey(window.location.pathname);
 
-      const getPageKey = (pathname) => {
-        const segments = pathname.split("/").filter(Boolean);
-        if (segments.length && segments[segments.length - 1].toLowerCase() === "index.html") {
-          segments.pop();
-        }
-        return segments.length ? segments[segments.length - 1] : "index";
-      };
-
-      const currentPage = getPageKey(window.location.pathname);
-
-      sidebar.querySelectorAll("#menu a[href]").forEach((link) => {
-        const linkedPage = getPageKey(new URL(link.href).pathname);
-
+    sidebar.querySelectorAll("#menu a[href]").forEach((link) => {
+      try {
+        const linkedPage = getPageKey(new URL(link.href, document.baseURI).pathname);
         if (linkedPage === currentPage) {
           link.setAttribute("aria-current", "page");
         }
-      });
+      } catch (_e) {}
+    });
+  };
 
-      loadMainScript();
+  // Indlæs sidebaren øjeblikkeligt synkront, så siden aldrig står uden menu
+  sidebar.innerHTML = DEFAULT_SIDEBAR_HTML;
+  document.body.classList.remove("is-preload");
+  highlightCurrentLink();
+  loadMainScript();
+
+  // Forsøg derefter at hente frisk sidebar.html (f.eks. for seneste build-nummer), hvis tilgængelig
+  const sidebarUrl = new URL("/sidebar.html", document.baseURI);
+  fetch(sidebarUrl, { cache: "no-store" })
+    .then((response) => {
+      if (!response.ok) return null;
+      return response.text();
     })
-    .catch((error) => {
-      console.error("Menuen kunne ikke indlæses:", error);
+    .then((html) => {
+      if (html && html.includes('id="menu"')) {
+        sidebar.innerHTML = html;
+        highlightCurrentLink();
+      }
+    })
+    .catch(() => {
+      // Hvis netværket fejler eller omdirigerer, bevares den synkrone standardsidebar sikkert
     });
 })();
 
