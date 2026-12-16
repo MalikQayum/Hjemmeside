@@ -1594,6 +1594,159 @@
       "answer_word_count": 35,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-16T02:14:33.660Z"
+    },
+    {
+      "question": "Jeg har opdaget en vandskade på badeværelset, hvem skal jeg kontakte?",
+      "document_id": "97716fde28e88baa",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 77,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-16T17:05:59.700Z"
+    },
+    {
+      "question": "Jeg har haft et sprunget rør inde i min lejlighed, skal jeg selv betale for VVS-arbejdet?",
+      "document_id": "9703ea0c9cec90a6",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 53,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-16T17:05:59.700Z"
+    },
+    {
+      "question": "Jeg vil gerne leje min lejlighed ud via Airbnb, er det tilladt?",
+      "document_id": "766b8c07b4dcf66e",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-16T17:05:59.700Z"
+    },
+    {
+      "question": "Vi kan tydeligt høre bassen fra naboens anlæg igennem væggen, står der noget i husordenen om støj?",
+      "document_id": "f857c24a7e2fd061",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 36,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-16T17:05:59.700Z"
+    },
+    {
+      "question": "Jeg skal have renoveret mit badeværelse, står jeg selv for vådrumsmembran?",
+      "document_id": "465ffeea80f6d77b",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 63,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-16T17:05:59.700Z"
+    },
+    {
+      "question": "Jeg har købt lejlighed og skal hente min første nøglebrik, hvem skriver jeg til?",
+      "document_id": "564eb2bb69dae7ff",
+      "source_file": "noegler/index.html",
+      "source_url": "/noegler/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-16T17:05:59.700Z"
+    },
+    {
+      "question": "Jeg har vaskekort-spørgsmål til vaskeriet i kælderen, hvem kontakter jeg?",
+      "document_id": "26e625eb220f7373",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 53,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-16T17:05:59.700Z"
+    },
+    {
+      "question": "Jeg er i tvivl om hvem jeg skal skrive til om spørgsmål til min opkrævning?",
+      "document_id": "dc1eece8029a3829",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 37,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-16T17:05:59.700Z"
+    },
+    {
+      "question": "Må jeg stille min barnevogn i opgangen?",
+      "document_id": "692314bd890445e2",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 31,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-16T17:05:59.700Z"
+    },
+    {
+      "question": "Hvad gør jeg, hvis jeg har tabt min nøglebrik?",
+      "document_id": "564eb2bb69dae7ff",
+      "source_file": "noegler/index.html",
+      "source_url": "/noegler/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-16T17:05:59.700Z"
+    },
+    {
+      "question": "Hvem skal jeg kontakte hvis rengøringen i opgangen ikke er udført?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-16T17:05:59.700Z"
+    },
+    {
+      "question": "Jeg skal have lukket for vandet pga. VVS-arbejde, skal jeg varsle mine naboer?",
+      "document_id": "465ffeea80f6d77b",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 50,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-16T17:05:59.700Z"
+    },
+    {
+      "question": "Må jeg lade min nabo bruge mit kælderrum, hvis jeg ikke bruger det?",
+      "document_id": "1d87d55f2a6946f7",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 53,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-16T17:05:59.700Z"
+    },
+    {
+      "question": "Hvad gør jeg, hvis der er en vandskade i badeværelset?",
+      "document_id": "97716fde28e88baa",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 77,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-16T17:05:59.700Z"
+    },
+    {
+      "question": "Må jeg bruge min egen VVS-installatør til arbejde i lejligheden?",
+      "document_id": "465ffeea80f6d77b",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 63,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-16T17:05:59.700Z"
+    },
+    {
+      "question": "Jeg har opdaget utætte rør under køkkenvasken, hvem betaler?",
+      "document_id": "465ffeea80f6d77b",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 63,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-16T17:05:59.700Z"
+    },
+    {
+      "question": "Hvem skal jeg skrive til for at leje en parkeringsplads?",
+      "document_id": "deeb133f1cca3cb4",
+      "source_file": "parkering/index.html",
+      "source_url": "/parkering/",
+      "answer_word_count": 19,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-16T17:05:59.700Z"
     }
   ]
 }
