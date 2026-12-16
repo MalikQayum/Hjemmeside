@@ -26,15 +26,15 @@
 
 		// ... loaded.
 			var removePreloadState = function() {
-				window.setTimeout(function() {
-					$body.removeClass('is-preload');
-				}, 100);
+				$body.removeClass('is-preload');
 			};
 
-			if (document.readyState === 'complete')
+			removePreloadState();
+			if (document.readyState === 'complete' || document.readyState === 'interactive') {
 				removePreloadState();
-			else
-				$window.on('load', removePreloadState);
+			} else {
+				$window.on('load DOMContentLoaded', removePreloadState);
+			}
 
 		// ... stopped resizing.
 			var resizeTimeout;
@@ -78,12 +78,12 @@
 		var $sidebar = $('#sidebar'),
 			$sidebar_inner = $sidebar.children('.inner');
 
-		// Inactive by default on <= large.
-			breakpoints.on('<=large', function() {
+		// Inactive by default on <= medium (mobil/smal tablet).
+			breakpoints.on('<=medium', function() {
 				$sidebar.addClass('inactive');
 			});
 
-			breakpoints.on('>large', function() {
+			breakpoints.on('>medium', function() {
 				$sidebar.removeClass('inactive');
 			});
 
@@ -115,8 +115,8 @@
 			// Link clicks.
 				$sidebar.on('click', 'a', function(event) {
 
-					// >large? Bail.
-						if (breakpoints.active('>large'))
+					// >medium? Bail.
+						if (breakpoints.active('>medium'))
 							return;
 
 					// Vars.
@@ -150,8 +150,8 @@
 			// Prevent certain events inside the panel from bubbling.
 				$sidebar.on('click touchend touchstart touchmove', function(event) {
 
-					// >large? Bail.
-						if (breakpoints.active('>large'))
+					// >medium? Bail.
+						if (breakpoints.active('>medium'))
 							return;
 
 					// Prevent propagation.
@@ -162,8 +162,8 @@
 			// Hide panel on body click/tap.
 				$body.on('click touchend', function(event) {
 
-					// >large? Bail.
-						if (breakpoints.active('>large'))
+					// >medium? Bail.
+						if (breakpoints.active('>medium'))
 							return;
 
 					// Deactivate.
@@ -188,8 +188,8 @@
 
 						var x, y;
 
-						// <=large? Bail.
-							if (breakpoints.active('<=large')) {
+						// <=medium? Bail.
+							if (breakpoints.active('<=medium')) {
 
 								$sidebar_inner
 									.data('locked', 0)

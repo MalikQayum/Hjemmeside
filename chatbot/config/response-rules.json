@@ -165,6 +165,15 @@
       "approved_at": "2026-11-25T07:00:05.969Z"
     },
     {
+      "question": "Hvordan skriver jeg mig på venteliste til et ekstra kælderrum?",
+      "document_id": "bb7952d2e44d9499",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-25T07:00:05.969Z"
+    },
+    {
       "question": "Hvem skal jeg kontakte, hvis en fremmed bil holder på min parkeringsplads?",
       "document_id": "37045bd9fac779f9",
       "source_file": "parkering/index.html",
@@ -179,6 +188,15 @@
       "source_file": "udlejning/index.html",
       "source_url": "/udlejning/",
       "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-25T07:00:45.551Z"
+    },
+    {
+      "question": "Hvad gør jeg, hvis mit kælderrum ikke er låst?",
+      "document_id": "bb7952d2e44d9499",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 49,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-11-25T07:00:45.551Z"
     },
@@ -318,6 +336,15 @@
       "approved_at": "2026-11-26T16:49:34.896Z"
     },
     {
+      "question": "Hvordan tilmelder jeg mig ventelisten til et ekstra kælderrum?",
+      "document_id": "bb7952d2e44d9499",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-26T16:49:34.896Z"
+    },
+    {
       "question": "Hvem skal jeg kontakte, hvis jeg oplever støj fra mine naboer?",
       "document_id": "f857c24a7e2fd061",
       "source_file": "Husorden.pdf",
@@ -404,6 +431,15 @@
       "source_file": "Husorden.pdf",
       "source_url": "/Husorden.pdf",
       "answer_word_count": 22,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-27T16:34:20.093Z"
+    },
+    {
+      "question": "Er det muligt at leje et ekstra kælderrum, hvis der er ledige?",
+      "document_id": "bb7952d2e44d9499",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 49,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-11-27T16:34:20.093Z"
     },
@@ -512,6 +548,15 @@
       "source_file": "Husorden.pdf",
       "source_url": "/Husorden.pdf",
       "answer_word_count": 9,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-28T15:26:11.938Z"
+    },
+    {
+      "question": "Hvem skal jeg kontakte, hvis jeg ønsker at leje et ekstra kælderrum?",
+      "document_id": "bb7952d2e44d9499",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 49,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-11-28T15:26:11.938Z"
     },
@@ -642,6 +687,24 @@
       "approved_at": "2026-11-29T10:07:31.347Z"
     },
     {
+      "question": "Er mine ting dækket af foreningens forsikring, hvis der er indbrud i mit lejede kælderrum?",
+      "document_id": "bb7952d2e44d9499",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 42,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
+    },
+    {
+      "question": "Jeg har lejet et ekstra kælderrum, men bruger det ikke rigtig – må jeg lade min nabo bruge det i stedet?",
+      "document_id": "bb7952d2e44d9499",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
+    },
+    {
       "question": "Hvor ligger skralderummene helt præcist, og skal jeg bruge en særlig nøgle for at komme ind?",
       "document_id": "fc9433b29403d4f7",
       "source_file": "affald-storskrald/index.html",
@@ -674,6 +737,24 @@
       "source_file": "Husorden.pdf",
       "source_url": "/Husorden.pdf",
       "answer_word_count": 46,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
+    },
+    {
+      "question": "Jeg har vaskekort-spørgsmål til vaskeriet i kælderen på Skyttegårdvej 9, hvem skal jeg kontakte?",
+      "document_id": "efc6b3416bbeef32",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 53,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T10:07:31.347Z"
+    },
+    {
+      "question": "Hvem leverer fjernvarme og drikkevand til vores ejendom?",
+      "document_id": "efc6b3416bbeef32",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 53,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-11-29T10:07:31.347Z"
     },
@@ -876,6 +957,15 @@
       "approved_at": "2026-11-29T15:28:56.774Z"
     },
     {
+      "question": "Må jeg leje mit kælderrum ud til andre?",
+      "document_id": "bb7952d2e44d9499",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-29T15:28:56.774Z"
+    },
+    {
       "question": "Hvordan varsler jeg naboerne, hvis jeg skal have lukket for vandet i forbindelse med VVS-arbejde?",
       "document_id": "465ffeea80f6d77b",
       "source_file": "vedligeholdelse/index.html",
@@ -1002,6 +1092,15 @@
       "approved_at": "2026-11-30T19:00:37.691Z"
     },
     {
+      "question": "Hvordan fungerer ventelisten til et ekstra kælderrum?",
+      "document_id": "bb7952d2e44d9499",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-11-30T19:00:37.691Z"
+    },
+    {
       "question": "Hvad sker der, hvis jeg efterlader affald uden for storskraldsrummet?",
       "document_id": "fc9433b29403d4f7",
       "source_file": "affald-storskrald/index.html",
@@ -1056,6 +1155,15 @@
       "approved_at": "2026-12-12T22:00:49.636Z"
     },
     {
+      "question": "Hvordan bliver den månedlige leje beregnet når man lejer et ekstra kælderrum i foreningen?",
+      "document_id": "bb7952d2e44d9499",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-12T22:00:49.636Z"
+    },
+    {
       "question": "Min elektroniske nøglebrik virker ikke længere, kan jeg få den byttet til en ny?",
       "document_id": "564eb2bb69dae7ff",
       "source_file": "noegler/index.html",
@@ -1079,6 +1187,24 @@
       "source_file": "kontakt/index.html",
       "source_url": "/kontakt/",
       "answer_word_count": 37,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-12T22:00:49.636Z"
+    },
+    {
+      "question": "Hvem leverer vores varme og drikkevand, og hvem står for aflæsningen af vores forbrugsmålere?",
+      "document_id": "efc6b3416bbeef32",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 53,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-12T22:00:49.636Z"
+    },
+    {
+      "question": "Vaskeriet i kælderen på Skyttegårdvej 9 trænger til service, skal jeg skrive til ejerforeningens bestyrelse om det?",
+      "document_id": "efc6b3416bbeef32",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 53,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-12T22:00:49.636Z"
     },
@@ -1223,6 +1349,15 @@
       "source_file": "parkering/index.html",
       "source_url": "/parkering/",
       "answer_word_count": 20,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-13T21:24:23.028Z"
+    },
+    {
+      "question": "Hvordan bliver lejen for et ekstra kælderrum beregnet, og er mine ting dækket af foreningen, hvis der sker noget?",
+      "document_id": "bb7952d2e44d9499",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 49,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-13T21:24:23.028Z"
     },
@@ -1398,6 +1533,15 @@
       "approved_at": "2026-12-15T01:27:10.800Z"
     },
     {
+      "question": "Kan jeg leje mit kælderrum ud til en nabo?",
+      "document_id": "bb7952d2e44d9499",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-15T01:27:10.800Z"
+    },
+    {
       "question": "Er det tilladt at fodre fugle på fællesarealerne?",
       "document_id": "339345fc42039ac6",
       "source_file": "Husorden.pdf",
@@ -1430,6 +1574,15 @@
       "source_file": "Husorden.pdf",
       "source_url": "/Husorden.pdf",
       "answer_word_count": 31,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-15T01:27:10.800Z"
+    },
+    {
+      "question": "Hvem skal jeg kontakte vedrørende vaskeriet?",
+      "document_id": "efc6b3416bbeef32",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 53,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-15T01:27:10.800Z"
     },
