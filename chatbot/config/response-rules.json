@@ -1675,6 +1675,78 @@
       "answer_word_count": 50,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-15T01:27:10.800Z"
+    },
+    {
+      "question": "Hvem skal jeg kontakte, hvis der står en uvedkommende bil på min parkeringsplads?",
+      "document_id": "37045bd9fac779f9",
+      "source_file": "parkering/index.html",
+      "source_url": "/parkering/",
+      "answer_word_count": 20,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-16T02:14:33.660Z"
+    },
+    {
+      "question": "Jeg har haft et vandrør, der er sprunget inde i min lejlighed, skal jeg selv betale for VVS-arbejdet?",
+      "document_id": "9703ea0c9cec90a6",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 53,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-16T02:14:33.660Z"
+    },
+    {
+      "question": "Er det tilladt at holde husdyr i min lejlighed?",
+      "document_id": "7cf05b95e8d5a01a",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 12,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-16T02:14:33.660Z"
+    },
+    {
+      "question": "Hvem skal jeg skrive til, hvis jeg vil bestille en ekstra nøglebrik til min opgang?",
+      "document_id": "564eb2bb69dae7ff",
+      "source_file": "noegler/index.html",
+      "source_url": "/noegler/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-16T02:14:33.660Z"
+    },
+    {
+      "question": "Hvad gør jeg, hvis jeg har glemt at låse kælderdøren?",
+      "document_id": "b62bed061a40ddc5",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 9,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-16T02:14:33.660Z"
+    },
+    {
+      "question": "Hvem skal jeg kontakte, hvis der er problemer med rengøringen i opgangen?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-16T02:14:33.660Z"
+    },
+    {
+      "question": "Jeg vil gerne udleje min lejlighed via Airbnb i en weekend, er det tilladt?",
+      "document_id": "766b8c07b4dcf66e",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-16T02:14:33.660Z"
+    },
+    {
+      "question": "Hvorfor skal vi lufte ud flere gange dagligt?",
+      "document_id": "265961b8d0027ed3",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 35,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-16T02:14:33.660Z"
     }
   ]
 }
