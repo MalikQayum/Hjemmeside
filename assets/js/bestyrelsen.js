@@ -2090,6 +2090,79 @@
     }
   }
 
+  function getDepotAssignedCounts() {
+    const counts = new Map();
+    depotRooms.forEach((item) => {
+      if (!isDepotApartment(item.assignment)) return;
+      const key = normalizeDepotText(item.assignment);
+      counts.set(key, (counts.get(key) || 0) + 1);
+    });
+    return counts;
+  }
+
+  function populateDepotSelect(select, room, assignedCounts) {
+    const counts = assignedCounts || getDepotAssignedCounts();
+    const currentVal = room.assignment || "";
+    const currentKey = normalizeDepotText(currentVal);
+
+    select.replaceChildren();
+
+    const emptyOption = document.createElement("option");
+    emptyOption.value = "";
+    emptyOption.textContent = "Ikke tildelt";
+    select.appendChild(emptyOption);
+
+    let currentFoundInAddresses = false;
+
+    ADDRESSES.forEach((address) => {
+      const addrKey = normalizeDepotText(address);
+      const isCurrent = Boolean(currentKey && addrKey === currentKey);
+      if (isCurrent) currentFoundInAddresses = true;
+      const count = counts.get(addrKey) || 0;
+
+      // Include if it is assigned to this room, or if unassigned anywhere
+      if (isCurrent || count === 0) {
+        const option = document.createElement("option");
+        option.value = address;
+        option.textContent = formatDepotAddressDisplay(address);
+        select.appendChild(option);
+      }
+    });
+
+    if (currentVal && !currentFoundInAddresses) {
+      const customOption = document.createElement("option");
+      customOption.value = currentVal;
+      customOption.textContent = formatDepotAddressDisplay(currentVal);
+      select.appendChild(customOption);
+    }
+
+    const canonicalCurrent = normalizeDepotAssignment(currentVal);
+    select.value = canonicalCurrent;
+
+    const isDuplicate = isDepotApartment(currentVal) && (counts.get(currentKey) || 0) > 1;
+    select.classList.toggle("is-duplicate", Boolean(isDuplicate));
+    select.title = isDuplicate
+      ? "Denne lejlighed er tildelt flere rum. Vælg 'Ikke tildelt' eller en anden lejlighed for at fjerne dubletten."
+      : "";
+
+    const tr = select.closest("tr");
+    if (tr) {
+      tr.classList.toggle("is-duplicate", Boolean(isDuplicate));
+    }
+  }
+
+  function updateAllDepotSelects() {
+    if (!depotTablesContainer) return;
+    const assignedCounts = getDepotAssignedCounts();
+    depotTablesContainer
+      .querySelectorAll('select[data-depot-field="assignment"][data-room-id]')
+      .forEach((select) => {
+        const room = depotRooms.find((item) => item.id === select.dataset.roomId);
+        if (!room) return;
+        populateDepotSelect(select, room, assignedCounts);
+      });
+  }
+
   function buildDepotTableCard(title, roomsList) {
     const card = document.createElement("section");
     card.className = "admin-depot-card";
@@ -2118,6 +2191,7 @@
     table.appendChild(thead);
 
     const tbody = document.createElement("tbody");
+    const assignedCounts = getDepotAssignedCounts();
 
     roomsList.forEach((room) => {
       const tr = document.createElement("tr");
@@ -2132,22 +2206,15 @@
       assignSelect.dataset.depotField = "assignment";
       assignSelect.dataset.roomId = room.id;
 
-      const emptyOption = document.createElement("option");
-      emptyOption.value = "";
-      emptyOption.textContent = "Ikke tildelt";
-      assignSelect.appendChild(emptyOption);
+      populateDepotSelect(assignSelect, room, assignedCounts);
 
-      ADDRESSES.forEach((address) => {
-        const option = document.createElement("option");
-        option.value = address;
-        option.textContent = formatDepotAddressDisplay(address);
-        assignSelect.appendChild(option);
-      });
-
-      assignSelect.value = room.assignment;
       assignCell.appendChild(assignSelect);
-
       tr.append(numCell, assignCell);
+
+      const currentKey = normalizeDepotText(room.assignment);
+      const isDuplicate = isDepotApartment(room.assignment) && (assignedCounts.get(currentKey) || 0) > 1;
+      if (isDuplicate) tr.classList.add("is-duplicate");
+
       tbody.appendChild(tr);
     });
 
@@ -2198,10 +2265,18 @@
     if (duplicates.length > 0) {
       const note = document.createElement("p");
       note.className = "admin-depot-infobox-note";
+      const prefix = duplicates.length > 1 ? "Bemærk dubletter i listen: " : "Bemærk dublet i listen: ";
       const dupText = duplicates
-        .map((item) => `${item.address} (opført på nr. ${item.numbers.join(" og ")})`)
+        .map((item) => {
+          const numList = item.numbers.length > 2
+            ? `${item.numbers.slice(0, -1).join(", ")} og ${item.numbers[item.numbers.length - 1]}`
+            : item.numbers.join(" og ");
+          return `${item.address} (opført på nr. ${numList})`;
+        })
         .join("; ");
-      note.textContent = `Bemærk dublet i listen: ${dupText}.`;
+      const strong = document.createElement("strong");
+      strong.textContent = prefix;
+      note.append(strong, document.createTextNode(`${dupText}.`));
       children.push(note);
     }
 
@@ -2303,11 +2378,12 @@
       if (!field) return;
       const room = depotRooms.find((item) => item.id === field.dataset.roomId);
       if (!room) return;
-      room.assignment = field.value;
+      room.assignment = normalizeDepotAssignment(field.value);
       renderDepotMissingBox();
       const filtered = getFilteredDepotRooms();
       updateDepotFilterAndSummary(filtered.length);
       markDepotDirty();
+      updateAllDepotSelects();
       if (depotStatus) setStatus(depotStatus, `Rum ${room.roomNumber} er opdateret i kladden. Husk at gemme ændringerne.`);
     });
   }
