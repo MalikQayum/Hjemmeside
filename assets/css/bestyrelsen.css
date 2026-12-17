@@ -458,7 +458,7 @@
   grid-column: 1 / -1;
 }
 
-#price-editor-form > .admin-price-fields {
+#price-editor-form > .admin-price-fields:not(.admin-price-indexation-fields) {
   grid-column: 2;
   grid-row: 1;
 }
@@ -519,7 +519,7 @@
   #price-editor-form {
     grid-template-columns: 1fr;
   }
-  #price-editor-form > .admin-price-fields {
+  #price-editor-form > .admin-price-fields:not(.admin-price-indexation-fields) {
     grid-column: 1;
     grid-row: auto;
   }
@@ -535,7 +535,7 @@
   }
   .admin-price-fields {
     grid-template-columns: 1fr;
-    gap: 0;
+    gap: 0.9em;
   }
 }
 
@@ -656,8 +656,9 @@
   }
 }
 
-.admin-price-indexation-fields {
+#price-editor-form > .admin-price-indexation-fields {
   grid-column: 1 / -1;
+  grid-row: auto;
 }
 
 .admin-price-indexation-help {
