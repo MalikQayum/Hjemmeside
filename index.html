@@ -69,7 +69,6 @@
                       class="home-video"
                       autoplay
                       muted
-                      loop
                       playsinline
                       preload="auto"
                       aria-label="3D-luftvisning af Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148"
@@ -156,8 +155,13 @@
         v.defaultMuted = true;
         v.muted = true;
         v.playsInline = true;
+        v.loop = false;
+        var hasEnded = false;
+        v.addEventListener("ended", function () {
+          hasEnded = true;
+        });
         var tryPlay = function () {
-          if (v.paused) {
+          if (!hasEnded && !v.ended && v.paused) {
             var p = v.play();
             if (p && typeof p.catch === "function") p.catch(function () {});
           }
