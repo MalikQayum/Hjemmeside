@@ -1022,6 +1022,20 @@
   line-height: 1.5;
 }
 
+.admin-depot-infobox-note strong {
+  color: #9a3412;
+}
+
+.admin-depot-table tr.is-duplicate td {
+  background-color: #fef3c7;
+}
+
+.admin-depot-table tr.is-duplicate select {
+  border-color: #d97706;
+  background-color: #fffbeb;
+  font-weight: 600;
+}
+
 @media screen and (max-width: 736px) {
   .admin-depot-infobox {
     padding: 1em 1.1em;
