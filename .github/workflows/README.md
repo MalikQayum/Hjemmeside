@@ -1,58 +1,48 @@
-# GitHub Actions Workflows - Automatiserede driftsprocesser
+# GitHub Actions Workflows (`/.github/workflows/`)
 
-Denne mappe indeholder de officielle GitHub Actions YAML-arbejdsgange (workflows) for **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
+Denne mappe indeholder de 4 aktive GitHub Actions-workflows til automatisk vedligeholdelse, datavalidering og drift for **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
 
-Workflows afvikles i isolerede GitHub-hostede virtuelle miljøer (Ubuntu Latest) og varetager synkronisering af eksterne dokumenter, generering af kortdata, opdatering af chatbottens vidensbase og ugentlig affaldsbestilling.
-
----
-
-## Oversigt over workflows
-
-| Workflow-fil | Udløser (Triggers) | Krævede Secrets / Variabler | Formål og handling |
-|---|---|---|---|
-| `update-chatbot-knowledge.yml` | Push til kildedokumenter på `main`, samt manuel start (`workflow_dispatch`). | Ingen (kører 100% lokalt i runner). | Parser kilderne i `chatbot/config/knowledge-config.json`, bygger `data/knowledge.json`, validerer skemaet og kører automatisk regressionstest over standardsvar. |
-| `train-chatbot.yml` | Dagligt kl. 06:15 UTC (cron) samt manuel start (`workflow_dispatch`). | `GEMINI_API_KEY` (valgfri, hemmelighed). | Genererer nye varianter af beboerspørgsmål, tester dem automatisk mod svarmotoren og gemmer beståede regler i `chatbot/config/response-rules.json`. |
-| `nemaffald-weekly.yml` | Ugentligt på fast ugedag samt manuel start (`workflow_dispatch`). | `NEMAFFALD_CONTACT_JSON`<br>`NEMAFFALD_ENABLE_SUBMISSION` (variabel) | Klargør og afprøver ugentlig bestilling af haveaffald/storskrald. Indsender kun live ordre til kommunen, hvis `NEMAFFALD_ENABLE_SUBMISSION` er sat til `"true"`. |
-| `update-geojson.yml` | Månedligt (den 1. i måneden kl. 03:00 UTC) samt manuel start. | Ingen (anvender offentlig Overpass API). | Henter opdaterede steder (skoler, togstationer, butikker) fra OpenStreetMap inden for 1,5 km radius, fletter dem med manuelle punkter og opdaterer `assets/data/ejerforeningen-omraadekort.geojson`. |
+*(Workflows til opdatering af parkering, prisblad, kælderrum, depotrum og produktionens chatbot-aktivering ligger i det separate data-repository `Vigerslev-Skyttegard/bestyrelsen`.)*
 
 ---
 
-## Detaljeret gennemgang af de enkelte workflows
+## Oversigt over de 4 aktive workflows
 
-### 1. `update-chatbot-knowledge.yml`
-- **Stifiltrering:** Aktiveres kun, hvis der er ændringer i de kildedokumenter, der indgår i vidensbasen (fx `affald-storskrald/**`, `generalforsamling/**`, `husorden-vedtaegter/**`, `kontakt/**`, `parkering/**` osv.).
+| Workflow-fil | Tidsplan / Udløser | Miljø | Secrets / Variabler | Formål |
+|---|---|---|---|---|
+| `update-chatbot-knowledge.yml` | Push til godkendte kilder på `main`, søndage kl. `05:20 UTC`, samt manuel (`workflow_dispatch`). | Python 3.12 + Node 22 + Poppler/Tesseract | `GEMINI_API_KEY` *(valgfri)* | Bygger `chatbot/data/knowledge.json`, validerer skema og tester søgemotoren; committer opdateringer hvis ændret. |
+| `train-chatbot.yml` | Dagligt kl. `06:15 UTC`, push til `knowledge.json`/træningsscripts samt manuel (`workflow_dispatch`). | Python 3.12 + Node 22 | `GEMINI_API_KEY` *(valgfri)* | Genererer nye danske hverdagsspørgsmål (`question_batch_size`, standard 50), tester dem mod `chatbot.js` og gemmer beståede regler i `response-rules.json`. |
+| `update-geojson.yml` | Den 1. i hver måned kl. `06:15 UTC` samt manuel (`workflow_dispatch`). | Python 3.12 | Ingen | Fletter manuelle kortpunkter med friske OpenStreetMap Overpass-opslag og opdaterer `assets/data/ejerforeningen-omraadekort.geojson`. |
+| `nemaffald-weekly.yml` | Hver fredag kl. `04:00` (`Europe/Copenhagen`) samt manuel (`workflow_dispatch` med `mode` og `force_season`). | Node 24 + Playwright Chromium | `NEMAFFALD_CONTACT_JSON`, `NEMAFFALD_ENABLE_SUBMISSION` | Tjekker sæsonvindue (marts–november), kører ugentlig test/draft eller bindende bestilling af haveaffald på NemAffald-portalen og gemmer run-state som artifact. |
+
+---
+
+## Detaljeret gennemgang
+
+### 1. `update-chatbot-knowledge.yml` (*Opdater chatbotens vidensdatabase*)
+- **Stifiltrering på `main`:** Kører automatisk ved ændringer i `index.html`, `sidebar.html`, de 9 offentlige undersider (`affald-storskrald/**`, `generalforsamling/**`, `husorden-vedtaegter/**`, `kaelderrum/**`, `kontakt/**`, `noegler/**`, `parkering/**`, `udlejning/**`, `vedligeholdelse/**`), `Husorden.pdf`, `Vedtægter.pdf`, `chatbot/config/**`, `scripts/chatbot/**` eller selve workflow-filen.
 - **Trin:**
-  1. Opsætter Python 3.11.
-  2. Kører `python scripts/chatbot/build-knowledge.py`.
-  3. Kører `python scripts/chatbot/validate-knowledge.py`.
-  4. Opsætter Node.js og kører `node scripts/chatbot/test-chatbot.js`.
-  5. Hvis testen er bestået, oprettes et automatisk commit med den opdaterede `knowledge.json`.
+  1. Installerer `poppler-utils`, `tesseract-ocr`, `tesseract-ocr-dan` samt Python-pakkerne `pypdf` og `python-docx`.
+  2. Kører `python scripts/chatbot/build-knowledge.py` (med `GEMINI_MODEL: gemini-4-hydrogen`, falder sikkert tilbage uden API-nøgle).
+  3. Kører `python scripts/chatbot/validate-knowledge.py` og `node scripts/chatbot/test-chatbot.js`.
+  4. Committer kun `chatbot/data/knowledge.json` og `chatbot/config/response-rules.json`, hvis der er faktiske ændringer.
 
-### 2. `train-chatbot.yml`
-- **Spørgsmålsgenerering:** Hvis `GEMINI_API_KEY` er konfigureret, anmodes Gemini Flash om op til 50 nye naturlige formuleringer baseret på eksisterende kildeafsnit. Hvis nøglen mangler eller kvoten overskrides, anvendes den lokale Python-baserede variantgenerator uden afbrydelse.
-- **Validering:** Hvert spørgsmål evalueres af `train-generated-questions.js`. Kun spørgsmål, hvor chatbottens søgemotor finder det korrekte dokument med kort og præcist svar (under 45 ord), optages i `response-rules.json`.
+### 2. `train-chatbot.yml` (*Træn chatbot med nye spørgsmål*)
+- **Trin:**
+  1. Kører indledende kontrol (`validate-knowledge.py` og `test-chatbot.js`).
+  2. Genererer kandidatspørgsmål med `scripts/chatbot/generate-questions.py` (`GEMINI_MODEL: gemini-4-hydrogen` → fallback `gemini-3.1-flash-lite` → lokal Python-generator).
+  3. Evaluerer hvert spørgsmål via `scripts/chatbot/train-generated-questions.js` (godkendes kun ved korrekt kildematch og svar ≤ 120 ord).
+  4. Genvaliderer og committer ændringer til `chatbot/config/response-rules.json` og `chatbot/data/learning-results.json`.
 
-### 3. `nemaffald-weekly.yml`
-- **To-trins sikkerhedskontrol og sæsonpause:**
-  - **Sæsonpause-kontrol:** Registrerer automatisk Københavns Kommunes årlige vinterpause (havesæsonen løber marts–november hvert år; genåbner normalt omkring 22. februar). Under pausen afsluttes workflowet sikkert med grøn status og informativ log uden at køre tunge browserpakker.
-  - **Trin 1 (Test / Dry-run):** Kører `npm run weekly:test` i mappen `.github/nemaffald/`. Tester adgang til NemAffald-portalen og opretter bestillingskladde uden afsendelse.
-  - **Trin 2 (Submission):** Kun hvis variablen `NEMAFFALD_ENABLE_SUBMISSION` har værdien `"true"`, gennemføres den endelige bekræftelse hos kommunen.
+### 3. `update-geojson.yml` (*Opdater områdekortets GeoJSON*)
+- Kører `python scripts/update-geojson.py` og committer `assets/data/ejerforeningen-omraadekort.geojson` til `main`, hvis filen er ændret.
 
-### 4. `update-geojson.yml`
-- **Formål:** Sikrer, at lokale ændringer i Valbys byrum (nye busruter, ændrede butikker) automatisk reflekteres på forsiden af hjemmesiden uden manuel indgriben.
-- Kører `python scripts/update-geojson.py` og committer ændringer direkte til `main`.
+### 4. `nemaffald-weekly.yml` (*NemAffald weekly Haveaffald*)
+- **Sæsonpause-kontrol:** Læser `seasonStartMonth` (`3`), `seasonEndMonth` (`11`), `reopenMonth` (`2`) og `reopenDay` (`22`) fra `.github/nemaffald/config/settings.github.json`. Hvis sæsonen er lukket (og `force_season` ikke er `true`), udskrives en statusnotits i GitHub Step Summary, og jobbet afsluttes grønt uden browserkørsel.
+- **Kørsel i sæson:** Installerer Playwright Chromium, gendanner tidligere ikke-følsom workflow-tilstand fra artifact (`gh run download`), forbereder runtime-konfiguration via `prepare-github-config.js` og kører enten testtilstand (`weekly:test`) eller produktion (`weekly` – kun ved `NEMAFFALD_ENABLE_SUBMISSION == "true"`).
+- **Artifacts:** Gemmer ikke-følsomme kørelogfiler/readiness-tilstand til næste uges kørsel (og fejldiagnostik ved fejl).
 
-> **Arkiveret workflow:** `sync-onedrive-to-github.yml` (synkronisering af nyhedsbrev fra OneDrive) er arkiveret i [`../archive/nyheder/`](../archive/nyheder/README.md) i forbindelse med overgangen til ekstern nyhedsservice.
-
----
-
-## Manuel afvikling og fejlfinding
-
-Alle fire aktive workflows har `workflow_dispatch` aktiveret. De kan startes manuelt af bestyrelsen eller udviklere:
-1. Gå til repositoryet på GitHub og vælg fanebladet **Actions**.
-2. Vælg det ønskede workflow i venstre menu.
-3. Klik på **Run workflow** og vælg grenen `main`.
-4. Undersøg log outputtet for eventuelle fejl. Hvis et workflow fejler, efterlades kildekoden uændret, og ingen fejlbehæftede filer publiceres.
+> **Arkiveret workflow:** `sync-onedrive-to-github.yml` er flyttet til [`../archive/nyheder/`](../archive/nyheder/README.md).
 
 ---
 

@@ -1,43 +1,33 @@
-# Generalforsamlingsdokumenter - Referater, regnskaber og takster
+# Generalforsamlingsdokumenter (`/dokumenter/generalforsamling/`)
 
-Denne mappe danner det centrale dokumentarkiv for generalforsamlingerne i **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**. Her arkiveres alle formelle referater, årsregnskaber og historiske prisblade, som offentliggøres via hjemmesidens side `/generalforsamling/`.
+Denne mappe udgør det centrale dokumentarkiv for generalforsamlingerne i **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**. Alle dokumenter stilles offentligt til rådighed på hjemmesidens generalforsamlingsside (`/generalforsamling/`).
 
 ---
 
 ## Mappestruktur
 
-| Undermappe / Fil | Format | Beskrivelse og indhold |
+| Undermappe / Fil | Format | Antal / Indhold |
 |---|---|---|
-| [`referater/`](referater/README.md) | PDF | Referater fra ordinære generalforsamlinger (`YYYY-gf-referat.pdf`) og ekstraordinære generalforsamlinger (`YYYY-xgf-referat.pdf`). |
-| [`regnskab/`](regnskab/README.md) | PDF | Komplet historisk regnskabsarkiv fra 1996 til 2027 (31 årsregnskaber) revideret i samarbejde med DEAS og statsautoriseret revisor. |
-| `prisblad-2026.pdf` | PDF | **Arkiveret underskrevet prisblad.** Fastfrosset dokumentversion af takstbladet for 2026. |
+| [`referater/`](referater/README.md) | PDF | 7 referater fra ordinære generalforsamlinger (`YYYY-gf-referat.pdf`) og ekstraordinære generalforsamlinger (`YYYY-xgf-referat.pdf`) for perioden 2022–2026. |
+| [`regnskab/`](regnskab/README.md) | PDF | 31 reviderede årsregnskaber fra 1996/1997 til 2027 udarbejdet sammen med DEAS A/S og statsautoriseret revisor. |
+| `prisblad-2026.pdf` | PDF | **Historisk prisblad for 2026.** Underskrevet/fastfrosset PDF-udgave af gebyrer og takster vedtaget for 2026. |
 
 ---
 
-## Aktuelle priser og dynamisk integration
+## Aktuelle takster vs. historisk PDF
 
-Hjemmesidens side `/generalforsamling/` og de øvrige selvbetjeningssider (nøgler, kælderrum, parkering) viser altid de **aktuelle og gældende gebyrer**:
-
-- **Datakilde:** Priserne hentes dynamisk fra `generalforsamling/prisblad.json` i bestyrelsens datalager (`Vigerslev-Skyttegard/bestyrelsen`).
-- **Klient-script:** Scriptet `assets/js/general-price-list.js` indlæser automatisk tabellen med gebyrkoder (`price-001` til `price-008`), beløb og opkrævningsfrekvens.
-- **Rolle for `prisblad-2026.pdf`:** PDF-filen i denne mappe fungerer som juridisk og historisk dokumentation for den version, der blev godkendt på generalforsamlingen, men er ikke længere den tekniske datakilde for hjemmesidens live-visning.
+- **Live prisblad på hjemmesiden:** Tabellen under `/generalforsamling/#prisblad` samt priserne på `/noegler/`, `/parkering/`, `/kaelderrum/`, `/vedligeholdelse/`, `/affald-storskrald/` og `/udlejning/` hentes **ikke** fra `prisblad-2026.pdf`, men dynamisk fra `generalforsamling/prisblad.json` i data-repositoryet `Vigerslev-Skyttegard/bestyrelsen`.
+- **Automatisk årlig indeksregulering:** Kælderrumslejen (`price-008`) justeres automatisk af `assets/js/cellar-pricing.js` ud fra basisår og procentstigning gemt i `prisblad.json`.
+- **Rolle for `prisblad-2026.pdf`:** Fungerer som fastfrosset dokumentarisk bilag for 2026-taksterne.
 
 ---
 
-## Procedure ved afholdelse af generalforsamling
+## Arbejdsgang efter en generalforsamling
 
-For at sikre korrekt dokumentation og opdatering af hjemmesiden skal bestyrelsen og administrator følge denne proces:
-
-1. **Indkaldelse og dagsorden:**
-   - Udsendes til alle ejere i overensstemmelse med vedtægternes frister (senest 3 uger før ordinær generalforsamling).
-2. **Godkendt årsregnskab:**
-   - Årsregnskabet uploades til `dokumenter/generalforsamling/regnskab/` med navnet `[AAR]-regnskab.pdf`.
-   - Den historiske oversigt på `/generalforsamling/index.html` opdateres i den foldbare arkivboks (`<details class="archive-details">`).
-3. **Referat:**
-   - Det underskrevne referat (godkendt af dirigent og referent) scannes og uploades til `dokumenter/generalforsamling/referater/` som `[AAR]-gf-referat.pdf` (eller `[AAR]-xgf-referat.pdf` ved ekstraordinær generalforsamling).
-   - Linket indsættes under "Seneste generalforsamling" på `/generalforsamling/index.html`.
-4. **Opdatering af takster:**
-   - Vedtagne ændringer i gebyrer for nøglebrikker, parkeringspladser eller kælderrumsleje opdateres i bestyrelsens administrationsportal (`/bestyrelsen/`), hvorefter prisbladets JSON-fil synkroniseres automatisk.
+1. **Upload årsregnskab:** Gem det godkendte og reviderede regnskab som `regnskab/[ÅR]-regnskab.pdf`.
+2. **Upload referat:** Gem det underskrevne referat fra dirigent og referent som `referater/[ÅR]-gf-referat.pdf` (eller `[ÅR]-xgf-referat.pdf` ved ekstraordinær generalforsamling).
+3. **Opdatér `/generalforsamling/index.html`:** Opdatér fremhævede links under `#referat` og `#regnskab`, og flyt det foregående års dokumenter ind i arkivlisterne (`<details class="archive-details">`).
+4. **Opdatér priser:** Hvis generalforsamlingen har vedtaget nye gebyrsatser, opdateres de under fanen **Prisblad** på `/bestyrelsen/`.
 
 ---
 

@@ -1,47 +1,44 @@
-# Udlejningsblanket - Dokumenter til fremleje og beboerregistrering
+# Udlejningsblanket (`/dokumenter/udlejning/`)
 
-Denne mappe indeholder de officielle blanketter til anmeldelse af udlejning i **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
+Denne mappe indeholder de officielle blanketter til skriftlig anmeldelse af udlejning og fremleje af ejerlejligheder i **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
 
-Når en ejer udlejer eller fremlejer sin ejerlejlighed, er der i henhold til foreningens vedtægter pligt til at anmelde lejeforholdet skriftligt til bestyrelsen og ejendomsadministrator forud for lejemålets påbegyndelse.
+Jf. foreningens vedtægter skal enhver udlejning af en ejerlejlighed anmeldes skriftligt til bestyrelsen og ejendomsadministrator (DEAS A/S) forud for lejeperiodens start.
 
 ---
 
 ## Filer i mappen
 
-| Fil | Format | Beskrivelse og anvendelse |
+| Fil | Format | Målgruppe & anvendelse |
 |---|---|---|
-| `udlejningsblanket.pdf` | PDF-dokument | **Printklar udgave.** Beregnet til print og manuel udfyldelse eller til digital underskrift via PDF-værktøjer. Downloades direkte via linket på `/udlejning/`. |
-| `udlejningsblanket.docx` | Microsoft Word (DOCX) | **Redigerbar skabelon.** Gør det muligt for ejere at udfylde blanketten elektronisk på computer før fremsendelse til bestyrelsen pr. e-mail. |
+| `udlejningsblanket.pdf` | PDF-dokument | **Printklar og fast layoutet udgave.** Beregnet til gennemsyn, udskrift eller digital PDF-udfyldelse/signering. Linkes direkte på `/udlejning/#blanket`. |
+| `udlejningsblanket.docx` | Microsoft Word (`.docx`) | **Redigerbar formular.** Gør det nemt for ejere at udfylde alle felter direkte på computeren og gemme før indsendelse pr. e-mail. |
 
 ---
 
-## Krav og indhold i udlejningsblanketten
+## Obligatoriske oplysninger og krav
 
-Blanketten indsamler de nødvendige oplysninger, som foreningen og DEAS skal bruge til at ajourføre beboerfortegnelsen og sikre overholdelse af foreningens vedtægter:
-
-1. **Ejerens oplysninger:** Navn, ejerlejlighedsnummer, folkeregisteradresse i lejeperioden, telefonnummer og primær e-mailadresse.
-2. **Lejers oplysninger:** Fulde navn på alle voksne lejere, personnumre (til brug for administrators registrering), kontaktoplysninger og eventuelle børn i husstanden.
-3. **Lejeperiodens varighed:** Startdato og eventuel slutdato for det tidsbegrænsede lejemål.
-4. **Erklæring om husorden og vedtægter:** Skriftlig bekræftelse på, at lejer er blevet udleveret og har accepteret foreningens gældende husorden og vedtægter.
-5. **Krav om kopi af lejekontrakt:** Ejer skal vedlægge en underskrevet kopi af den officielle lejekontrakt (typisk Typeformular A, 10. udgave).
-
----
-
-## Sammenhæng med vedtægternes § 30 og korttidsudlejning
-
-- **Fremlejeperiode:** Almindelig fremleje skal anmeldes til bestyrelsen senest 14 dage før lejemålets ikrafttræden.
-- **Korttidsudlejning (Airbnb m.fl.):** Jævnfør vedtægternes § 30 må en ejerlejlighed maksimalt udlejes til korttidsudlejning 4 gange pr. kalenderår og i sammenlagt højst 30 dage. Hver udlejning skal forudgående meddeles bestyrelsen skriftligt med angivelse af lejeperiode og antal overnattende gæster. Erhvervsmæssig hoteldrift er strengt forbudt.
-- **Ansvar og sanktioner:** Ejeren hæfter personligt for, at lejer overholder husordenen, samt for eventuelle skader på ejendommens fællesarealer eller pålagte gebyrer. Ved gentagne overtrædelser kan bestyrelsen iværksætte sanktioner i form af bod eller eksklusion af ejeren jf. vedtægterne.
+Blanketten dokumenterer følgende forhold til foreningens og DEAS' beboerregistrering:
+1. **Ejerens oplysninger:** Fulde navn, ejerlejlighedens adresse i foreningen, ny kontaktadresse i lejeperioden, telefonnummer og e-mailadresse.
+2. **Lejers oplysninger:** Fulde navn på alle voksne lejere samt husstandens størrelse og kontaktoplysninger.
+3. **Lejeperiode:** Aftalt startdato og (ved tidsbegrænset leje) slutdato.
+4. **Erklæring om vedtægter og husorden:** Bekræftelse på, at lejer har modtaget og accepteret foreningens gældende husorden og vedtægter.
+5. **Bilag:** Underskrevet kopi af lejekontrakten vedlægges ved indsendelse til `bestyrelsen@skyttegaardvej.dk`.
 
 ---
 
-## Retningslinjer for opdatering af blanketterne
+## Sammenhæng med vedtægterne (§ 24 og § 30)
 
-1. **Synkronisering mellem filformater:**
-   - Enhver tekstændring eller opdatering af bestyrelsens e-mailadresse skal foretages i **både** `udlejningsblanket.docx` og `udlejningsblanket.pdf` på samme tid, så de to versioner aldrig afviger fra hinanden.
-2. **Verificering på hjemmesiden:**
-   - Efter opdatering af filerne skal downloadlinkene på siden `/udlejning/` testes i browseren for at sikre, at begge formater kan downloades uden fejl.
+- **Almindelig udlejning:** Blanket og kopi af lejekontrakt sendes til `bestyrelsen@skyttegaardvej.dk` før indflytning. Al løbende kommunikation med foreningen og DEAS sker via ejeren, og ejeren hæfter for lejers overholdelse af husordenen jf. § 24.
+- **Korttidsudlejning (Airbnb m.fl. – § 30):** Højst **4 udlejninger** og maksimalt **30 dage sammenlagt pr. kalenderår**, altid med forudgående skriftlig besked til bestyrelsen. Erhvervs- og hoteldrift er forbudt, og særskilt fremleje af kælderrum eller parkeringsplads er ikke tilladt.
+- **Postkasseskilte:** Autoriseret navneskilt bestilles gennem foreningen (`price-004`), mens egne klistermærker afrenses på ejerens regning (`price-005`).
 
 ---
 
-[Tilbage til dokumentarkivet](../README.md) · [Tilbage til repositoryoversigten](../../README.md)
+## Retningslinjer ved opdatering
+
+1. **Hold PDF og DOCX 100 % synkroniserede:** Enhver ændring i tekst, gebyrhenvisning eller e-mailadresse skal foretages i **både** `udlejningsblanket.docx` og `udlejningsblanket.pdf` samtidig.
+2. **Test links efter ændring:** Kontrollér at begge downloadknapper på `/udlejning/` henter den opdaterede udgave uden fejl.
+
+---
+
+[Tilbage til udlejningssiden](../../udlejning/README.md) · [Tilbage til dokumentarkivet](../README.md) · [Tilbage til repositoryoversigten](../../README.md)

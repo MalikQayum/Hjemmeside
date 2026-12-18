@@ -1,49 +1,34 @@
-# Sass - Layout (Strukturelle rammer for hjemmesiden)
+# Sass - Layout (Strukturelle rammer, `/assets/sass/layout/`)
 
-Denne mappe indeholder de overordnede layoutmoduler, der definerer strukturen, sideopsætningen og den responsive opbygning på hjemmesiden for **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
-
-Modulerne sikrer, at header, sidebar, navigationsmenu, hovedindhold og sidefod fungerer harmonisk på tværs af samtlige undersider.
+Denne mappe indeholder de 7 layoutmoduler, der udgør den overordnede sidestruktur på **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**. Efter ændringer skal `../main.scss` genkompileres til `../../css/main.css`.
 
 ---
 
-## Moduloversigt
+## Komplet moduloversigt (7 filer)
 
-| Modul | Primære ID'er og klasser | Rolle og funktionalitet |
+| Modul | Primære ID'er / Klasser | Rolle i sidestrukturen |
 |---|---|---|
-| `_wrapper.scss` | `#wrapper` | **Hovedomslag.** Omslutter hele sidens DOM-træ og styrer den overordnede flexbox- eller grid-struktur, der placerer `#main` (indholdet) og `#sidebar` (navigationsmenuen) side om side på desktop eller stablet på mindre skærme. |
-| `_header.scss` | `#header` | **Tophoved.** Viser hjemmesidens logo/titel ("Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148"), links og åbne-/lukke-ikon til sidebaren på mobile enheder og tablets. |
-| `_main.scss` | `#main` | **Hovedindholdsareal.** Container for det primære indhold på hver side. Indeholder typisk sidetitel, brødtekst, tabeller, kontaktbokse eller kortvisning. |
-| `_sidebar.scss` | `#sidebar`, `.toggle` | **Sidebar-navigation.** Skuffe-/sidemenu, der indeholder logo, søgefelt, navigationslinks, kontaktgenveje og bestyrelsesoplysninger. Indlæses dynamisk på alle undersider via `assets/js/load-sidebar.js`. |
-| `_menu.scss` | `#menu` | **Navigationsmenustruktur.** Formatering af menupunkter i sidebaren med underpunkter (dropdowns), fremhævelse af aktiv side og hover-effekter. |
-| `_banner.scss` | `#banner` | **Hero-sektion.** Store velkomstbannere og videobaggrunde, primært anvendt på forsiden til at indramme 3D-videoen af ejendommen samt den indledende præsentationstekst. |
-| `_footer.scss` | `#footer` | **Sidefod.** Nederste afsnit i sidebaren og på siderne med officiel copyright: `© Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148`, links til administrator (DEAS) og tidsstempel. |
+| `_wrapper.scss` | `#wrapper` | Ydre flexcontainer, der placerer `#main` og `#sidebar` side om side på desktop (`min-height: 100vh`). |
+| `_main.scss` | `#main`, `.inner` | Hovedindholdets fleksible container med horisontal margin og maksimale indholdsafstande. |
+| `_header.scss` | `#header`, `.logo` | Øverste sidetop med foreningens navn/logo og `5px` bundstreg i accentfarven `#f56a6a`. |
+| `_banner.scss` | `#banner`, `.content` | Hero-/velkomstsektion med opdeling af tekst og fremhævet indhold øverst på sider. |
+| `_sidebar.scss` | `#sidebar`, `.toggle`, `.inactive` | Venstrestillet navigation (`26em` / `24em` bredde, baggrund `#f5f6f7`). Fyldes dynamisk fra `/sidebar.html` via `assets/js/load-sidebar.js`. |
+| `_menu.scss` | `#menu`, `.opener`, `.menu-group` | Navigationsmenuens grupper, punkter, undermenuer og hover-/aktivmarkering. |
+| `_footer.scss` | `#footer`, `.copyright` | Nederste blok i `#sidebar` med ejerforeningens navn, CVR-nr. (`78234512`) og build-tidsstempel. |
 
 ---
 
-## Responsiv opførsel af layoutet
+## Responsiv opførsel
 
-1. **Desktop (> 1280px):**
-   - Sidebaren er synlig og fastlåst i venstre eller højre side, mens hovedindholdet optager den resterende bredde.
-2. **Tablet og mindre skærme (<= 1280px):**
-   - Sidebaren foldes automatisk sammen og glider ud af synsfeltet.
-   - En synlig "toggle"-knap (hamburgermenu) i `#header` tillader brugeren at åbne sidebaren med en glidende overgang (slide-in).
-   - Ved klik uden for den åbne sidebar eller på et link lukkes sidebaren igen.
+- **Desktop (`> 1280px`):** Sidebaren vises permanent til venstre (`26em` på brede skærme / `24em` på `xlarge`).
+- **Tablet & mobil (`<= 1280px`):** `assets/js/main.js` skjuler sidebaren med klassen `.inactive` og viser en fast hamburgermenu-knap (`.toggle`) øverst til venstre. Klik på menuen glider `#sidebar` ind som en overliggende skuffe.
 
 ---
 
-## Kompilering efter ændringer
-
-Efter redigering af layoutmodulerne kompileres hovedstylesheetet:
+## Kompilering
 
 ```bash
 sass assets/sass/main.scss assets/css/main.css
 ```
-
-Efter kompilering skal du altid teste layoutet på mindst tre skærmstørrelser:
-1. Almindelig computerskærm (1920x1080 eller 1440x900).
-2. Tablet (iPad i stående og liggende format, ca. 768px-1024px).
-3. Mobiltelefon (iPhone/Android, 375px-414px).
-
----
 
 [Tilbage til Sass-oversigten](../README.md) · [Tilbage til repositoryoversigten](../../../README.md)

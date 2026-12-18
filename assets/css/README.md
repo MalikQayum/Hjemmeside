@@ -1,55 +1,52 @@
 # CSS - Hjemmesidens stylesheets (`/assets/css/`)
 
-Denne mappe indeholder alle færdige CSS-filer, som browseren indlæser for at style **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
+Denne mappe indeholder samtlige 12 færdige CSS-filer, som indlæses af browseren på **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
 
 ---
 
-## Oversigt over stylesheets og komponenter
+## Oversigt over alle stylesheets
 
-### 1. Hoved-stylesheet
+### 1. Globalt grundstylesheet og ikoner
 - **`main.css`:**
-  - Grundlæggende Editorial-design af HTML5 UP tilpasset ejerforeningens visuelle identitet.
-  - Typografi: Roboto Slab (overskrifter og knapper) og Open Sans (brødtekst).
-  - Farvepalette: Primær rød signaturfarve (`#f56a6a`), dæmpet mørkegrå tekst (`#3d4449`), lys grå baggrunde (`#f5f6f7`) og bløde kantlinjer (`rgba(210, 215, 217, 0.75)`).
-  - Knapper (`.button`): Responsiv højde, centrering og tekstombrydning med `max-width: 100%`, så lange danske titler aldrig flyder ud over kort og bokse.
-  - Flex/Grid beskyttelse: `.row > *`, `#main`, `#banner` og `.box` har alle `min-width: 0` for at eliminere horisontalt overløb på små skærme.
-
-### 2. Side- og modulafrænset styling
-- **`kontakt.css`:**
-  - Styling for `/kontakt/` med kort-layout (`.contact-card`).
-  - Responsivt gitter (`.contact-grid`): Begrænset til præcis 3 kolonner på desktop, 2 på tablet (`<= 980px`) og 1 på mobil (`<= 640px`).
-  - Puls-animation (`cardTargetPulse`) ved ankomst via ankerlinks (`:target`).
-  - Tekstbeskyttelse (`overflow-wrap: anywhere`) for e-mails, telefonnumre og eksterne adresser.
-- **`contact-form.css`:**
-  - Genanvendelig 2-kolonne struktur (`.contact-equal-row`, `.contact-card-box`) brugt på `/noegler/`, `/kaelderrum/`, `/vedligeholdelse/` og `/udlejning/`.
-  - Fleksible prisbokse (`.info-contact-price-box`), der automatisk tilpasser højden og ombryder priser.
-  - Feedback- og statuspaneler (`.info-contact-status`).
-- **`parking-overview.css`:**
-  - Specialstyling til parkeringssiden (`/parkering/`).
-  - Dækker kontaktformularen, ledighedskort (`.parking-status-card`) og den offentlige ventelistetabel (`.parking-table`).
-- **`kaelderrum-live.css`:**
-  - Styling til den dynamiske kælderrumstabel (`.kaelderrum-live-table`).
-  - Status-badges for udlejede lokaler (`.kaelderrum-live-status-pill.is-rented`) og ledige lokaler.
-- **`home.css`:**
-  - Forsidens 3D-videocontainer (`.home-video-container`) og Leaflet-områdekort (`.home-area-map`).
-  - Affaldssorteringssidens grid-layout (`.waste-layout`) med 40/60 opdeling mellem tekst og multimedie.
-- **`chatbot.css`:**
-  - Flydende "Spørg os"-launcher i nederste højre hjørne.
-  - Dialogpanel (`.acb-panel`), beskedbobler, emneknapper og fuld mobiltilpasning.
-- **`bestyrelsen.css`:**
-  - Styling for den interne administrationsside på `/bestyrelsen/` (login, ventelisteredigering, prisblads-editor og kælderrumsstyring).
-- **`pdf-viewer.css`:**
-  - Formatering af den indlejrede dokumentviser for PDF.js (`docx-viewer.css` er arkiveret under `.github/archive/nyheder/`).
+  - Kompileret fra `assets/sass/main.scss` (HTML5 UP Editorial tilpasset foreningens typografi og farver).
+  - **Typografi:** Roboto Slab til overskrifter/knapper og Open Sans til brødtekst.
+  - **Farvepalette:** Primær koralfarvet accent (`#f56a6a`), mørkegrå tekst (`#3d4449`), lys grå overflade (`#f5f6f7`) og kantlinjer (`rgba(210, 215, 217, 0.75)`).
+  - **Responsivitet & overløbssikring:** Knapper (`.button`) bryder lange danske ord korrekt med `max-width: 100%`, og `.row > *`, `#main`, `#banner` og `.box` har `min-width: 0` for at undgå horisontal scroll på mobiler.
 - **`fontawesome-all.min.css`:**
-  - Font Awesome 5 Free ikonfont (solid og brands).
+  - Font Awesome 5 Free ikonfont (solid, regular og brands), som henter skrifttyper fra `../webfonts/`.
+
+### 2. Sidespecifikke og modulære stylesheets
+- **`home.css`:**
+  - Forsidens to-kolonne layout, 3D-videocontainer (`.home-video-container`), cirkulære Leaflet-områdekort (`.home-area-map`) samt affaldssidens `.waste-layout` (40/60-grid på `/affald-storskrald/`).
+- **`kontakt.css`:**
+  - Responsivt kortgitter (`.contact-grid`) og kontaktkort (`.contact-card`) for `/kontakt/` – 3 kolonner på desktop, 2 på tablet (`<= 980px`) og 1 på mobil (`<= 640px`).
+  - Indeholder `:target`-pulsanimation (`cardTargetPulse`) og `overflow-wrap: anywhere` på e-mailadresser/telefonnumre.
+- **`contact-form.css`:**
+  - Genanvendt på `/noegler/`, `/kaelderrum/`, `/kaelderrumsliste/`, `/vedligeholdelse/` og `/udlejning/`.
+  - Styrer 2-kolonnelayout (`.contact-equal-row`, `.contact-card-box`), prisberegnerboks (`.info-contact-price-box`), feedback-bjælker (`.info-contact-status`), udlejningsadvarsler (`.rental-alert-box`) og vedligeholdelsesbadges (`.maint-owner-pill`, `.maint-board-pill`).
+- **`parking-overview.css`:**
+  - Specialstyling til `/parkering/`: kontaktformular, ledigheds-statuskort (`.parking-status-card`) for bil og MC/scooter samt den offentlige ventelistetabel (`.parking-table`).
+- **`kaelderrum-live.css`:**
+  - Styling til live-tabellen over de 11 lejede kælderrum (`.kaelderrum-live-table`), status-pills (`.kaelderrum-live-status-pill.is-rented` / ledig), den årlige reguleringsnote (`.kaelderrum-rate-summary`) samt kælderrumsventelisten (`.kaelderrum-waitlist-table-wrap`).
+- **`kaelderrumsliste.css`:**
+  - Styling til den midlertidige 3-trins indberetningsside `/kaelderrumsliste/`: frist-/advarselsboksen (`.kaelderliste-notice`), nummererede trin (`.kaelderliste-step-num`), live e-mail-forhåndsvisning (`.kaelderliste-preview`) og bekræftelsesboks.
+- **`pdf-viewer.css`:**
+  - Styling af PDF.js-beholdere og responsive `<canvas class="pdf-page">`-sider på `/husorden-vedtaegter/`.
+- **`chatbot.css`:**
+  - Flydende `"Spørg os"`-knap nederst til højre, dialogpanel (`.acb-panel`), emnegenveje, beskedbobler, kildechips og fuld mobiltilpasning. *(Indlæses dynamisk af `chatbot.js`.)*
+- **`bestyrelsen.css`:**
+  - Styling for det interne administrationspanel `/bestyrelsen/`: login-kort, sikkerhedsnotits, faneoversigt (`.admin-tabs`), prisblads-editor inkl. indeksfelter, kælderrums-/depotrumstabeller (inkl. filterknapper), parkeringsoversigt og chatbot-aktivering.
+- **`excel-viewer.css`:**
+  - Ældre stylesheet til den tidligere Excel-baserede parkeringsventeliste (`#excel-viewer`). Bruges ikke af den nuværende JSON-baserede `/parkering/`-side.
+
+*(Bemærk: `docx-viewer.css` til den tidligere nyhedsløsning er arkiveret under `.github/archive/nyheder/assets/css/`.)*
 
 ---
 
 ## Retningslinjer for CSS-vedligeholdelse
 
-1. **Undgå `white-space: nowrap` på knapper og bokse:** Tekster på dansk kan være lange (f.eks. "Spørgsmål til regnskab (DEAS)"). Tillad altid tekstombrydning med `max-width: 100%`.
-2. **Bevar `min-width: 0` på flex- og grid-børn:** Dette forhindrer browsere i at beregne børneelementers bredde ud fra deres længste uafbrudte tekststreng, hvilket ellers skaber horisontale rullebjælker på mobiler.
-3. **Placér modulstyling i den rette fil:** Ændringer, der kun vedrører ét modul (f.eks. kontaktkort eller kælderrum), skal foretages i det pågældende stylesheet frem for at overbelaste `main.css`.
+1. **Tillad linjeskift i danske knapper:** Brug ikke `white-space: nowrap` uden mobilfallback, da danske tekster ellers sprænger kortbredder.
+2. **Bevar `min-width: 0` i flex og grid:** Sikrer at lange URL'er, e-mailadresser og tabeller aldrig skubber sidebredden ud over 100vw.
+3. **Hold `main.css` generisk:** Modulær styling hører hjemme i de respektive funktions-stylesheets, mens generelle ændringer til grundtypografi og Editorial-layout foretages i `assets/sass/` og genkompileres til `main.css`.
 
-[Tilbage til repositoryoversigten](../../README.md)
-
+[Tilbage til assets-oversigten](../README.md) · [Tilbage til repositoryoversigten](../../README.md)

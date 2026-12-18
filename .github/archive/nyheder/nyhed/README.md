@@ -1,49 +1,42 @@
-# Nyheder og nyhedsbrev (`/nyhed/`)
+# Arkiveret underside: Nyheder og nyhedsbrev (`/nyhed/`)
 
-Denne mappe indeholder `index.html`, siden for aktuelle meddelelser og direkte visning af bestyrelsens nyhedsbreve i **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
+*(Bemærk: Denne mappe og dokumentation er en del af det arkiverede nyhedsmodul i `.github/archive/nyheder/` og er ikke aktiv på `skyttegaardvej.dk` i øjeblikket. Se [arkivets hoved-README](../README.md) for trinvis genetablering.)*
 
----
-
-## Sidens funktioner og visning
-
-Bestyrelsen udsender løbende nyhedsbreve til foreningens beboere med orientering om drift, planlagte projekter, havearbejdsdage og praktisk information.
-
-For at gøre det så nemt som muligt for beboerne, vises det seneste nyhedsbrev direkte på siden:
-- **Dokument:** Viser `Nyhedsbrev.docx` (placeret i repository-roden).
-- **Beholder:** Dokumentet indlæses asynkront i `#docx-container`.
+Denne mappe indeholder `index.html`, den tidligere side for aktuelle beboeropdateringer og visning af bestyrelsens nyhedsbreve i **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
 
 ---
 
-## Teknisk implementering (DOCX Preview)
+## Sidens funktion og visning
 
-Dokumentet konverteres og gengives udelukkende klientside i browseren uden eksterne servere eller cloud-services:
-1. **Biblioteker:**
-   - **JSZip** (`cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js`): Udpakker `.docx`-arkivet (som i virkeligheden er en zip-komprimeret XML-struktur).
-   - **docx-preview** (`unpkg.com/docx-preview@0.3.6/dist/docx-preview.js`): Fortolker formatering, overskrifter, tabeller, lister og typografi direkte til HTML/CSS.
-2. **Viewer-script:** `assets/js/docx-viewer.js` initierer hentningen og opretter visningen i browseren.
-3. **Styling:** `assets/css/docx-viewer.css` leverer en elegant hvid dokumentside med diskret skygge på lys baggrund, optimeret til både mobil og desktop.
-4. **Fejlhåndtering & noscript:** Hvis en browser har JavaScript slået fra, vises en oplysende `<noscript>`-advarsel. Fejler filhentningen, vises en overskuelig fejlmeddelelse (`.docx-error`).
+- **Dokument:** Henter og viser `Nyhedsbrev.docx` placeret i repositoryets rod.
+- **Container:** Indlæses asynkront i `#docx-container`.
 
 ---
 
-## Procedure for opdatering af nyhedsbrev
+## Teknisk implementering (DOCX Preview i browseren)
 
-1. **Manuel udskiftning:**
-   - Gem det nye nyhedsbrev i Word-format med det præcise navn `Nyhedsbrev.docx` i repository-roden (eller i mappen `public/`).
-   - Når ændringen pushes til GitHub, vises det nye nyhedsbrev automatisk på `/nyhed/`.
-2. **Automatisk OneDrive-synkronisering:**
-   - Hvis workflowet `sync-onedrive-to-github.yml` er aktiveret med de nødvendige GitHub Secrets, kan bestyrelsen gemme nyhedsbrevet i sin delte OneDrive-mappe, hvorefter GitHub Actions automatisk downloader filen og opretter et commit.
-3. **Chatbot-indeksering:**
-   - Nyhedssiden og `Nyhedsbrev.docx` er medtaget i `chatbot/config/knowledge-config.json`, så chatbotten kan svare på spørgsmål vedrørende nyligt udmeldte projekter og datoer.
+1. **Eksterne biblioteker:**
+   - **JSZip** (`jszip@3.10.1`): Udpakker `.docx`-filens zip-komprimerede XML-struktur i browseren.
+   - **docx-preview** (`docx-preview@0.3.6`): Gengiver formatering, overskrifter, tabeller og afsnit direkte til HTML/CSS.
+2. **Viewer-script & styling:**
+   - `../assets/js/docx-viewer.js` henter `Nyhedsbrev.docx` og styrer indlæsnings-, visnings- og fejltilstande.
+   - `../assets/css/docx-viewer.css` formaterer dokumentsiden på mobil og desktop.
+3. **Fallback ved deaktiveret JavaScript:** Indeholder `<noscript>`-besked samt fejlcontainer (`.docx-error`).
 
 ---
 
-## Tilhørende filer
+## Procedure ved manuel opdatering eller OneDrive-synkronisering
 
-- `index.html`: Sidens HTML-indhold og container.
-- `../assets/js/docx-viewer.js`: Klientside-hentning og dokumentgengivelse.
-- `../assets/css/docx-viewer.css`: Styling for det indlejrede nyhedsbrev.
-- `../Nyhedsbrev.docx`: Kildenyhedsbrevet i roden.
+- **Manuel udskiftning (ved genaktivering):** Gem det nye nyhedsbrev i Word-format som `/Nyhedsbrev.docx` direkte i **repositoryets rod** (der findes ingen `public/`-undermappe).
+- **OneDrive-synkronisering:** Workflowet `sync-onedrive-to-github.yml` + scriptet `sync-onedrive-to-github.mjs` kan hente `Nyhedsbrev.docx` automatisk fra OneDrive ved brug af `ONEDRIVE_EMAIL` og `ONEDRIVE_PASSWORD`.
 
-[Tilbage til repositoryoversigten](../README.md)
+---
 
+## Tilhørende arkiverede filer
+
+- `index.html`: Sidens HTML-struktur og `#docx-container`.
+- `../assets/js/docx-viewer.js`: Klientscript for DOCX-gengivelse.
+- `../assets/css/docx-viewer.css`: Styling for nyhedsbrevsvisningen.
+- `../Nyhedsbrev.docx`: Seneste arkiverede Word-nyhedsbrev.
+
+[Tilbage til nyhedsarkivet](../README.md) · [Tilbage til repositoryoversigten](../../../../README.md)

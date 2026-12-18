@@ -1,52 +1,37 @@
-# Sass - Base (Fundament og grundregler)
+# Sass - Base (Fundament og grundregler, `/assets/sass/base/`)
 
-Denne mappe indeholder fundamentet for hjemmesidens visuelle stil. Reglerne her fastlægger typografi, browser-nulstilling (CSS reset) og overordnede sideegenskaber for **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
-
-Enhver ændring i disse filer påvirker alle sider på hele websitet og kræver genkompilering af `main.scss` til `../../css/main.css`.
+Denne mappe indeholder fundamentet for hjemmesidens visuelle stil for **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**. Ændringer her påvirker samtlige sider på websitet og kræver genkompilering af `../main.scss` til `../../css/main.css`.
 
 ---
 
 ## Moduler i mappen
 
 ### 1. `_reset.scss`
-- **Formål:** Etablerer et ensartet udgangspunkt på tværs af alle browsere (Chrome, Firefox, Safari, Edge) ved at nulstille standardmarginer, polstring (padding), kantlinjer (borders) og boksmodeller.
-- **Vigtige regler:**
-  - Sætter `box-sizing: border-box` for alle elementer (`*`, `*::before`, `*::after`).
-  - Nulstiller standard margin og padding på `html`, `body`, overskrifter, lister og formularer.
-  - Sikrer, at HTML5 blok-elementer (`article`, `aside`, `details`, `figcaption`, `figure`, `footer`, `header`, `main`, `menu`, `nav`, `section`) vises som `display: block`.
+- **Formål:** Nulstiller browsernes indbyggede standardmarginer, padding og listemarkeringer for ensartet rendering på tværs af Chrome, Safari, Firefox og Edge.
+- **Vigtigste regler:**
+  - Sætter `box-sizing: border-box` på alle elementer og pseudo-elementer.
+  - Sikrer HTML5-blokvisning for semantiske tags (`main`, `aside`, `header`, `footer`, `section`, `article`, `nav`).
 
 ### 2. `_page.scss`
-- **Formål:** Definerer grundlæggende sidestyling for `body` og overordnede containere.
-- **Vigtige regler:**
-  - Baggrundsfarve og standard tekstfarve.
-  - Grundlæggende linjeafstand og scroll-adfærd (`-webkit-overflow-scrolling: touch`).
-  - Håndtering af print-layouts (`@media print`) for overskuelig udskrift af generalforsamlingsreferater, regnskaber og vedtægter.
-  - Linkfarver (`a`, `a:hover`, `a:active`, `a:focus`) og overgangseffekter (transitions).
+- **Formål:** Overordnede sideregler for `html` og `body`.
+- **Vigtigste regler:**
+  - Anvender baggrundsfarven `#ffffff` (`_palette(bg)`) og undertrykker overgangsanimationer under første sideindlæsning via `.is-preload`.
+  - Indstiller basisskriftstørrelse responsivt pr. breakpoint.
 
 ### 3. `_typography.scss`
-- **Formål:** Styrer skrifttyper, overskriftsniveauer (`h1` til `h6`), brødtekst og citater.
-- **Vigtige regler:**
-  - Skrifttypehierarki (sans-serif systemfonte med fallback til standard Open Sans / Helvetica / Arial).
-  - Skalering af overskrifter:
-    - `h1`: Sidens hovedtitel.
-    - `h2`: Primære sektionsoverskrifter (fx Samarbejdspartnere, Områdekort, Lejevilkår).
-    - `h3`: Korttitler og undersektioner.
-    - `h4`, `h5`, `h6`: Mindre overskrifter og infobokse.
-  - Brødtekst (`p`), forhåndsformateret tekst (`pre`, `code`), citater (`blockquote`) og vægtning (`strong`, `b`, `em`).
-  - Responsiv typografisk skalering via relative enheder (`rem` og `em`).
+- **Formål:** Styrer skrifttyper, overskrifter (`h1`–`h6`), brødtekst, links, citater og kodeblokke.
+- **Vigtigste regler:**
+  - **Brødtekst (`body`):** `'Open Sans', sans-serif` (vægt 400/600, farve `#7f888f`).
+  - **Overskrifter (`h1`–`h6`):** `'Roboto Slab', serif` (vægt 700, farve `#3d4449`).
+  - **Fast bredde (`code`, `pre`):** `'Courier New', monospace`.
+  - **Links (`a`):** Accentfarven `#f56a6a` med stiplet understregning og glidende hover-overgang (`0.2s`).
 
 ---
 
 ## Kompilering efter ændringer
 
-Når en af disse filer redigeres, skal hovedstylesheetet kompileres fra repository-roden:
-
 ```bash
 sass assets/sass/main.scss assets/css/main.css
 ```
-
-Kontroller derefter både desktop- og mobilvisningen for at sikre, at typografien eller linjeafstanden ikke skaber uønsket tekstoverløb på mindre skærme.
-
----
 
 [Tilbage til Sass-oversigten](../README.md) · [Tilbage til repositoryoversigten](../../../README.md)

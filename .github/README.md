@@ -1,8 +1,8 @@
-# GitHub - Automatisering, CI/CD og driftsmiljø
+# GitHub - Automatisering, CI/CD og driftsmiljø (`/.github/`)
 
-Denne mappe indeholder konfigurationer, scripts og automatiserede workflows, der sikrer den tekniske drift, dataintegritet og synkronisering for **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
+Denne mappe indeholder samtlige GitHub Actions-workflows, hjælpedokumentation, det selvstændige NemAffald-bestillingsmodul samt arkivet for den tidligere nyhedsløsning for **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
 
-Indholdet herunder afvikles af GitHub Actions eller lokale driftsværktøjer og er ikke direkte en del af hjemmesidens synlige HTML-præsentation for beboerne.
+Indholdet her afvikles i GitHub Actions eller lokalt/på server og publiceres ikke som en synlig del af hjemmesidens navigation.
 
 ---
 
@@ -10,34 +10,32 @@ Indholdet herunder afvikles af GitHub Actions eller lokale driftsværktøjer og 
 
 | Undermappe | Formål og indhold | Primære teknologier |
 |---|---|---|
-| [`workflows/`](workflows/README.md) | **GitHub Actions workflows.** YAML-definitionsfiler, der styrer automatiske kørsler på skemalagte tidspunkter (cron) eller ved hændelser (push, pull request, manual dispatch). | YAML, GitHub Actions runners (Ubuntu). |
-| [`scripts/`](scripts/README.md) | **Støttescripts til workflows.** Node.js- og hjælpescripts til vedligeholdelse og arkiveret synkronisering. | Node.js (ES-moduler), Playwright. |
-| [`archive/`](archive/nyheder/README.md) | **Arkiverede funktioner.** Sikkerhedskopi af den tidligere nyheds- og OneDrive-løsning, som kan gendannes ved behov. | HTML, CSS, JS, GitHub Actions YAML. |
-| [`nemaffald/`](nemaffald/README.md) | **NemAffald-automatiseringsmodul.** Et selvstændigt delprojekt med egen `package.json` og Playwright-scripts til ugentlig bestilling af haveaffald og storskrald via Københavns Kommunes affaldsportal. | Node.js, Playwright, PowerShell. |
+| [`workflows/`](workflows/README.md) | **4 aktive GitHub Actions-workflows:** Opbygning af chatbot-viden (`update-chatbot-knowledge.yml`), daglig spørgsmålstræning (`train-chatbot.yml`), månedlig GeoJSON-kortopdatering (`update-geojson.yml`) samt ugentlig haveaffaldsbestilling (`nemaffald-weekly.yml`). | GitHub Actions YAML (Ubuntu Latest), Python 3.12, Node.js 22/24. |
+| [`nemaffald/`](nemaffald/README.md) | **Selvstændigt NemAffald-modul:** Egen `package.json`, Playwright-browserautomatisering, sæsonkontrol og PowerShell-opgaveværktøjer mod Københavns Kommunes affaldsportal. | Node.js 24, Playwright (`^1.56.1`), PowerShell. |
+| [`scripts/`](scripts/README.md) | **Workflow-hjælpescripts:** Mappe til støttescripts (det tidligere OneDrive-synkroniseringsscript ligger nu arkiveret i `archive/nyheder/`). | Node.js (ES-moduler). |
+| [`archive/nyheder/`](archive/nyheder/README.md) | **Arkiveret nyhedsløsning:** Komplet sikkerhedskopi af den tidligere `nyhed/`-side, `Nyhedsbrev.docx`, DOCX-viser og OneDrive-synkronisering. | HTML, CSS, JS (`JSZip`/`docx-preview`), GitHub Actions YAML. |
 
 ---
 
-## Sikkerhedspolitik for hemmeligheder og variabler
+## Sikkerhedspolitik for secrets og variabler
 
-Automatiseringerne håndterer eksterne integrationer (Google AI Studio, Københavns Kommune og evt. OneDrive ved genaktivering af arkiveret nyhedssynk). For at beskytte foreningen og beboerne gælder strenge sikkerhedsprincipper:
+Automatiseringerne kommunikerer med eksterne tjenester (Google Gemini API, OpenStreetMap Overpass API og Københavns Kommunes NemAffald-portal). Følgende sikkerhedsregler gælder ubetinget:
 
-1. **Ingen hemmeligheder i kildekoden:**
-   - Adgangskoder, tokens, private API-nøgler eller personfølsomme kontaktoplysninger må **aldrig** skrives direkte i scripts, JSON-filer eller YAML-workflows.
-2. **Repository Secrets:**
-   Følgende hemmeligheder konfigureres i GitHub under **Settings → Secrets and variables → Actions**:
-   - `GEMINI_API_KEY`: API-nøgle til Gemini Flash for automatisk generering af beboerspørgsmål under chatbot-træning. Hvis den udelades, falder systemet sikkert tilbage til en lokal generator.
-   - `ONEDRIVE_EMAIL` og `ONEDRIVE_PASSWORD`: Tjenesteadgang til foreningens fælles Microsoft OneDrive (bruges af det arkiverede nyheds-workflow i `archive/nyheder/`).
-   - `NEMAFFALD_CONTACT_JSON`: Sikker JSON-streng med kontaktpersonens navn, telefon og e-mail til brug for kommunens kvitteringer ved affaldsbestillinger.
-3. **Repository Variables (Sikkerhedslåse):**
-   - `NEMAFFALD_ENABLE_SUBMISSION`: Sikkerhedsafbryder for affaldsbestilling. Er denne variabel ikke eksplicit sat til `"true"`, vil workflowet udelukkende køre i testtilstand (dry-run) uden at indsende bindende bestillinger til kommunen.
+1. **Ingen følsomme nøgler eller persondata i versionsstyring:**
+   - Adgangskoder, API-nøgler, kontakttelefonnumre og private e-mails må aldrig lægges ind i scripts, JSON-filer eller YAML-workflows.
+2. **Repository Secrets (`Settings → Secrets and variables → Actions → Secrets`):**
+   - `GEMINI_API_KEY` *(valgfri)*: Bruges i `update-chatbot-knowledge.yml` (søgeordsberigelse) og `train-chatbot.yml` (spørgsmålsgenerering). Mangler nøglen, falder begge workflows sikkert tilbage uden fejl.
+   - `NEMAFFALD_CONTACT_JSON` *(påkrævet ved live NemAffald)*: Indeholder kontaktprofilens navn, telefonnummer og e-mailadresse til kommunens bestillingsbekræftelser.
+   - `ONEDRIVE_EMAIL` & `ONEDRIVE_PASSWORD` *(kun ved genaktivering af arkiveret nyhedssynkronisering)*.
+3. **Repository Variables (`Settings → Secrets and variables → Actions → Variables`):**
+   - `NEMAFFALD_ENABLE_SUBMISSION`: Sikkerhedsafbryder for bindende affaldsbestilling. Medmindre variablen er sat eksplicit til `"true"`, stopper `nemaffald-weekly.yml` før den endelige godkendelse.
 
 ---
 
-## Sammenhæng med foreningens GitHub-organisation
+## Samspil med data-repositoryet `Vigerslev-Skyttegard/bestyrelsen`
 
-Repositoryet er en del af foreningens officielle GitHub-organisation:
-- **Organisation:** [github.com/Vigerslev-Skyttegard](https://github.com/Vigerslev-Skyttegard)
-- **Data-repository:** `Vigerslev-Skyttegard/bestyrelsen` leverer live-data til parkeringsventelisten (`parkering/data.json`) og generalforsamlingens prisblad (`generalforsamling/prisblad.json`).
+- Dette repository (`Hjemmeside`) indeholder hjemmesidens statiske kildekode og offentlige aktiver under organisationen [github.com/Vigerslev-Skyttegard](https://github.com/Vigerslev-Skyttegard).
+- Løbende driftsdata (prisblad i `generalforsamling/prisblad.json`, parkeringsventeliste i `parkering/data.json`, kælderrum i `kaelderrum/data.json` & `venteliste.json`, depotrum i `depotrum/data.json` samt produktionens chatbot-status i `chatbot/config.json`) bor i det separate repository **`Vigerslev-Skyttegard/bestyrelsen`**, hvor de respektive `update-*.yml`-workflows ligger og opdateres via `/bestyrelsen/`.
 
 ---
 

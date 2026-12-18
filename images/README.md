@@ -1,33 +1,25 @@
-# Billeder - Grafiske aktiver og kortskitser
+# Billeder - Grafiske aktiver og kortskitser (`/images/`)
 
-Denne mappe indeholder de grafiske billedaktiver for **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
+Denne mappe indeholder indholdsbilleder, som vises på hjemmesiden for **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
+
+*(Bemærk: Selve site-ikonet ligger i roden som `/favicon.svg`, og kortillustrationen ligger i `/assets/data/preview-map.svg`.)*
 
 ---
 
 ## Aktive billedfiler
 
-| Fil | Type & Opløsning | Placering og funktion på hjemmesiden |
+| Fil | Type | Placering og funktion på hjemmesiden |
 |---|---|---|
-| `Storskraldrum.png` | PNG (høj opløsning) | **Planoversigt over storskraldsrummet.** Vises på siden `/affald-storskrald/` som en visuel guide for beboerne. Skitsen illustrerer kælderrummets præcise indretning under Skyttegårdvej 5 med placering af containere og zoner til henholdsvis: elektronik, jern og metal, hård plast, brændbart storskrald, pap samt miljøskabet til farligt affald. |
+| `Storskraldrum.png` | PNG | **Oversigtskort over storskraldsrummet.** Vises på `/affald-storskrald/` og markerer havesiden og kældernedgangen til storskraldsrummet under Skyttegårdvej 5 samt placering af affaldszoner. |
 
 ---
 
 ## Retningslinjer for billeder og grafik
 
-1. **Tilgængelighed og alternativ tekst (`alt`-attribut):**
-   - Alle indholdsbærende billeder på hjemmesiden skal have en meningsfuld og beskrivende `alt`-tekst for skærmlæsere og svagtseende brugere.
-   - For `Storskraldrum.png` benyttes fx: `alt="Oversigtskort over zoner og containere i storskraldsrummet under Skyttegårdvej 5"`.
-
-2. **Weboptimering og formater:**
-   - Billeder skal komprimeres med værktøjer som TinyPNG, ImageOptim eller WebP-konvertere for at minimere filstørrelsen og sikre lynhurtig indlæsning.
-   - Diagrammer, skitser og illustrationer med skarpe linjer bør gemmes som PNG eller SVG, mens fotografiske optagelser gemmes som optimeret JPEG eller WebP.
-
-3. **Oprydning af skabelonbilleder:**
-   - Tidligere skabelonbilleder fra HTML5 UP-designet (`pic01.jpg` til `pic11.jpg`) samt midlertidige `.bak`-kopier er blevet fjernet for at holde repositoryet ryddeligt, sikkert og produktionsklart. Kun billeder med reel funktion for ejerforeningen må opbevares her.
-
-4. **GDPR, privatliv og rettigheder:**
-   - Offentliggjorte fotografier må ikke vise genkendelige personer, beboere eller børns ansigter uden forudgående skriftligt samtykke.
-   - Kontroller altid, at bilers registreringsnumre (nummerplader) sløres på udendørsbilleder før upload.
+1. **Tilgængelighed (`alt`-attribut):** Alle indholdsbilleder skal have en klar og dækkende `alt`-tekst af hensyn til skærmlæsere og SEO.
+2. **Weboptimering:** Komprimér nye PNG/JPEG/WebP-filer før upload, så mobilsider indlæses hurtigt. Brug PNG eller SVG til oversigtsskitser og diagrammer; brug optimeret JPEG/WebP til fotografier.
+3. **Ingen ubrugte skabelonfiler:** Tidligere HTML5 UP-eksempelbilleder er fjernet; kun aktive foreningsaktiver må ligge her.
+4. **GDPR og privatliv:** Billeder af ejendommen og gårdrum må ikke indeholde genkendelige ansigter eller læsbare nummerplader uden samtykke.
 
 ---
 

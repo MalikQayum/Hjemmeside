@@ -1,67 +1,73 @@
-# NemAffald - Konfiguration og indstillinger
+# NemAffald - Konfiguration og indstillinger (`/.github/nemaffald/config/`)
 
-Denne mappe indeholder skabeloner og konfigurationsfiler, som styrer NemAffald-modulets automatiserede bestillinger hos Københavns Kommune for **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
+Denne mappe indeholder skabeloner og driftsparametre for NemAffald-automatiseringen i **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
 
 ---
 
 ## Filer i mappen
 
-| Fil | Type | Beskrivelse og formål |
-|---|---|---|
-| `settings.example.json` | JSON (Skabelon) | **Strukturskabelon.** Indeholder samtlige understøttede konfigurationsfelter med eksempelværdier. Anvendes som udgangspunkt ved ny lokal installation på en pc eller server. |
-| `settings.github.json` | JSON (Miljøkonfiguration) | **GitHub Actions-indstillinger.** Indeholder de faste, ikke-følsomme driftsparametre for ejendommen (adresse, foreningsnavn og ugedage), som anvendes i cloud-miljøet. |
+| Fil | Formål og brug |
+|---|---|
+| `settings.example.json` | **Lokal skabelon.** Indeholder den komplette konfigurationsstruktur inkl. `submission`-blokken (`"enabled": false`, `"buttonText": "GODKEND"`). Kopiéres til lokal `settings.json` ved drift på Windows-pc. |
+| `settings.github.json` | **GitHub Actions-konfiguration.** Indeholder de versionsstyrede, ikke-følsomme produktionsindstillinger, som bruges af `.github/workflows/nemaffald-weekly.yml` og `scripts/prepare-github-config.js`. |
 
 ---
 
-## Konfigurationsparametre i `settings.example.json`
-
-En typisk opsætning omfatter følgende kernefelter:
+## Faktisk konfigurationsskema (`settings.example.json` / `settings.github.json`)
 
 ```json
 {
-  "address": {
-    "street": "Skyttegårdvej",
-    "houseNumber": "5",
-    "postalCode": "2500",
-    "city": "Valby"
+  "portalUrl": "https://nemaffaldsservice.kk.dk/",
+  "property": {
+    "lookupType": "address",
+    "lookupValue": "Vigerslevvej 148"
   },
-  "wasteTypes": [
-    "garden_waste",
-    "bulky_waste"
-  ],
-  "schedule": {
-    "preferredDay": "Monday",
-    "orderLeadTimeDays": 5
+  "order": {
+    "expectedHeading": "Haveaffald - Tømning af materiel",
+    "expectedSite": "VIGERSLEVVEJ 148",
+    "expectedBasketText": "Haveaffald",
+    "expectedServiceDescription": "Tømning af materiel",
+    "expectedEquipment": "240 l Havebeholder",
+    "expectedTotal": "DKK 0,00",
+    "message": ""
   },
-  "notifications": {
-    "emailConfirmation": true,
-    "smsNotification": false
+  "submission": {
+    "enabled": false,
+    "buttonText": "GODKEND",
+    "confirmationPhrase": "Din henvendelse er nu registreret hos Københavns Kommune."
+  },
+  "weekly": {
+    "timezone": "Europe/Copenhagen",
+    "scheduleDay": "Friday",
+    "scheduleTime": "04:00",
+    "dateOffsetDays": 7,
+    "message": "",
+    "expectedBasketItemCount": 1,
+    "skipRequestedDates": [],
+    "season": {
+      "seasonStartMonth": 3,
+      "seasonEndMonth": 11,
+      "reopenMonth": 2,
+      "reopenDay": 22,
+      "notice": "Haveaffald - Bestilling: Det er ikke længere muligt at bestille tømning af haveaffald (etageejendomme). Havesæsonen løber fra marts til november hvert år og åbner normalt igen omkring 22/2."
+    }
   }
 }
 ```
 
-- **`address`:** Den præcise matrikeladresse, som registreres hos kommunen for afhentningen.
-- **`wasteTypes`:** Angiver de affaldsfraktioner, som skal bestilles (haveaffald, storskrald).
-- **`schedule`:** Foretrukken ugedag for afhentning samt frist for bestilling (lead time).
-- **`notifications`:** Valg af modtagelse af bekræftelseskvittering fra kommunen.
+### Nøglefelter
+- **`portalUrl` & `property`:** Københavns Kommunes portal-URL og opslagsadresse (`Vigerslevvej 148`).
+- **`order`:** Strenge forventede tekster på siden (`240 l Havebeholder`, `DKK 0,00`), så scriptet aldrig godkender en utilsigtet betalingsydelse eller forkert beholder.
+- **`submission`:** Sikrer standard `enabled: false` lokalt og verificerer bekræftelsesteksten efter klik på `GODKEND`.
+- **`weekly.season`:** Kalendervindue (`seasonStartMonth: 3` til `seasonEndMonth: 11`, genåbning `22/2`), som bruges af både GitHub Actions' præ-tjek og `weekly-order.js`.
+- **`weekly.skipRequestedDates`:** Liste over eventuelle datoer, hvor ugentlig bestilling skal springes over (fx helligdage).
 
 ---
 
-## Håndtering af følsomme data og runtime-filer
+## Håndtering af persondata og runtime-filer
 
-1. **Ingen personoplysninger i git:**
-   - Navne, private telefonnumre og e-mailadresser på bestyrelsesmedlemmer må **ikke** gemmes i versionsstyrede JSON-filer.
-2. **Klargøring via `prepare-github-config.js`:**
-   - Under afvikling på GitHub Actions indlæses kontaktdata fra hemmeligheden `NEMAFFALD_CONTACT_JSON`.
-   - Scriptet `scripts/prepare-github-config.js` opretter dynamisk to lokale filer i runtime-miljøet:
-     - `settings.json`: Den samlede konfiguration for den aktuelle kørsel.
-     - `contact.json`: Den verificerede kontaktprofil for affaldsansvarlig.
-   - Begge filer er tilføjet til `.gitignore` og efterlades aldrig i repositoryet.
-3. **Formularkrav og bekræftelser:**
-   - Konfigurationen sikrer, at modulet automatisk afkrydser de lovpligtige bekræftelser på NemAffald-portalen:
-     - Erklæring om, at bestilleren er bemyndiget affaldsansvarlig for ejendommen.
-     - Samtykke til, at kommunen må sende driftsmeddelelser vedrørende afhentningen.
+1. **Ingen kontaktoplysninger i Git:** Navn, telefonnummer og e-mailadresse på foreningens affaldsansvarlige må **aldrig** committes i `config/`.
+2. **Dynamisk dannelse via `prepare-github-config.js`:** I GitHub Actions injiceres kontaktdata fra GitHub Secret `NEMAFFALD_CONTACT_JSON`, hvorefter runtime-filerne `settings.json` og `contact.json` genereres midlertidigt i `.github/nemaffald/` (ignoreret af `.gitignore`).
+3. **Sikkerhedsvariabel:** Live-indsendelse styres af repository-variablen `NEMAFFALD_ENABLE_SUBMISSION` (`"true"`).
 
----
-
-[Tilbage til NemAffald-oversigten](../README.md) · [Tilbage til repositoryoversigten](../../../../README.md)
+[Tilbage til NemAffald-oversigten](../README.md) · [Tilbage til repositoryoversigten](../../../README.md)

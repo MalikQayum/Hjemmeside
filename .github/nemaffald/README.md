@@ -1,19 +1,17 @@
-# NemAffald - Automatiseret affaldshåndtering og bestillingsmodul
+# NemAffald - Automatiseret bestilling af haveaffald (`/.github/nemaffald/`)
 
-Dette delprojekt håndterer automatiseret bestilling af haveaffald og storskrald via Københavns Kommunes digitale affaldsportal (NemAffald) for **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
+Dette selvstændige delprojekt varetager automatiseret, rute-drevet bestilling af **Haveaffald - Tømning af materiel (240 l Havebeholder)** via Københavns Kommunes affaldsportal (`https://nemaffaldsservice.kk.dk/`) for **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148** (`Vigerslevvej 148`).
 
-Modulet er placeret i hjemmesidens repository, men fungerer som en fuldstændig uafhængig applikation med egen `package.json`, kildekode, konfiguration og testmiljø.
+Modulet har sin egen `package.json` (`playwright ^1.56.1`), konfiguration, Playwright-kildekode og PowerShell-værktøjer.
 
 ---
 
-## Projektets formål og baggrund
+## Formål og forløb
 
-Københavns Kommune kræver forudgående bestilling for afhentning af haveaffald og visse typer storskrald fra etageejendomme. For at sikre, at foreningens gårdanlæg og storskraldsrum under Skyttegårdvej 5 altid tømmes rettidigt uden manuel ugentlig administration for bestyrelsen, anvendes NemAffald-automatiseringen:
-
-1. Modulet kontrollerer kommunens affaldskalender for ledige tømningsdage.
-2. Det validerer ejendommens adresse (Skyttegårdvej 1-11 / Vigerslevvej 144-148).
-3. Det opretter en afhentningsordre for de relevante affaldsfraktioner (fx haveaffald i sæsonen).
-4. Det fremsender bekræftelse til foreningens affaldsansvarlige via den registrerede kontaktprofil.
+1. Kontrollerer først, om Københavns Kommunes årlige havesæson er åben (marts–november, genåbner ca. `22/2`).
+2. Slår ejendommen (`Vigerslevvej 148`) op på NemAffald og inspicerer tømningsrute og eksisterende åbne ordrer for at undgå dobbeltbestilling.
+3. Tilføjer haveaffald (`240 l Havebeholder`, `DKK 0,00`) til kurven og udfylder bestyrelsens kontaktprofil fra runtime-konfigurationen.
+4. Validerer hele bestillingsruten sikkert i testtilstand – eller godkender ordren endeligt, hvis begge sikkerhedslåse er aktiveret.
 
 ---
 
@@ -21,52 +19,49 @@ Københavns Kommune kræver forudgående bestilling for afhentning af haveaffald
 
 | Undermappe / Fil | Formål og indhold |
 |---|---|
-| [`src/`](src/README.md) | **Kildekode for browserautomatisering.** Playwright-moduler til navigering på NemAffald, ordreoprettelse, inspektion af formularer og godkendelse. |
-| [`scripts/`](scripts/README.md) | **Hjælpe- og installationsscripts.** Klargøring af GitHub-konfiguration (`prepare-github-config.js`) samt PowerShell-scripts til installation af ugentlige opgaver på Windows (`install-weekly-task.ps1`). |
-| [`config/`](config/README.md) | **Konfigurationsskabeloner.** `settings.example.json` og `settings.github.json`. |
-| `package.json` | Definition af afhængigheder (Playwright m.fl.) og kørselsskripter (`npm run weekly:test`, `npm run weekly:order`). |
-| `NemAffald-Windows-v0.7.4-da.zip` | Distributionspakke til lokal afvikling på Windows-pc eller server via Opgavestyring (Task Scheduler). |
-| `NemAffald-GitHub-Actions-v0.8.1-da.zip` | Distributionspakke til kørsel i GitHub Actions-miljøet. |
+| [`src/`](src/README.md) | **Playwright-kildekode (8 moduler):** `weekly-order.js`, `draft-order.js`, `approve-order.js`, `setup-contact.js`, `inspect-form.js`, `inspect-orders.js`, `inspect-route.js`, `browser.js`. |
+| [`scripts/`](scripts/README.md) | **Drifts- og opsætningsscripts:** `prepare-github-config.js`, `install-weekly-task.ps1`, `remove-weekly-task.ps1`. |
+| [`config/`](config/README.md) | **Konfigurationsfiler:** `settings.example.json` (lokal skabelon) og `settings.github.json` (GitHub Actions-produktion). |
+| `package.json` & `package-lock.json` | Afhængigheder (`playwright`) samt npm-scripts (`weekly:test`, `weekly`, `draft`, `approve`, `inspect`, `inspect-route`, `inspect-orders`, `setup-contact`). |
+| `.gitignore` | Sikrer, at `node_modules/`, runtime-filer (`settings.json`, `contact.json`) samt log-/fejlartefakter ikke committes. |
+| `NemAffald-Windows-v0.7.4-da.zip` & `NemAffald-GitHub-Actions-v0.8.1-da.zip` | Pakkede distributionsudgaver til lokal Windows-drift og GitHub Actions. |
 
 ---
 
-## Sikkerhedsmodel og beskyttelse mod utilsigtede bestillinger
+## Sikkerhedsmodel og beskyttelse mod fejlbestillinger
 
-For at forhindre fejlbestillinger hos kommunen arbejder projektet med en streng to-trins sikkerhedsmodel:
-
-1. **Testtilstand (Dry-run / Standard):**
-   - Kommandoen `npm run weekly:test` åbner portalen, udfylder felterne, finder næste mulige afhentningsdato og validerer hele ruten - **uden** at klikke på den afsluttende "Bekræft bestilling"-knap.
-   - Dette danner en readiness-fil, der bekræfter, at systemet fungerer fejlfrit.
-2. **Produktionstilstand (Live submission):**
-   - En reel ordre kan **kun** indsendes, hvis den hemmelige repository-variabel `NEMAFFALD_ENABLE_SUBMISSION` er sat eksplicit til `"true"` i GitHub Actions eller i lokal konfiguration.
-   - Uden denne variabel vil systemet altid afbryde før indsendelse.
+1. **Testtilstand (Standard / Dry-run):**
+   - `npm run weekly:test` (`node src/weekly-order.js --test`) gennemløber hele portal-flowet, kontrollerer rute/kurv og skriver en readiness-rapport uden at trykke `GODKEND`.
+2. **Produktionstilstand (`npm run weekly` / GitHub Actions):**
+   - En reel bindende ordre afsendes **kun**, hvis miljøvariablen/repository-variablen `NEMAFFALD_ENABLE_SUBMISSION` er sat eksplicit til `"true"`.
+3. **Havesæson og vinterpause (marts–november):**
+   - Workflowet `.github/workflows/nemaffald-weekly.yml` kører hver fredag kl. `04:00` (`Europe/Copenhagen`) og kontrollerer sæsonvinduet i `config/settings.github.json`.
+   - Under vinterpause afsluttes kørslen straks og sikkert uden fejl. Tvungen kørsel i pausen kan aktiveres med `--force-season` lokalt eller `force_season: true` i GitHub Actions.
 
 ---
 
-## Havesæson og vinterpause (marts til november)
+## Tilgængelige npm-scripts (`package.json`)
 
-Københavns Kommune holder lukket for haveaffaldsbestillinger for etageejendomme i vintermånederne:
-- Havesæsonen løber fra marts til november hvert år.
-- Bestillinger holder vinterpause fra slutningen af november (når næste tømningsfredag falder i december) og åbner normalt igen omkring **22/2** hvert år.
-- Systemet detekterer automatisk denne årlige sæsonpause:
-  - Ugentlige GitHub Actions kørte på fredagsplan (`cron: 0 4 * * 5`) logger den officielle kommunale meddelelse og afslutter sikkert uden fejl eller overflødige browserkørsler.
-  - Skriptet `weekly-order.js` håndterer pausen både via årlig kalenderregel (`seasonStartMonth`, `seasonEndMonth`, `reopenMonth`, `reopenDay`) og on-page detektion på NemAffalds portal.
-  - Ved behov for tvungen afvikling kan parameteren `--force-season` eller workflow-inputtet `force_season: true` benyttes.
+| Kommando | Script | Formål |
+|---|---|---|
+| `npm run weekly:test` | `node src/weekly-order.js --test` | Fuld ugentlig testkørsel uden bindende afsendelse. |
+| `npm run weekly` | `node src/weekly-order.js --scheduled` | Planlagt kørsel (kræver `NEMAFFALD_ENABLE_SUBMISSION="true"` for godkendelse). |
+| `npm run inspect` | `node src/inspect-form.js` | Inspicerer portalens formularfelter. |
+| `npm run inspect-route` | `node src/inspect-route.js` | Kontrollerer kommunens tømningsrute og datoer for ejendommen. |
+| `npm run inspect-orders` | `node src/inspect-orders.js` | Kontrollerer eksisterende aktive bestillinger. |
+| `npm run draft` / `prepare-order` | `node src/draft-order.js` | Opretter bestillingskladde på portalen. |
+| `npm run approve` | `node src/approve-order.js` | Udfører afsluttende godkendelse (hvis aktiveret). |
+| `npm run setup-contact` | `node src/setup-contact.js` | Hjælper til lokal opsætning af kontaktprofil. |
 
 ---
 
 ## Lokal installation og test
 
-For at afprøve modulet lokalt på en maskine:
-
 ```bash
-cd public/.github/nemaffald
+cd .github/nemaffald
 npm ci
+npx playwright install --with-deps chromium
 npm run weekly:test
 ```
 
-Efter kørslen kontrolleres konsolloggen for at bekræfte, at Københavns Kommunes formularfelter blev identificeret korrekt, og at næste afhentningsdato blev fundet.
-
----
-
-[Tilbage til GitHub-oversigten](../README.md) · [Tilbage til repositoryoversigten](../../../README.md)
+[Tilbage til GitHub-oversigten](../README.md) · [Tilbage til repositoryoversigten](../../README.md)

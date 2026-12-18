@@ -1,43 +1,45 @@
 # Nøglekort og nøglebrikker (`/noegler/`)
 
-Denne mappe indeholder `index.html`, vejlednings- og bestillingssiden for elektroniske nøglebrikker og nøglekort i **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
+Denne mappe indeholder `index.html`, vejlednings- og bestillingssiden for elektroniske nøglebrikker og nøglekort til ejendommens adgangskontrol i **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
 
 ---
 
 ## Sidens emner og funktioner
 
 ### 1. Det elektroniske adgangssystem
-- Adgang til alle opgange, cykelkældre, vaskerum og skralderum sker ved hjælp af elektroniske nøglebrikker (eller nøglekort).
-- Hver brik og hvert kort er kodet med et unikt serienummer for at sikre høj adgangssikkerhed i ejendommen.
-- På dørtelefonerne ved hoveddørene vises kun adressen uden beboernavn af hensyn til privatliv og sikkerhed.
+- Adgang til alle opgangsdøre, cykelkældre, kældergange, vaskeri og skralderum sker med programmerede elektroniske nøglebrikker eller nøglekort (administreret af bestyrelsen via TTLock).
+- Hver brik og hvert kort har et unikt serienummer, så tabte enheder kan spærres enkeltvis uden udskiftning af fysiske cylindre.
+- På ejendommens dørtelefoner vises af hensyn til beboernes privatliv kun lejlighedens adresse og ikke navne.
 
-### 2. Bestilling og berettigelse
-- Nye eller supplerende nøglebrikker og nøglekort kan bestilles af lejlighedens ejere eller faste beboere.
-- **Dynamisk pris:** Enhedsprisen pr. brik/kort indlæses dynamisk fra det officielle prisblad (`price-001`).
-- **Betaling:** Beløbet opkræves direkte sammen med de månedlige fællesudgifter via DEAS.
-- **Levering & Samtykke:** Bestillingen kræver obligatorisk afkrydsning af beboersamtykke til, at bestyrelsen må aflevere de programmerede brikker i beboerens postkasse.
+### 2. Bestilling, prisberegning og betaling
+- **Berettigelse:** Nye eller ekstra nøglebrikker/nøglekort kan bestilles af ejerlejlighedens ejer eller registrerede beboer.
+- **Dynamisk enhedspris (`price-001`):** Stykprisen indlæses direkte fra `Vigerslev-Skyttegard/bestyrelsen/generalforsamling/prisblad.json` via `assets/js/public-price-bindings.js` (`data-price-id="price-001"` og `data-price-unit-id="price-001"`).
+- **Live prisberegning:** `assets/js/contact-form.js` multiplicerer det valgte antal nøglebrikker (0–10 stk.) + antal nøglekort (0–10 stk.) med enhedsprisen og opdaterer totalbeløbet (`.js-total-price`) og prisopdelingen (`.js-price-breakdown`) øjeblikkeligt.
+- **Opkrævning & udlevering:** Beløbet opkræves via DEAS sammen med fællesudgifterne. Bestilling kræver obligatorisk afkrydsning af samtykke (`postkasse_godkendelse`) til, at bestyrelsen må lægge de programmerede brikker/kort i beboerens postkasse.
 
-### 3. Mistede eller defekte brikker
-- **Mistet brik (akut spærring):** Beboere opfordres til straks at indsende en henvendelse med brikkens nummer, så den kan slettes/spærres i adgangskontrollen af hensyn til hele ejendommens sikkerhed.
-- **Defekte brikker:** Brikker der ikke længere reagerer på læserne, kan ombyttes ved henvendelse til bestyrelsen.
+### 3. Mistede eller defekte nøglebrikker
+- **Mistet brik (akut spærring):** Beboeren skal hurtigst muligt indsende henvendelse med brikkens nummer eller beskrivelse, så bestyrelsen kan spærre den i adgangskontrollen.
+- **Defekt brik:** Nøglebrikker/kort, der ikke længere registreres ved dørlæserne, kan meldes defekte til bestyrelsen med henblik på fejlfinding eller ombytning.
 
 ---
 
-## Kontaktformularens funktion
+## Formularens dynamiske felter (`assets/js/contact-form.js`)
 
-Formularen på siden tilpasser sig automatisk efter den valgte henvendelsestype:
-- **Bestilling:** Viser vælgere for antal nøglebrikker (0-10 stk.) og antal nøglekort (0-10 stk.), beregner live den samlede pris og kræver postkassesamtykke.
-- **Mistet brik / Defekt brik / Spørgsmål:** Skjuler bestillings- og prisvælgere og viser et tekstfelt til beskrivelse, evt. briknummer eller spørgsmål.
-- **Script:** Formularlogikken og live-prisberegningen styres af `assets/js/contact-form.js` i samspil med `assets/js/public-price-bindings.js`.
+Formularen tilpasser sig brugerens valg i feltet `type`:
+- **`Bestilling`:** Viser `.js-order-fields` (dropdowns til `antal_brikker` og `antal_kort`, live prisboks og samtykkeafkrydsning) og skjuler fritekstfeltet. Validerer at mindst 1 enhed er valgt.
+- **`Mistet brik`, `Defekt brik` eller `Spørgsmål`:** Skjuler bestillings- og prisberegningsfelterne og viser i stedet `.js-message-field` (`besked`) til beskrivelse eller serienummer.
+- Ved indsendelse dannes en præcist formateret e-mail via `mailto:` til `bestyrelsen@skyttegaardvej.dk` med emnepræfikset `Nøglebrikker`, og beboeren får straks statusfeedback i `.info-contact-status`.
 
 ---
 
 ## Tilhørende filer
 
-- `index.html`: Sidens HTML-struktur.
-- `../assets/css/contact-form.css`: Styling af formular, prisboks og statusbeskeder.
-- `../assets/js/contact-form.js`: Klientvalidering, dynamisk feltstyring og prisberegning.
-- `../assets/js/public-price-bindings.js`: Dynamisk binding af enhedsprisen fra prisbladet.
+- `index.html`: Sidens HTML-indhold, vejledning og bestillingsformular.
+- `../assets/css/contact-form.css`: Styling for 2-kolonnelayout, prisboks (`.info-contact-price-box`) og statusbeskeder.
+- `../assets/css/main.css`: Overordnet sidestyling.
+- `../assets/js/cellar-pricing.js`: Fælles valuta- og talformatering (`EfoCellarPricing`).
+- `../assets/js/public-price-bindings.js`: Binder enhedsprisen (`price-001`) til både tekst og formularens `data-unit-price`-attribut.
+- `../assets/js/contact-form.js`: Dynamisk feltstyring, validering, live totalberegning og `mailto:`-afsendelse.
+- `../assets/js/load-sidebar.js`: Fælles sidebar-navigation og chatbot.
 
 [Tilbage til repositoryoversigten](../README.md)
-
