@@ -1909,6 +1909,105 @@
       "answer_word_count": 63,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-17T12:54:10.706Z"
+    },
+    {
+      "question": "Er det foreningen eller mig selv, der skal betale for reparationen af et sprunget rør inde i min lejlighed?",
+      "document_id": "9703ea0c9cec90a6",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 53,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-18T12:35:05.894Z"
+    },
+    {
+      "question": "Min nabo larmer helt vildt med høj bas om aftenen, hvad siger husordenen om støj?",
+      "document_id": "f857c24a7e2fd061",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 36,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-18T12:35:05.894Z"
+    },
+    {
+      "question": "Jeg er løbet tør for strøm på min nøglebrik, hvordan bestiller jeg en ny?",
+      "document_id": "564eb2bb69dae7ff",
+      "source_file": "noegler/index.html",
+      "source_url": "/noegler/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-18T12:35:05.894Z"
+    },
+    {
+      "question": "Skal jeg varsle mine naboer, hvis jeg skal have lukket for vandet pga. VVS-arbejde?",
+      "document_id": "465ffeea80f6d77b",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 50,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-18T12:35:05.894Z"
+    },
+    {
+      "question": "Hvordan fungerer reglerne for Airbnb-udlejning hos os?",
+      "document_id": "766b8c07b4dcf66e",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-18T12:35:05.894Z"
+    },
+    {
+      "question": "Er det tilladt at stille min barnevogn i opgangen?",
+      "document_id": "692314bd890445e2",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 31,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-18T12:35:05.894Z"
+    },
+    {
+      "question": "Hvor meget må jeg udleje min lejlighed via Airbnb pr. år?",
+      "document_id": "766b8c07b4dcf66e",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-18T12:35:05.894Z"
+    },
+    {
+      "question": "Må jeg stille mit affald uden for containerne i skralderummet?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-18T12:35:05.894Z"
+    },
+    {
+      "question": "Hvem skal jeg sende min udlejningsblanket til, når jeg vil leje min lejlighed ud?",
+      "document_id": "f4ec61bd31059a1d",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 74,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-18T12:35:05.894Z"
+    },
+    {
+      "question": "Hvorfor må jeg ikke bruge min egen vvs-installatør uden videre, hvis jeg skal lukke for vandet i hele opgangen?",
+      "document_id": "9703ea0c9cec90a6",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 50,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-18T12:35:05.894Z"
+    },
+    {
+      "question": "Hvem skal jeg kontakte for at blive skrevet op på venteliste til et ekstra kælderrum?",
+      "document_id": "1d87d55f2a6946f7",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 53,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-18T12:35:05.894Z"
     }
   ]
 }
