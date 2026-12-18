@@ -1,45 +1,50 @@
 # Affald og storskrald (`/affald-storskrald/`)
 
-Denne mappe indeholder `index.html`, vejledningssiden om affaldssortering, storskraldsrum, miljøskab samt rengøring af fællesarealer i **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
+Denne mappe indeholder `index.html`, den komplette vejledningsside om affaldssortering, placering af skralderum, brug af miljøskab, storskraldsrum samt rengøring og trappevask for **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
 
 ---
 
 ## Sidens emner og faciliteter
 
 ### 1. Placering af affaldsfaciliteter
-- **Almindelige skralderum:** Placeret på gavlen af **Vigerslevvej 148** samt mellem **Skyttegårdvej 5 og 7**. Skralderummene åbnes med den samme elektroniske nøglebrik, som anvendes til opgangsdørene.
-- **Miljøskab til farligt affald:** Placeret i skraldeburet på Skyttegårdvej (mellem nr. 5 og 7). Her skal farligt affald som malingrester, kemikalier, batterier, lyskilder og småt elektronik afleveres.
-- **Storskraldsrum:** Placeret ved kældernedgangen fra haveanlægget ved **Skyttegårdvej 5**. Rummet er tydeligt markeret med rød firkant på oversigtsbilledet på siden.
+- **Almindelige skralderum:** Placeret på gavlen af **Vigerslevvej 148** samt i skraldeburet mellem **Skyttegårdvej 5 og 7**. Begge skralderum åbnes med den samme elektroniske nøglebrik, som benyttes til opgangsdørene.
+- **Miljøskab til farligt affald:** Placeret inde i skraldeburet mellem Skyttegårdvej 5 og 7. Her afleveres farligt affald som malingrester, kemikalier, batterier, lyskilder og småt elektronik.
+- **Storskraldsrum:** Placeret ved kældernedgangen fra haveanlægget ved **Skyttegårdvej 5**. Placeringen er tydeligt indrammet på sidens oversigtsbillede (`images/Storskraldrum.png`).
 
-### 2. Regler for affaldshåndtering
-- **Kommunesortering:** Ejerforeningen følger Københavns Kommunes affaldssorteringsordning for restaffald, bioaffald, plast, pap, papir, metal og glas.
-- **Byggeaffald og store mængder:** Byggeaffald, sanitet og større mængder inventar må ikke efterlades i foreningens skralderum eller storskraldsrum, men skal afleveres på kommunens genbrugsstation af beboeren selv.
-- **Forebyggelse af skadedyr:** Overfyldte containere og åbne låg tiltrækker rotter, fugle og måger. Det er et krav, at containerlågene altid lukkes helt til efter brug.
-- **Gebyr for ureglementeret affald:** Det er strengt forbudt at henstille affald uden for containerne eller uden for storskraldsrummet. Ved henstilling pålægges et oprydningsgebyr (`price-006` fra prisbladet), som opkræves via DEAS.
+### 2. Regler for affaldshåndtering og gebyr
+- **Kommunesortering:** Foreningen følger Københavns Kommunes sorteringsordning for restaffald, madaffald/bioaffald, plast, pap, papir, metal og glas.
+- **Byggeaffald og større mængder:** Byggeaffald, sanitet, jord og større mængder inventar må ikke henstilles i skralderum eller storskraldsrum, men skal bortskaffes af beboeren selv på kommunens genbrugsstation.
+- **Forebyggelse af skadedyr:** Låg på affaldscontainere skal altid lukkes helt efter brug for at undgå rotter, fugle og lugtgener.
+- **Oprydningsgebyr (`price-006`):** Det er strengt forbudt at efterlade affald på gulvet, uden for containerne eller i opgangene. Overtrædelse medfører et dynamisk opkrævet oprydningsgebyr via DEAS (satsen hentes live fra prisbladet via `data-price-id="price-006"`).
 
-### 3. Rengøring og udenomsarealer
-- Foreningen har ikke en fastansat vicevært.
-- Ejendomsservice og renholdelse varetages af **Hebsoe Rengøring**, som kommer ugentligt og står for trappevask, fejning, græsslåning og mindre vedligeholdelsesopgaver på fællesarealerne.
-- Hebsoe Rengøring har udelukkende dialog med bestyrelsen. Beboere med bemærkninger eller ønsker henvises til at kontakte bestyrelsen via `/kontakt/#bestyrelsen`.
+### 3. Ejendomsservice og rengøring
+- Ejerforeningen har ingen fastansat vicevært.
+- Renholdelse, trappevask, fejning, græsslåning og lettere udendørs vedligehold varetages ugentligt af **Hebsoe Rengøring**.
+- Hebsoe Rengøring tager udelukkende imod instrukser fra bestyrelsen. Bemærkninger eller ønsker rettes til bestyrelsen via `/kontakt/#bestyrelsen`.
 
 ---
 
-## Multimedie og grafiske elementer
+## Multimedie og teknisk opsætning
 
-- **Oversigtsbillede:** `images/Storskraldrum.png` viser havesiden og kældernedgangen til storskraldsrummet.
-- **Adgangsvideoer:**
-  - `assets/video/vigerslevvej.mp4`: Videoguide til skralderummet ved Vigerslevvej.
-  - `assets/video/skyttegaardvej.mp4`: Videoguide til skraldeburet og miljøskabet ved Skyttegårdvej.
-- **Dynamisk gebyrsats:** Gebyret for ureglementeret affald indlæses dynamisk fra prisbladet via `assets/js/public-price-bindings.js`.
+- **Layout (`.waste-layout`):** Responsivt 40/60-grid defineret i `assets/css/home.css` mellem vejledningstekst og medievisninger.
+- **Oversigtsbillede:** `images/Storskraldrum.png` viser adgangsvejen fra haven til storskraldsrummet under Skyttegårdvej 5.
+- **Adgangsvideoer (HTML5 MP4, `muted`, `playsinline`, `loop`):**
+  - `assets/video/vigerslevvej.mp4`: Adgangsvej til skralderummet ved Vigerslevvej 148.
+  - `assets/video/skyttegaardvej.mp4`: Adgangsvej til skraldeburet og miljøskabet mellem Skyttegårdvej 5 og 7.
+- **Dynamisk priskobling:** `assets/js/cellar-pricing.js` og `assets/js/public-price-bindings.js` indsætter automatisk det gældende oprydningsgebyr (`price-006`) fra `Vigerslev-Skyttegard/bestyrelsen/generalforsamling/prisblad.json`.
+- **Chatbot-indeksering:** Siden er optaget i `chatbot/config/knowledge-config.json` som autoritativ kilde til spørgsmål om affald, storskrald, haveaffald og miljøskab.
 
 ---
 
 ## Tilhørende filer
 
-- `index.html`: Sidens HTML-indhold.
-- `../assets/css/home.css`: Specialstyling for gridlayoutet `.waste-layout`, videoer og billeder.
-- `../images/Storskraldrum.png`: Billede af storskraldsrum.
-- `../assets/video/`: Videoressourcer for adgangsveje.
+- `index.html`: Sidens HTML-indhold, regler og medieelementer.
+- `../assets/css/main.css` & `../assets/css/home.css`: Sidens grundlayout og `.waste-layout`-styling.
+- `../assets/js/load-sidebar.js`: Indlæser fælles navigation og chatbot.
+- `../assets/js/cellar-pricing.js` & `../assets/js/public-price-bindings.js`: Henter og formaterer gebyret `price-006`.
+- `../images/Storskraldrum.png`: Oversigtsbillede af storskraldsrummet.
+- `../assets/video/vigerslevvej.mp4` & `../assets/video/skyttegaardvej.mp4`: Adgangsvideoer.
+
+*(Driftsautomatisering af ugentlig haveaffaldsbestilling på Københavns Kommunes portal er dokumenteret særskilt under [`.github/nemaffald/README.md`](../.github/nemaffald/README.md).)*
 
 [Tilbage til repositoryoversigten](../README.md)
-

@@ -1,48 +1,36 @@
-# Video - Visuelle drone- og ejendomsoptagelser
+# Video - Visuelle drone- og ejendomsoptagelser (`/assets/video/`)
 
-Denne mappe indeholder de officielle videofiler, som anvendes til dynamisk og visuel præsentation af **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
+Denne mappe indeholder hjemmesidens weboptimerede HTML5-videofiler for **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
 
 ---
 
 ## Aktive videofiler
 
-| Fil | Varighed & Opløsning | Placering og funktion på hjemmesiden |
-|---|---|---|
-| `ejerforeningen-3d.mp4` | MP4 (H.264), 1080p | **Primær 3D-præsentationsvideo.** Vises i hero/banner-sektionen på forsiden (`index.html`). Giver en roterende 3D-luftvisning af hele karréen med de 69 ejerlejligheder, gårdrummet og de grønne fællesarealer. |
-| `skyttegaardvej.mp4` | MP4 (H.264), 1080p | Drone- og oversigtsvideo af facaden, opgangene og omgivelserne langs Skyttegårdvej 1-11, herunder adgangsforhold til cykelkælder og storskraldsrum. |
-| `vigerslevvej.mp4` | MP4 (H.264), 1080p | Oversigtsvideo af ejendommens vestvendte facade langs Vigerslevvej 144-148 med fokus på adgangsveje, fortov og skralderum. |
+| Fil | Format | Anvendelsessted | Indhold og funktion |
+|---|---|---|---|
+| `ejerforeningen-3d.mp4` | MP4 (H.264) | Forsiden (`/`) – hero/øverste sektion | Roterende 3D-luftvisning af hele ejendommen (Skyttegårdvej 1–11 og Vigerslevvej 144–148) samt gårdrummet. Indlæses med `?v=4` for cache-styring. |
+| `skyttegaardvej.mp4` | MP4 (H.264) | `/affald-storskrald/` | Visuel adgangsguide til skraldeburet og miljøskabet mellem Skyttegårdvej 5 og 7. |
+| `vigerslevvej.mp4` | MP4 (H.264) | `/affald-storskrald/` | Visuel adgangsguide til skralderummet ved gavlen af Vigerslevvej 148. |
 
 ---
 
 ## Tekniske retningslinjer og browserkompatibilitet
 
-1. **Formater og videocodec:**
-   - Formatet skal altid være **MP4** med **H.264** video codec (High Profile eller Baseline Profile) for maksimal understøttelse i alle browsere (Chrome, Safari, Edge, Firefox og mobile browsere).
-   - Videoerne skal være kodet uden aktivt lydspor eller med en helt tavs AAC-lydkanal, så browserens automatiske afspilning ikke forhindres.
-
-2. **HTML5-attributter:**
-   Videoer på hjemmesiden integreres altid med følgende obligatoriske attributter:
+1. **Codec og lydspor:**
+   - Brug altid **MP4 med H.264** uden aktivt lydspor (`-an` i `ffmpeg`), så alle browsere (inkl. iOS Safari og Chrome på Android) tillader problemfri autoplay uden brugerinteraktion.
+2. **Obligatoriske HTML5-attributter:**
    ```html
    <video autoplay loop muted playsinline preload="auto">
-     <source src="assets/video/ejerforeningen-3d.mp4" type="video/mp4">
-     Din browser understøtter ikke HTML5-video.
+     <source src="/assets/video/ejerforeningen-3d.mp4" type="video/mp4" />
+     Din browser understøtter ikke videoafspilning.
    </video>
    ```
-   - `autoplay`: Starter afspilning automatisk ved indlæsning.
-   - `loop`: Kører videoen i uendelig løkke.
-   - `muted`: Påkrævet af moderne mobil- og desktopbrowsere for at tillade autoplay uden brugerinteraktion.
-   - `playsinline`: Forhindrer at mobile browsere (især iOS Safari) tvinger videoen op i fuldskærm.
-
-3. **Responsiv styling og layout:**
-   - I `home.css` er videoerne styret via containere med `position: relative`, `overflow: hidden` og videoen sat til `width: 100%`, `height: 100%`, `object-fit: cover`.
-   - Dette sikrer, at videoen automatisk tilpasser sig skærmens dimensioner uden at bryde sidens layout.
-
-4. **Filstørrelse og weboptimering:**
-   - Da videoerne indlæses direkte af besøgende på forsiden, skal filstørrelsen optimeres nøje. Det anbefales at komprimere med værktøjer som HandBrake eller `ffmpeg` (fx `ffmpeg -i input.mp4 -vcodec libx264 -crf 24 -an output.mp4`) for at holde filerne under rimelig båndbredde.
-
-5. **GDPR og personoplysninger:**
-   - Droneoptagelser og udendørs videoklip må ikke indeholde genkendelige ansigter eller bilers nummerplader uden samtykke. Kontroller altid nyt videomateriale for utilsigtede personoplysninger før offentliggørelse.
+   - `muted` og `playsinline` er nødvendige for automatisk inline-afspilning på mobile enheder.
+3. **Layout og responsiv skalering (`assets/css/home.css`):**
+   - Videoerne ligger i containere med `overflow: hidden` og `object-fit: cover` / `width: 100%`, så de tilpasser sig alle skærmbredder uden layoutforskydning.
+4. **Komprimering og privatliv (GDPR):**
+   - Komprimér altid nye optagelser (f.eks. via `ffmpeg -i input.mp4 -vcodec libx264 -crf 24 -an output.mp4`) og kontrollér, at genkendelige ansigter og nummerplader ikke fremgår utilsigtede steder.
 
 ---
 
-[Tilbage til repositoryoversigten](../../README.md)
+[Tilbage til assets-oversigten](../README.md) · [Tilbage til repositoryoversigten](../../README.md)

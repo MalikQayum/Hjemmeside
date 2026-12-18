@@ -1,52 +1,52 @@
-# Chatbot Scripts - Bygge-, validerings- og træningspipeline
+# Chatbot Scripts - Bygge-, validerings- og træningspipeline (`/scripts/chatbot/`)
 
-Denne mappe indeholder de eksekverbare Python- og Node.js-scripts, der driver den vidensbaserede søge- og træningsarkitektur for chatbotten i **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
-
----
-
-## Moduloversigt
-
-| Script | Sprog | Funktion og rolle |
-|---|---|---|
-| `build-knowledge.py` | Python 3 | Parser alle tilladte kilder i `chatbot/config/knowledge-config.json` (inkl. `Husorden.pdf`, `Vedtægter.pdf` §§ 1–33 og HTML-sider), udtrækker ren tekst uden HTML- eller UI-støj, beriger afsnit med domænespecifikke søgeord (og valgfri Gemini-tagging via `GEMINI_API_KEY`) og genererer den officielle vidensdatabase `chatbot/data/knowledge.json`. Fjerner automatisk forældede svarregler, hvis kilden er slettet. |
-| `validate-knowledge.py` | Python 3 | Udfører skemavalidering og logisk kontrol på `knowledge.json`. Verificerer entydige dokument-ID'er, valide URL-fragmenter, strukturerede vedtægtsparagraffer, minimale tekstlængder og udfører regressionstest på centrale regler (husdyr, nattero, storskrald og parkering). |
-| `test-chatbot.js` | Node.js | Kører enhedstest og søgetest direkte mod chatbottens frontend-algoritmer. Testen afvikles uden eksterne npm-afhængigheder ved hjælp af Node.js standardbibliotek (Node 22). |
-| `generate-questions.py` | Python 3 | Genererer op til 50 naturlige hverdags- og scenariespørgsmål ud fra de eksisterende kildedokumenter. Anvender Google Gemini API (`gemini-4-hydrogen` med automatisk fallback til `gemini-3.1-flash-lite`), hvis hemmeligheden `GEMINI_API_KEY` er tilgængelig, og falder automatisk tilbage til en regelbaseret lokal Python-generator, hvis API-kaldet udelades eller rammer kvoteloftet. |
-| `train-generated-questions.js` | Node.js | Evalueringsmotor for genererede spørgsmål. Tester hvert kandidatspørgsmål mod chatbottens søgemotor. Kun spørgsmål, der med høj sikkerhed matcher kilde-ID (eller samme kategori/sektion) og giver et konsekvent svar under 120 ord, godkendes og tilføjes til `chatbot/config/response-rules.json`. |
+Denne mappe indeholder alle Python- og Node.js-scripts, der opbygger, validerer, træner og regressionstester den browserbaserede chatbot for **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
 
 ---
 
-## Lokal afvikling af byggepipelinen
+## Komplet moduloversigt (5 scripts)
 
-For at bygge, validere og teste chatbotten lokalt på en maskine:
+| Script | Runtime | Afhængigheder | Funktion og ansvarsområde |
+|---|---|---|---|
+| `build-knowledge.py` | Python 3.12 | `pypdf`, `python-docx`, valgfri `poppler-utils`/`tesseract-ocr` | Læser allowlisten i `chatbot/config/knowledge-config.json`. Parser HTML-sider (fjerner navigation/støj), opdeler `Husorden.pdf` pr. nummereret punkt og `Vedtægter.pdf` pr. paragraf (§§ 1–33) med eksakt PDF-sidetal, beriger med synonymer (og valgfri Gemini-nøgleord ved `GEMINI_API_KEY`) og skriver `chatbot/data/knowledge.json`. Rydder også op i forældede regler i `response-rules.json`. |
+| `validate-knowledge.py` | Python 3.12 | Python standardbibliotek | Kontrollerer skema og dataintegritet i både `chatbot/data/knowledge.json` og `chatbot/config/response-rules.json`: entydige ID'er, gyldige URL'er, minimumstekst, paragrafstruktur samt obligatoriske stikprøver for husdyr, nattero og parkering. |
+| `test-chatbot.js` | Node.js 22 | Node standardbibliotek (`fs`, `vm`, `path`, `assert`) | Indlæser `assets/js/chatbot.js` i en sandboxet kontekst og verificerer hele søgemotoren mod forventede resultater: bl.a. standardaktivering i `config.json`, emneknapper, prædefinerede svar samt præcise kildeopslag for hund, nattero, parkering, venteliste, uretmæssig parkering, haveaffald, vedtægter, nøglebrikker, generalforsamling, udlejning, forgreninger, vandskade og forsikring. |
+| `generate-questions.py` | Python 3.12 | Python standardbibliotek + valgfri `GEMINI_API_KEY` | Genererer op til `QUESTION_BATCH_SIZE` (standard 50) nye naturlige danske hverdagsspørgsmål ud fra `knowledge.json`, samtidig med at allerede testede spørgsmål i `learning-results.json` filtreres fra. Bruger `gemini-4-hydrogen` med automatisk fallback til `gemini-3.1-flash-lite` og lokal regelbaseret Python-generator ved manglende nøgle eller kvotegrænse. |
+| `train-generated-questions.js` | Node.js 22 | Node standardbibliotek | Tester de genererede kandidatspørgsmål direkte mod frontend-algoritmen i `chatbot.js`. Kun spørgsmål, hvor topresultatet rammer det tiltænkte `document_id` (eller samme kategori/sektion), har gyldig URL og producerer et svar på højst **120 ord**, optages i `chatbot/config/response-rules.json`. Alle resultater logges i `chatbot/data/learning-results.json`. |
+
+---
+
+## Lokal afvikling af hele pipelinen
+
+Kør følgende kommandoer fra repositoryets rodmappe:
 
 ```bash
-# 1. Installer nødvendige Python-afhængigheder til tekstudtrækning
-python -m pip install pypdf python-docx
+# 1. Installer Python-pakker til dokumentudtrækning
+python3 -m pip install pypdf python-docx
 
-# 2. Generer vidensdatabasen
-python scripts/chatbot/build-knowledge.py
+# 2. Genopbyg vidensbasen
+python3 scripts/chatbot/build-knowledge.py
 
-# 3. Kør skema- og integritetsvalidering
-python scripts/chatbot/validate-knowledge.py
+# 3. Validér datastruktur og regler
+python3 scripts/chatbot/validate-knowledge.py
 
-# 4. Kør regressionstest af søgemotoren
+# 4. Kør fuld test mod browser-chatbotten
 node scripts/chatbot/test-chatbot.js
+```
+
+### Lokal afprøvning af spørgsmålstræning (uden API-nøgle via lokal fallback):
+```bash
+python3 scripts/chatbot/generate-questions.py
+node scripts/chatbot/train-generated-questions.js
+python3 scripts/chatbot/validate-knowledge.py && node scripts/chatbot/test-chatbot.js
 ```
 
 ---
 
-## Træningsworkflow og sikkerhedsgarantier
+## Sikkerheds- og kvalitetsgarantier
 
-1. **Ingen opdigtede fakta:**
-   - Hverken Gemini eller den lokale spørgsmålsgenerator må generere svartekster. De genererer udelukkende spørgsmål baseret på overskrifter og afsnit i `knowledge.json`. Svaret hentes altid direkte fra kildedokumentet.
-2. **Krav til optagelse i `response-rules.json`:**
-   - Søgemotoren skal pege på præcis det tiltænkte dokument (eller samme kategori og paragraf/punkt).
-   - Svarlængden må ikke overstige 120 ord.
-   - Kilden skal indeholde en gyldig URL med sidetal eller anker.
-3. **Logning i `learning-results.json`:**
-   - Alle afviste spørgsmål registreres med årsagskode, så bestyrelsen kan gennemgå træningsforløbet.
+1. **Ingen hallucinerede foreningsregler:** Hverken Gemini eller den lokale generator må skrive svarindhold – alle svar i chatbotten stammer ordret fra `knowledge.json`.
+2. **Streng URL- og kildestyring:** Hvert punkt i `response-rules.json` er kun et spørgsmåls-opslag, der peger på et eksisterende, verificeret dokument-ID.
+3. **Automatisk CI/CD-beskyttelse:** GitHub Actions committer aldrig opdateringer fra `update-chatbot-knowledge.yml` eller `train-chatbot.yml`, medmindre både `validate-knowledge.py` og `test-chatbot.js` består uden fejl.
 
----
-
-[Tilbage til chatbot-oversigten](../../chatbot/README.md) · [Tilbage til repositoryoversigten](../../README.md)
+[Tilbage til scripts-oversigten](../README.md) · [Tilbage til chatbot-oversigten](../../chatbot/README.md) · [Tilbage til repositoryoversigten](../../README.md)

@@ -1,52 +1,52 @@
 # Husorden og vedtægter (`/husorden-vedtaegter/`)
 
-Denne mappe indeholder `index.html`, den centrale side til interaktiv visning af foreningens gældende husorden og vedtægter for **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
+Denne mappe indeholder `index.html`, den interaktive læseside for ejerforeningens to grundlæggende regelsæt i **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**: **Husorden** og **Vedtægter**.
 
 ---
 
-## Sidens dokumenter og visning
+## Sidens dokumenter og indhold
 
-Siden præsenterer foreningens to vigtigste juridiske og adfærdsmæssige regelsæt:
+Siden gengiver de to autoritative PDF-dokumenter fra repositoryets rod direkte i browseren:
 
 1. **Husorden (`#husorden-pdf`):**
-   - Viser `Husorden.pdf` (placeret i repository-roden).
-   - Indeholder gældende regler om nattero, støjende adfærd, husdyrhold, have- og gårdanlæg, vaskerier, trappeopgange og affaldshåndtering.
-   - De enkelte nummererede punkter i husordenen udgør også et af de primære kildegrundlag for foreningens chatbot.
+   - Kilde: `/Husorden.pdf`
+   - Indeholder foreningens ordensregler for beboere og lejere, bl.a. nattero, musik/støj, husdyrhold, fodring af dyr, rygning på fællesarealer, brug af gård- og haveanlæg, trappeopgange, kældre og affaldssortering.
+   - Hvert nummereret punkt indekseres særskilt til foreningens chatbot med direkte sidereference (`Husorden.pdf#page=X`).
 2. **Vedtægter (`#vedtaegter-pdf`):**
-   - Viser `Vedtægter.pdf` (placeret i repository-roden).
-   - Ejerforeningens tinglyste vedtægter, som fastlægger foreningens formål, medlemsforhold, fordelingstal, generalforsamling, bestyrelsesbeføjelser, budget, regnskab og revisionsforhold samt regler for udlejning (§ 30).
+   - Kilde: `/Vedtægter.pdf`
+   - Indeholder ejerforeningens tinglyste vedtægter (§§ 1–33), herunder formål, medlemskab, fordelingstal, generalforsamling, bestyrelse, budget/regnskab, vedligeholdelsespligt (§ 7, stk. 2), hæftelse ved udlejning (§ 24) samt regler og begrænsninger for korttidsudlejning (§ 30).
 
 ---
 
 ## Teknisk implementering (PDF.js)
 
-I stedet for at tvinge beboeren til at downloade PDF-filerne eller være afhængig af browserens indbyggede PDF-plugin, renderes dokumenterne direkte på siden:
-- **Bibliotek:** [PDF.js](https://mozilla.github.io/pdf.js/) v3.11 indlæses via CDN i `index.html`.
-- **Renderer:** `assets/js/pdf-viewer.js` parser PDF-filerne og tegner hver side sekventielt på et responsivt `<canvas class="pdf-page">`-element.
-- **Styling:** `assets/css/pdf-viewer.css` sikrer, at dokumentsiderne skalerer smukt på både desktop, tablets og mobile smartphones med blød skyggevirkning og centrering.
+For at sikre ensartet og mobilvenlig visning uden afhængighed af browserens indbyggede PDF-fremviser benytter siden Mozilla **PDF.js**:
+- **Bibliotek:** PDF.js v3.11 indlæses via CDN i `index.html`, og worker konfigureres i `assets/js/pdf-viewer.js`.
+- **Rendering:** `assets/js/pdf-viewer.js` henter begge PDF-filer asynkront, måler containerbredden, skalerer efter `window.devicePixelRatio` og tegner hver side på `<canvas class="pdf-page">` i `#husorden-pdf` og `#vedtaegter-pdf` (samt håndterer genrendering ved skærmstørrelsesændringer).
+- **Styling:** `assets/css/pdf-viewer.css` tilføjer hvide dokumentsider med kant og diskret skygge samt indlæsnings- og fejlmeddelelser.
 
 ---
 
-## Retningslinjer for opdatering af dokumenter
+## Retningslinjer ved opdatering af dokumenter
 
-1. **Placering og filnavne:**
-   - De officielle filer skal hedde nøjagtig `Husorden.pdf` og `Vedtægter.pdf` og ligge i roden af mappen `public/`.
-   - Hvis en fil omdøbes, skal referencerne i `assets/js/pdf-viewer.js` og i `chatbot/config/knowledge-config.json` opdateres tilsvarende.
-2. **Autoritative kilder:**
-   - Ændringer i husordenen eller vedtægterne kan kun ske ved gyldig vedtagelse på en generalforsamling.
-   - Hjemmesidetekster eller README-filer må aldrig afvige fra de officielt vedtagne ordlyde i disse PDF-filer.
-3. **Chatbot-synkronisering:**
-   - Når `Husorden.pdf` eller `Vedtægter.pdf` opdateres, skal chatbottens vidensdatabase genopbygges via GitHub Actions-workflowet `update-chatbot-knowledge.yml` (eller lokalt via `scripts/chatbot/build-knowledge.py`), så chatbotten citerer de seneste regler og korrekte sidetal.
+1. **Placering i roden:**
+   - De gældende filer skal hedde nøjagtigt `Husorden.pdf` og `Vedtægter.pdf` og ligge direkte i **repositoryets rod** (`/Husorden.pdf` og `/Vedtægter.pdf` – der findes ingen `public/`-undermappe).
+   - *(Historiske udkast eller tidligere udgaver i `dokumenter/forening/ny-vedtaegter.pdf` må ikke forveksles med de gældende vedtægter.)*
+2. **Autoritativ ordlyd:**
+   - Ændringer i husorden eller vedtægter må kun foretages efter formel vedtagelse på generalforsamlingen.
+3. **Genopbygning af chatbot-viden:**
+   - Når `Husorden.pdf` eller `Vedtægter.pdf` opdateres på `main`, udløses GitHub Actions-workflowet `.github/workflows/update-chatbot-knowledge.yml` automatisk for at genopbygge `chatbot/data/knowledge.json` med opdaterede paragraffer, punkter og sidetal.
 
 ---
 
 ## Tilhørende filer
 
-- `index.html`: Sidens HTML-struktur og PDF-beholdere.
-- `../assets/js/pdf-viewer.js`: Asynkron indlæsning og sidevisning med PDF.js.
-- `../assets/css/pdf-viewer.css`: Styling for PDF-container og canvas-elementer.
-- `../Husorden.pdf`: Den autoritative husorden.
-- `../Vedtægter.pdf`: De autoritative vedtægter.
+- `index.html`: Sidens HTML-indhold, download-genveje og PDF-containere (`#husorden-pdf`, `#vedtaegter-pdf`).
+- `../assets/js/pdf-viewer.js`: Asynkron indlæsning og responsiv `<canvas>`-rendering via PDF.js.
+- `../assets/css/pdf-viewer.css`: Styling for PDF-containere og dokumentsider.
+- `../assets/js/load-sidebar.js`: Fælles sidebar-navigation og chatbot.
+- `../assets/css/main.css`: Overordnet sidestyling.
+- `../Husorden.pdf`: Gældende husorden.
+- `../Vedtægter.pdf`: Gældende tinglyste vedtægter.
 
 [Tilbage til repositoryoversigten](../README.md)
-

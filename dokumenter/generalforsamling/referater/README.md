@@ -1,42 +1,38 @@
-# Generalforsamlingsreferater - Officielle mødeprotokoller
+# Generalforsamlingsreferater (`/dokumenter/generalforsamling/referater/`)
 
-Denne mappe indeholder de godkendte og underskrevne referater fra ordinære og ekstraordinære generalforsamlinger i **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
+Denne mappe indeholder de formelle, godkendte og underskrevne referater fra både ordinære og ekstraordinære generalforsamlinger i **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
 
-Referaterne udgør foreningens officielle beslutningsprotokol og dokumenterer vedtagelse af budgetter, beretninger, vedtægtsændringer, renoveringsprojekter og valg til bestyrelsen.
+Referaterne dokumenterer bestyrelsens beretning, vedtagelse af årsregnskaber og budgetter, indkomne forslag, vedtægtsændringer, større vedligeholdelsesbeslutninger og valg af bestyrelse og suppleanter.
 
 ---
 
-## Arkiverede referater
+## Komplet oversigt over arkiverede referater
 
-| Filnavn | Mødetype | Dato / År | Vigtige punkter og beslutninger |
+| Filnavn | Mødetype | År | Linkes på `/generalforsamling/` |
 |---|---|---|---|
-| `2026-xgf-referat.pdf` | Ekstraordinær generalforsamling | 2026 | Behandling af ekstraordinære forslag og særlige bevillinger. |
-| `2026-gf-referat.pdf` | Ordinær generalforsamling | 2026 | Årsberetning for 2025/2026, godkendelse af regnskab, budget og valg til bestyrelsen. |
-| `2025-gf-referat.pdf` | Ordinær generalforsamling | 2025 | Ordinær generalforsamling, godkendelse af drift og vedligeholdelsesplan. |
-| `2024-gf-referat.pdf` | Ordinær generalforsamling | 2024 | Ordinær generalforsamling, gennemgang af ejendommens drift og økonomi. |
-| `2023-gf-referat.pdf` | Ordinær generalforsamling | 2023 | Ordinær generalforsamling, godkendelse af årsregnskab og budget. |
-| `2022-xgf-referat.pdf` | Ekstraordinær generalforsamling | 2022 | Ekstraordinær generalforsamling for afstemning om specifikke foreningsforhold. |
-| `2022-gf-referat.pdf` | Ordinær generalforsamling | 2022 | Ordinær generalforsamling. |
+| `2026-xgf-referat.pdf` | Ekstraordinær generalforsamling | 2026 | Under `#referat` / arkiv |
+| `2026-gf-referat.pdf` | Ordinær generalforsamling | 2026 | Seneste ordinære generalforsamling |
+| `2025-gf-referat.pdf` | Ordinær generalforsamling | 2025 | Historisk referatarkiv |
+| `2024-gf-referat.pdf` | Ordinær generalforsamling | 2024 | Historisk referatarkiv |
+| `2023-gf-referat.pdf` | Ordinær generalforsamling | 2023 | Historisk referatarkiv |
+| `2022-xgf-referat.pdf` | Ekstraordinær generalforsamling | 2022 | Historisk referatarkiv |
+| `2022-gf-referat.pdf` | Ordinær generalforsamling | 2022 | Historisk referatarkiv |
 
 ---
 
-## Standarder for navngivning og formater
+## Navngivnings- og kvalitetsstandarder
 
-1. **Navnekonvention:**
-   - Ordinær generalforsamling: `[AAR]-gf-referat.pdf` (f.eks. `2027-gf-referat.pdf`).
-   - Ekstraordinær generalforsamling: `[AAR]-xgf-referat.pdf` (f.eks. `2027-xgf-referat.pdf`).
-   - Hvis der afholdes flere ekstraordinære generalforsamlinger i samme år, tilføjes et løbenummer (f.eks. `2027-xgf-2-referat.pdf`).
-
-2. **Tekniske krav til PDF-filerne:**
-   - **OCR / Tekstlag:** Referater skal være tekstsøgbare (ikke rene billedscanninger) af hensyn til beboersøgning og tilgængelighed.
-   - **Underskrifter:** Referatet skal indeholde den formelle godkendelse og underskrift fra generalforsamlingens dirigent og referent.
-   - **Komprimering:** Filstørrelsen bør holdes under 5 MB for at sikre hurtig åbning på mobile enheder.
-
-3. **Opdatering af hjemmesiden:**
-   - Når et nyt referat uploades, skal linket på `/generalforsamling/index.html` opdateres, så det nye referat fremhæves under "Seneste generalforsamling", mens det forrige referat flyttes til den kronologiske arkivsektion.
-
-4. **GDPR og personbeskyttelse:**
-   - Referaterne er offentligt tilgængelige. Derfor må referaterne ikke indeholde CPR-numre, helbredsoplysninger eller unødige personfølsomme oplysninger om enkelte beboere.
+1. **Filnavnskonvention:**
+   - Ordinær generalforsamling: `[ÅR]-gf-referat.pdf` (fx `2027-gf-referat.pdf`).
+   - Ekstraordinær generalforsamling: `[ÅR]-xgf-referat.pdf` (fx `2027-xgf-referat.pdf`, eller `[ÅR]-xgf-2-referat.pdf` hvis der afholdes flere samme år).
+2. **Tekniske krav til PDF-filer:**
+   - **Tekstsøgbar (OCR):** Referater skal gemmes som ægte tekst-PDF eller OCR-behandles, så tekst kan markeres og søges på både desktop og mobil.
+   - **Godkendelse:** Skal indeholde underskrifter fra både dirigent og referent (evt. bestyrelsesformand).
+   - **Weboptimering:** Hold filstørrelsen så kompakt som muligt (gerne under 5 MB) af hensyn til hurtig åbning på mobilforbindelser.
+3. **Databeskyttelse (GDPR):**
+   - Fjern eller anonymisér unødige følsomme oplysninger om enkeltpersoner, før referatet publiceres i dette offentlige repository.
+4. **Kobling til `/generalforsamling/index.html`:**
+   - Ved publicering af et nyt referat opdateres både visnings- og download-knapperne i `generalforsamling/index.html`, og tidligere års referat flyttes ned i arkivsektionen `<details class="archive-details">`.
 
 ---
 

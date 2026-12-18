@@ -1,81 +1,79 @@
-# Chatbot - Konfigurationsfiler og kildestyring
+# Chatbot - Konfigurationsfiler og kildestyring (`/chatbot/config/`)
 
-Denne mappe indeholder de centrale konfigurationsfiler, som styrer adfærden, synligheden og vidensgrundlaget for den browserbaserede chatbot på hjemmesiden for **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
-
-Chatbotten er designet til at give beboere hurtige, præcise og kildebaserede svar på praktiske spørgsmål om husorden, affald, parkering, nøgler, kælderrum og vedligeholdelse direkte i browseren.
+Denne mappe indeholder de tre JSON-konfigurationsfiler, der styrer synlighed, kildeafgrænsning og godkendte hurtigregler for chatbotten i **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
 
 ---
 
 ## Filer i mappen
 
-| Konfigurationsfil | Format | Rolle og funktion |
+| Fil | Rolle | Opdateres af |
 |---|---|---|
-| `config.json` | JSON | **Aktiveringsflag.** Styrer om chatbot-knappen "Spørg os" skal vises på hjemmesiden. |
-| `knowledge-config.json` | JSON | **Kildestyring.** Definerer hvilke sider, PDF-dokumenter og tekstblokke der må indekseres i vidensdatabasen. |
-| `response-rules.json` | JSON | **Godkendte hurtigsvar.** Indeholder verificerede spørgsmål, som peger direkte på specifikke kildeafsnit. |
+| `config.json` | Global aktivering (`"enabled": true/false`) ved lokal kørsel/fallback. | Manuelt eller lokalt admin-API |
+| `knowledge-config.json` | Streng allowlist og udelukkelsesliste for `build-knowledge.py`. | Manuelt ved nye sider/dokumenter |
+| `response-rules.json` | Automatiske spørgsmålsregler, der mapper konkrete spørgsmål til et verificeret `document_id`. | `train-generated-questions.js` / `build-knowledge.py` |
 
 ---
 
-## Detaljeret gennemgang af konfigurationsfilerne
+## Detaljeret gennemgang
 
-### 1. `config.json` - Global aktivering
-Filen indeholder en simpel boolsk værdi:
+### 1. `config.json`
 ```json
 {
   "enabled": true
 }
 ```
-- **`"enabled": true`:** Chatbot-knappen "Spørg os" vises i nederste højre hjørne på alle sider, og chatbot-modulet `assets/js/chatbot.js` initialiseres.
-- **`"enabled": false`:** Chatbotten deaktiveres helt. Knappen skjules, og der indlæses ingen ekstra scripts i browseren.
-- **Teknisk implementering:** Både `load-sidebar.js` og `chatbot.js` henter `config.json` ved sideindlæsning med `fetch('/chatbot/config/config.json', { cache: 'no-store' })`. Dette sikrer, at ændringen slår igennem straks efter commit på GitHub Pages uden forsinkelse fra browsercache. Hvis netværket fejler, forbliver knappen synlig som sikker fallback.
+- Kontrolleres af `assets/js/load-sidebar.js` med `cache: "no-store"` ved lokal afvikling.
+- På det offentlige live-site henter `load-sidebar.js` primært `chatbot/config.json` fra `Vigerslev-Skyttegard/bestyrelsen`, så bestyrelsen kan tænde og slukke chatbotten fra `/bestyrelsen/` uden commit til hjemmeside-repoet.
 
-### 2. `knowledge-config.json` - Kilder til vidensdatabasen
-Denne fil fungerer som en streng allowlist over, hvilke filer i repositoryet generatoren `scripts/chatbot/build-knowledge.py` må læse:
+### 2. `knowledge-config.json`
+Definerer den præcise kilde-allowlist og udelukkelsesliste, så kun offentligt godkendte, gældende tekster indgår i `knowledge.json`:
 ```json
 {
+  "version": 1,
+  "description": "Allowlist over offentligt indhold, som må indgå i ejerforeningens chatbot.",
   "include": [
     "index.html",
+    "sidebar.html",
+    "husorden-vedtaegter/index.html",
+    "parkering/index.html",
+    "kaelderrum/index.html",
+    "noegler/index.html",
+    "kontakt/index.html",
     "affald-storskrald/index.html",
     "generalforsamling/index.html",
-    "husorden-vedtaegter/index.html",
-    "kaelderrum/index.html",
-    "kontakt/index.html",
-    "noegler/index.html",
-    "parkering/index.html",
     "udlejning/index.html",
     "vedligeholdelse/index.html",
     "Husorden.pdf",
     "Vedtægter.pdf"
   ],
   "exclude": [
-    "generalforsamling/referater/**",
-    "dokumenter/forening/**"
+    "Venteliste Parkering.xlsx",
+    ".github/",
+    "assets/",
+    "scripts/",
+    "images/",
+    "chatbot/data/",
+    "README.md"
   ],
   "chunk_chars": 1200,
   "overlap_chars": 160
 }
 ```
-- **`include`:** Kun offentligt godkendte sider og dokumenter må medtages.
-- **`exclude`:** Udelukker historiske referater og uofficielle kladder, så forældede regler ikke optræder som gældende viden.
-- **`chunk_chars` og `overlap_chars`:** Styrer tekstsegmenteringen, så kildeteksten opdeles i naturlige, søgbare afsnit med tilstrækkelig kontekst.
+- **`include`:** De 10 offentlige sider + `sidebar.html` + de to autoritative PDF'er i roden. (Bemærk at interne sider som `/bestyrelsen/` og midlertidige formularer som `/kaelderrumsliste/` bevidst **ikke** er medtaget.)
+- **`chunk_chars` / `overlap_chars`:** Størrelse og overlap ved segmentering af længere HTML-tekster til søgbare stykker.
 
-### 3. `response-rules.json` - Trænede og verificerede spørgsmål
-Filen vedligeholdes automatisk af træningsworkflowet `.github/workflows/train-chatbot.yml`:
-- Hver regel forbinder en specifik spørgsmålsformulering med et entydigt kilde-ID i vidensbasen (`data/knowledge.json`).
-- **Strenge godkendelseskrav:**
-  - Søgemotoren skal med høj præcision udpege det korrekte kildeafsnit som første prioritet.
-  - Det genererede svar skal være klart og præcist (maksimalt 120 ord).
-  - Reglerne må **aldrig** indeholde selvstændigt opfundne regler eller fakta. De peger udelukkende på kildedokumentets eksisterende tekst.
+### 3. `response-rules.json`
+- Indeholder verificerede spørgsmålsformuleringer, der alle peger entydigt på et `document_id` i `../data/knowledge.json`.
+- Oprydning sker automatisk i `build-knowledge.py`, hvis et `document_id` ikke længere findes efter en kildeopdatering.
+- Nye regler tilføjes udelukkende gennem `scripts/chatbot/train-generated-questions.js`, når søgetesten bekræfter korrekt kilde og svarlængde ≤ 120 ord.
 
 ---
 
-## Retningslinjer ved ændringer
+## Ved ændring af kilder
 
-1. **Officielle regelændringer:**
-   - Hvis husordenen eller vedtægterne vedtages ændret på en generalforsamling, skal ændringen altid foretages i kildedokumenterne (`Husorden.pdf` eller den relevante HTML-side) - aldrig direkte i chatbot-konfigurationen.
-2. **Genopbygning af viden:**
-   - Efter ændring af kilder eller `knowledge-config.json` skal vidensbasen genopbygges via workflowet `update-chatbot-knowledge.yml` eller lokalt med `python scripts/chatbot/build-knowledge.py`.
-
----
+Når der tilføjes nye offentlige sider, som chatbotten skal kende til:
+1. Tilføj stien til `"include"` i `knowledge-config.json`.
+2. Tilføj samme sti under `on.push.paths` i `.github/workflows/update-chatbot-knowledge.yml`.
+3. Kør `build-knowledge.py`, `validate-knowledge.py` og `test-chatbot.js`.
 
 [Tilbage til chatbot-oversigten](../README.md) · [Tilbage til repositoryoversigten](../../README.md)

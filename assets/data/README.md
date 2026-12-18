@@ -1,38 +1,32 @@
-# Data - Kort- og geografiske filer for lokalområdet
+# Data - Kort- og geografiske filer for lokalområdet (`/assets/data/`)
 
-Denne mappe indeholder de geografiske datasæt, som anvendes af det interaktive områdekort på forsiden (`index.html`) samt til ekstern kortlægning og forhåndsvisning.
-
-Kortet giver beboere, tilflyttere og gæster et overblik over ejendommen og de vigtigste faciliteter i Valby inden for en radius af 1,5 km fra **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
+Denne mappe indeholder de geografiske datasæt, der driver det interaktive cirkulære områdekort på forsiden (`index.html`) inden for en radius af **1,5 km** omkring **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148** (`lat: 55.6617458`, `lon: 12.4828321`).
 
 ---
 
 ## Filer i mappen
 
-| Fil | Type | Formål og anvendelse |
+| Fil | Format | Formål og vedligeholdelse |
 |---|---|---|
-| `ejerforeningen-omraadekort.geojson` | GeoJSON (FeatureCollection) | **Aktiv produktionsfil.** Indlæses asynkront af `assets/js/home-map.js` på forsiden. Indeholder alle godkendte punkter (POI) samt radius-polygonen. Filen genereres automatisk af `scripts/update-geojson.py`. |
-| `ejerforeningen-omraadekort-manual.geojson` | GeoJSON (FeatureCollection) | **Manuel kildedata.** Her vedligeholdes foreningens egne registrerede punkter, herunder selve ejendommens matrikel, nærliggende skoler, dagligvarebutikker, togstationer og buslinjer, som altid skal optræde på kortet uanset OpenStreetMap-opdateringer. |
-| `ejerforeningen-omraadekort.kml` | Keyhole Markup Language | KML-eksport af kortdata til brug i Google Earth, Google My Maps eller GIS-software. |
-| `preview-map.svg` | SVG vektorgrafik | Grafisk forhåndsvisning og fallback-illustration af kortudsnittet. |
+| `ejerforeningen-omraadekort.geojson` | GeoJSON (`FeatureCollection`) | **Aktiv produktionsfil.** Hentes asynkront af `assets/js/home-map.js`. Indeholder både manuelle punkter og automatisk hentede OpenStreetMap-faciliteter samt radius-information. Genereres af `scripts/update-geojson.py`. |
+| `ejerforeningen-omraadekort-manual.geojson` | GeoJSON (`FeatureCollection`) | **Manuel kildedata.** Her vedligeholdes håndkuraterede punkter (bl.a. nærmeste busstoppesteder, nøglefaciliteter og parkeringsområder). Manuelle punkter har altid førsteprioritet over OpenStreetMap-resultater. |
+| `ejerforeningen-omraadekort.kml` | KML | Keyhole Markup Language-eksport til visning eller import i Google Earth, Google My Maps og eksterne GIS-programmer. |
+| `preview-map.svg` | SVG | Statisk vektorforhåndsvisning / kortillustration. |
 
 ---
 
-## Koordinat- og datastandarder
+## Koordinatstandard og kategorier i `home-map.js`
 
-1. **Koordinatsystem:**
-   - GeoJSON-standarden (RFC 7946) anvender altid WGS84 koordinater i rækkefølgen:
-     `[længdegrad, breddegrad]` (longitude først, latitude derefter).
-   - Eksempel for ejendommen: `[12.485123, 55.663456]`.
-
-2. **Struktur for manuelle punkter:**
-   Hvert punkt i `ejerforeningen-omraadekort-manual.geojson` skal være et GeoJSON `Feature`-objekt:
+1. **Koordinatorden (RFC 7946):**
+   - Alle koordinater i GeoJSON skrives som `[længdegrad, breddegrad]` (longitude først, latitude derefter), f.eks. `[12.4828321, 55.6617458]`.
+2. **Feature-struktur i `ejerforeningen-omraadekort-manual.geojson`:**
    ```json
    {
      "type": "Feature",
      "properties": {
        "name": "Danshøj Station",
-       "description": "S-togsstation med linje B, Bx og C",
-       "category": "transit_train"
+       "description": "S-togsstation (linje B, Bx, C og H)",
+       "category": "train"
      },
      "geometry": {
        "type": "Point",
@@ -40,38 +34,32 @@ Kortet giver beboere, tilflyttere og gæster et overblik over ejendommen og de v
      }
    }
    ```
+3. **Præcise kategorinøgler genkendt af `assets/js/home-map.js`:**
 
-3. **Understøttede kategorier:**
-   Kortscriptet `home-map.js` genkender følgende kategorier til filtrering og ikonvisning:
-   - `property`: Ejerforeningens egne bygninger og adresser.
-   - `grocery`: Supermarkeder og dagligvarebutikker (fx Netto, Meny, Lidl).
-   - `school`: Skoler, institutioner og dagtilbud.
-   - `transit_train`: S-tog og regionaltog (fx Danshøj St., Vigerslev Allé St., Valby St., Hvidovre St.).
-   - `transit_bus`: Buslinjer og stoppesteder (fx linje 1A, 23).
-   - `parking`: Offentlige parkeringszoner og handicapparkering.
+| Nøgle (`properties.category`) | Dansk lagnavn i kortet | Markør-farve | Kilde |
+|---|---|---|---|
+| `grocery` | Dagligvarebutikker | `#238b57` | Manuel + OpenStreetMap (Overpass) |
+| `school` | Skoler | `#8054a6` | Manuel + OpenStreetMap (Overpass) |
+| `bus` | Busstoppesteder | `#d77b22` | Kurateres manuelt i `-manual.geojson` for at undgå kortstøj |
+| `train` | Togstationer | `#2879b8` | Manuel + OpenStreetMap (Overpass) |
+| `parkingFree` | Offentlig gadeparkering | `#248c88` | Manuel (`-manual.geojson`) |
+| `parkingPrivate` | Privat parkering | `#68717a` | Manuel (`-manual.geojson`) |
+
+*(Eventuelle linjer i `properties.description`, der starter med `Kilde:` eller er rene OpenStreetMap-URL'er, filtreres automatisk væk i popup-visningen af `formatPublicDescription()` i `home-map.js`.)*
 
 ---
 
 ## Sådan opdateres kortdata
 
-Den viste produktionsfil `ejerforeningen-omraadekort.geojson` må **ikke** redigeres direkte alene, da den overskrives ved næste kørsel af opdateringsscriptet. Følg denne procedure:
-
-1. **Rediger manuelle steder:**
-   Tilføj eller ret punkter i `assets/data/ejerforeningen-omraadekort-manual.geojson`.
-
-2. **Kør genereringsscriptet:**
-   Scriptet kombinerer de manuelle punkter med live OpenStreetMap-data via Overpass API inden for en radius på 1,5 km, sorterer dubletter fra og opdaterer produktionsfilen:
+1. **Redigér ikke `ejerforeningen-omraadekort.geojson` manuelt**, da filen overskrives ved næste kørsel af genereringsscriptet.
+2. **Tilføj eller ret faste punkter** i `assets/data/ejerforeningen-omraadekort-manual.geojson`.
+3. **Kør opdateringsscriptet lokalt** (kræver internetadgang til Overpass API):
    ```bash
-   python scripts/update-geojson.py
+   python3 scripts/update-geojson.py
    ```
-   *Bemærk: Kørslen kræver internetadgang for at hente data fra OpenStreetMap.*
-
-3. **Automatisk månedlig opdatering:**
-   Workflowet `.github/workflows/update-geojson.yml` kører den første dag i hver måned og kan også startes manuelt fra GitHub Actions fanebladet. Workflowet committer automatisk den opdaterede `ejerforeningen-omraadekort.geojson`.
-
-4. **Verificering:**
-   Åbn forsiden i browseren og kontroller, at kortet indlæser alle markører korrekt, at popups viser rigtig information, og at filterknapperne fungerer.
+   Scriptet fletter manuelle og automatiske punkter, anvender sortlisten (`EXCLUDED_NAMES`) og fjerner dubletter tæt på manuelle punkter (`DEDUP_METERS`: `grocery: 65m`, `school: 60m`, `train: 180m`).
+4. **Automatisk månedlig opdatering:** GitHub Actions-workflowet `.github/workflows/update-geojson.yml` kører den 1. i hver måned kl. 06:15 UTC (samt manuelt via `workflow_dispatch`).
 
 ---
 
-[Tilbage til repositoryoversigten](../../README.md)
+[Tilbage til assets-oversigten](../README.md) · [Tilbage til repositoryoversigten](../../README.md)

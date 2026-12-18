@@ -1,14 +1,14 @@
-# GitHub Actions Scripts - Automatiseret filsynkronisering
+# GitHub Actions Scripts (`/.github/scripts/`)
 
-Denne mappe bruges til hjælpescripts, der afvikles af foreningens GitHub Actions-workflows under `.github/workflows/`.
+Denne mappe er reserveret til hjælpescripts, som køres direkte af foreningens GitHub Actions-workflows under `/.github/workflows/`.
 
 ---
 
-## Arkiveret synkroniseringsscript
+## Status og arkiverede scripts
 
-Tidligere lå `sync-onedrive-to-github.mjs` her for at hente `Nyhedsbrev.docx` fra Microsoft OneDrive via `sync-onedrive-to-github.yml`.
-
-Da ejerforeningen nu benytter en ekstern service til nyheder, er scriptet og det tilhørende workflow arkiveret i [`.github/archive/nyheder/`](../archive/nyheder/README.md), så de ikke længere kører automatisk, men hurtigt kan gendannes ved behov.
+- Mappen indeholder pt. ingen aktive produktionsscripts ud over denne dokumentation.
+- **Arkiveret script:** Det tidligere script `sync-onedrive-to-github.mjs` (som hentede `Nyhedsbrev.docx` fra Microsoft OneDrive via Playwright til automatisk publicering på `/nyhed/`) er sammen med sit workflow flyttet til [`.github/archive/nyheder/`](../archive/nyheder/README.md), fordi ejerforeningen er overgået til en ekstern nyhedsservice.
+- Scripts til vedligeholdelse af kortdata, PDF-opslag og chatbot ligger i rodens [`/scripts/`](../../scripts/README.md)-mappe, mens Playwright-kildekoden til affaldsbestilling ligger i [`/.github/nemaffald/src/`](../nemaffald/src/README.md).
 
 ---
 

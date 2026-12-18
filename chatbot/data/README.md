@@ -1,77 +1,52 @@
-# Chatbot Data - Vidensbase og træningsresultater
+# Chatbot Data - Vidensbase og træningsresultater (`/chatbot/data/`)
 
-Denne mappe indeholder den kompilerede vidensdatabase samt resultater fra den automatiske spørgsmålstræning for chatbotten i **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
+Denne mappe indeholder de automatisk genererede JSON-datasæt, som browser-chatbotten og træningspipelinen arbejder imod i **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
 
-Filerne i denne mappe genereres automatisk af scripts og GitHub Actions-workflows og publiceres direkte som en del af det statiske websted på GitHub Pages.
+Filerne i mappen må **ikke** redigeres manuelt, da de genopbygges og valideres automatisk af scripts og GitHub Actions.
 
 ---
 
 ## Filer i mappen
 
-| Fil | Type | Funktion og indhold |
+| Fil | Rolle og indhold | Opdateres af |
 |---|---|---|
-| `knowledge.json` | JSON (Genereret database) | **Chatbottens primære vidensbase.** Indeholder indekserede tekstafsnit fra foreningens godkendte websider og husorden. Hvert afsnit har et unikt ID, titel, URL, sidetal (for PDF-kilder), sektionsnummer og forbehandlet tekst til søgning. |
-| `learning-results.json` | JSON (Evalueringsrapport) | **Resultat af automatisk træning.** Gemmer status over seneste testkørsel fra `train-chatbot.yml`, herunder liste over godkendte spørgsmål og afviste spørgsmål med begrundelse (fx for langt svar eller usikker kildematching). |
+| `knowledge.json` | **Kompileret vidensbase.** Indeholder samtlige udtrukne og segmenterede afsnit fra HTML-sider, `Husorden.pdf` (nummererede punkter med sidetal) og `Vedtægter.pdf` (§§ 1–33 med sidetal). | `scripts/chatbot/build-knowledge.py` |
+| `learning-results.json` | **Trænings- og evalueringsrapport.** Indeholder `schema_version`, tidsstempel (`tested_at`), antal genererede/godkendte/afviste spørgsmål, listen `attempted_questions` (alle tidligere afprøvede spørgsmål for at undgå dubletter) samt begrundelser for afviste forslag. | `scripts/chatbot/train-generated-questions.js` |
 
 ---
 
-## Struktur af `knowledge.json`
+## Datastruktur i `knowledge.json`
 
-Vidensbasen er struktureret således, at den browserbaserede søgemaskine i `assets/js/chatbot.js` lynhurtigt kan foretage vægtet scoring (BM25/TF-IDF) uden serverkald:
+Hvert afsnit i `documents`-listen indeholder typisk:
+- `id`: Entydigt kilde-ID (fx husordenspunkt, vedtægtsparagraf eller sideafsnit)
+- `title`: Overskrift vist som svar- og kildetitel i chatbotten
+- `category`: Overordnet kategori (fx `husorden`, `vedtaegter`, `parkering`, `affald`, `kaelderrum`, `noeglebrikker`, `vedligeholdelse`, `udlejning`, `generalforsamling`, `kontakt`)
+- `url`: Direkte relativ URL med anker eller PDF-sidetal (fx `/Husorden.pdf#page=2`)
+- `section_number` / `page`: Paragraf-, punkt- eller sidenummer
+- `text`: Ren udtrukket kildetekst
+- `keywords`: Domænespecifikke søgeord (kombineret af regelbaseret berigelse og valgfri Gemini-tagging)
 
-```json
-{
-  "version": "1.0",
-  "generated_at": "2026-11-22T06:15:00Z",
-  "documents": [
-    {
-      "id": "husorden-pkt-4",
-      "title": "Husorden - Husdyr",
-      "category": "husorden",
-      "url": "husorden-vedtaegter/Husorden.pdf#page=2",
-      "section_number": "4",
-      "text": "Det er tilladt at holde én hund eller én indekat pr. lejlighed...",
-      "keywords": ["hund", "kat", "husdyr", "kæledyr"]
-    }
-  ]
-}
+---
+
+## Regenerering, validering og test
+
+Kør altid alle tre trin fra repositoryets rod efter kildeændringer:
+```bash
+# 1. Genopbyg vidensbasen fra kilderne i knowledge-config.json
+python3 scripts/chatbot/build-knowledge.py
+
+# 2. Validér JSON-skema, unikke ID'er, URL'er og centrale emner
+python3 scripts/chatbot/validate-knowledge.py
+
+# 3. Kør regressionstest direkte mod frontend-søgemotoren i assets/js/chatbot.js
+node scripts/chatbot/test-chatbot.js
 ```
-
----
-
-## Bygge- og valideringspipeline
-
-Vidensbasen må **aldrig** redigeres manuelt. Den opdateres altid gennem følgende stringente pipeline:
-
-1. **Tekstudtrækning (`build-knowledge.py`):**
-   - Læser kilderne specificeret i `chatbot/config/knowledge-config.json`.
-   - Parser HTML og PDF (`Husorden.pdf`, `Vedtægter.pdf` §§ 1–33), beriger med domænespecifikke søgeord (samt valgfri Gemini-tagging i Actions) og danner `chatbot/data/knowledge.json`.
-   - Kommando:
-     ```bash
-     python scripts/chatbot/build-knowledge.py
-     ```
-
-2. **Skemavalidering (`validate-knowledge.py`):**
-   - Kontrollerer, at alle afsnit har gyldige URL-referencer, at ingen ID'er er dublerede, og at teksterne opfylder kvalitetskriterierne.
-   - Kommando:
-     ```bash
-     python scripts/chatbot/validate-knowledge.py
-     ```
-
-3. **Regressionstest (`test-chatbot.js`):**
-   - Kører et omfattende sæt af faste beboerspørgsmål (fx om nattero, storskrald, parkering og husdyr) mod søgemotoren for at verificere, at svarpræcisionen er bevaret.
-   - Kommando:
-     ```bash
-     node scripts/chatbot/test-chatbot.js
-     ```
 
 ---
 
 ## Sikkerhed og integritet
 
-- Vidensbasen er 100% statisk og offentlig. Der må aldrig forekomme fortrolige oplysninger, personnumre eller bestyrelsesinterne notater i kildedokumenterne.
-- Chatbotten opfinder aldrig fakta. Hvis en besøgende stiller et spørgsmål, som ikke kan besvares med høj statistisk sikkerhed ud fra `knowledge.json`, vil chatbotten altid svare ærligt, at informationen ikke findes i det officielle materiale, og henvise til bestyrelsen eller administrator.
-
----
+- Alle datafiler i denne mappe er statiske og offentligt tilgængelige via GitHub Pages (men mappen udelukkes fra søgemaskineindeksering via `Disallow: /chatbot/` i `robots.txt`).
+- Indeholder aldrig brugerdata, personnumre eller bestyrelsens interne adgangsnøgler.
 
 [Tilbage til chatbot-oversigten](../README.md) · [Tilbage til repositoryoversigten](../../README.md)

@@ -1,81 +1,59 @@
-# Chatbot - vidensbaseret informationsassistent
+# Chatbot - Vidensbaseret informationsassistent (`/chatbot/`)
 
-Chatbotten kombinerer en hurtig kildebaseret søgemotor med valgfri server-side Gemini-integration (`/api/chatbot/query`) og fuld lokal browser-fallback på statisk hosting (GitHub Pages). To GitHub Actions-workflows opbygger henholdsvis vidensdatabasen (med struktureret paragraf-parsing og semantisk berigelse) og træner nye hverdags- og scenariespørgsmål.
+Hjemmesidens indbyggede informationsassistent hjælper beboere, ejere og besøgende med hurtigt at finde korrekte svar på praktiske spørgsmål ud fra hjemmesidens godkendte sider, **Husorden** og **Vedtægter** – 100 % lokalt i browseren uden eksterne AI-kald under normal brug.
 
-## Struktur
-- `config/config.json`: central til/fra-indstilling for chatbotten på hjemmesiden.
-- `config/knowledge-config.json`: styring af hvilke kilder der må indgå.
-- `config/response-rules.json`: automatisk godkendte spørgsmål, der peger på kildeafsnit.
-- `data/`: genereret vidensdatabase.
-- `../assets/js/chatbot.js` og `../assets/css/chatbot.css`: brugergrænseflade og styling.
-- `../scripts/chatbot/`: generator og validering.
-- `../.github/workflows/update-chatbot-knowledge.yml`: bygger og validerer vidensdatabasen.
-- `../.github/workflows/train-chatbot.yml`: foreslår og tester spørgsmål.
+---
 
-Læs denne README og undermappernes README før ændringer. Chatbotten må gengive kilder, men må ikke selv fortolke, ændre eller opfinde foreningens regler. Ved uklare eller modstridende kilder skal den tydeligt gøre opmærksom på usikkerheden og henvise til bestyrelsen.
+## Arkitektur og mappestruktur
 
+| Fil / Mappe | Rolle |
+|---|---|
+| [`config/`](config/README.md) | Konfiguration: global aktivering (`config.json`), tilladte kilder (`knowledge-config.json`) og verificerede hurtigsvar (`response-rules.json`). |
+| [`data/`](data/README.md) | Genererede datafiler: den indekserede vidensbase (`knowledge.json`) samt træningsrapport (`learning-results.json`). |
+| `../assets/js/chatbot.js` | Browsergrænseflade, dansk synonym-/emnegenkendelse, søgemotor og prædefinerede chatsvar (`PREDEFINED_ANSWERS` og `TOPICS`). |
+| `../assets/css/chatbot.css` | Flydende `"Spørg os"`-knap, chatpanel (`.acb-panel`), emnegenveje og kildevisninger. |
+| `../assets/js/load-sidebar.js` | Kontrollerer om chatbotten er aktiveret og indlæser `chatbot.js` på alle offentlige sider. |
+| [`../scripts/chatbot/`](../scripts/chatbot/README.md) | Python- og Node.js-pipeline til opbygning, skemavalidering, regressionstest og daglig spørgsmålstræning. |
+| `../.github/workflows/update-chatbot-knowledge.yml` | Bygger og verificerer `knowledge.json` automatisk ved ændring af kildedokumenter samt hver søndag. |
+| `../.github/workflows/train-chatbot.yml` | Genererer og tester nye danske hverdagsspørgsmål dagligt kl. 06:15 UTC. |
+
+---
 
 ## Slå chatbotten til eller fra
 
-Chatbottens synlige "Spørg os"-knap styres af `config/config.json`:
-
+Chatbotten styres via en simpel JSON-konfiguration:
 ```json
 {
   "enabled": true
 }
 ```
+- **I produktion (GitHub Pages):** `load-sidebar.js` henter først `chatbot/config.json` fra data-repositoryet `Vigerslev-Skyttegard/bestyrelsen`. Bestyrelsen kan skifte mellem aktiveret og deaktiveret direkte under fanen **Chatbot** på `/bestyrelsen/`.
+- **Lokalt (`localhost`, `127.0.0.1`, `*.run.app`):** `load-sidebar.js` læser i stedet den lokale `chatbot/config/config.json`.
+- **Sikker fallback:** Hvis konfigurationsfilen midlertidigt ikke kan hentes pga. netværksfejl, indlæses chatbotten som standard aktiv.
 
-- `true`: Chatbotten indlæses, og "Spørg os" vises på hjemmesidens sider.
-- `false`: Chatbotten indlæses ikke, og knappen vises ikke.
+---
 
-Bestyrelsen kan også slå chatbotten til eller fra direkte med radioknapperne under **Chatbot - aktivering** på administrationssiden `/bestyrelsen/` (gemmes i `Vigerslev-Skyttegard/bestyrelsen/chatbot/config.json` i produktion og i `config/config.json` lokalt). Hvis filen midlertidigt ikke kan hentes, indlæses chatbotten som standard aktiv, så en netværksfejl ikke utilsigtet skjuler funktionen.
+## Sådan besvares beboerspørgsmål
 
-## Sådan finder chatbotten svar
+1. **Prædefinerede hilsner & generelle svar:** Spørgsmål om selve chatbotten besvares via `PREDEFINED_ANSWERS` i `assets/js/chatbot.js`.
+2. **Godkendte svarregler (`response-rules.json`):** Præcist testede formuleringer matcher direkte mod et verificeret `document_id` i `knowledge.json`.
+3. **Kildebaseret søgning i `knowledge.json`:**
+   - Vidensbasen indeholder opdelte afsnit fra HTML-sider samt hvert nummereret punkt i `Husorden.pdf` og hver paragraf (§§ 1–33) i `Vedtægter.pdf` med sidetal og URL-anker.
+   - Danske synonymer og emnegenkendelse hjælper søgningen på tværs af alle emner (et valgt emne i startmenuen viser blot forslag og begrænser aldrig efterfølgende søgning).
+   - **Streng regel mod opdigtede svar:** Chatbotten må kun gengive og linke til faktiske kilder. Hvis intet afsnit opnår tilstrækkelig relevans, oplyses brugeren ærligt herom og henvises til bestyrelsen.
 
-- Vidensdatabasen bygges fra kilderne i `config/knowledge-config.json`.
-- Husordenens nummererede punkter gemmes hver for sig med punktnummer og PDF-side, så svar kan linke til det relevante sted i dokumentet.
-- Frontenden bruger danske synonymer og emnegenkendelse til at finde relevante afsnit. Kendte emner som husdyr, fodring, støj/nattero og parkering prioriterer det relevante kildeafsnit.
-- Ved første åbning vises emner og forslag til typiske spørgsmål. Forslagene er genveje; et valgt emne begrænser ikke den efterfølgende søgning.
-- De generelle spørgsmål om chatbotten har korte, prædefinerede svar i `PREDEFINED_ANSWERS` i `assets/js/chatbot.js`. Spørgsmål om foreningens forhold bruger fortsat den almindelige kildebaserede søgning.
-- Emnenavne og forslag vedligeholdes i `TOPICS` i `assets/js/chatbot.js`. Tilføj kun spørgsmål, som kan besvares ud fra de inkluderede kilder.
-- Chatbotten viser et kort, kildebaseret svar og den mest relevante kilde. PDF-links åbner på den registrerede side.
-- Synonymer og emnegenkendelse er kun søgehjælp. De giver ikke chatbotten ret til at udlede nye regler. Selve ordlyden kommer fra kilden.
-- Hvis der ikke findes et tilstrækkeligt relevant afsnit, svarer chatbotten, at den ikke kan finde et sikkert svar, og henviser til bestyrelsen.
-- Regressionstest af de vigtigste spørgsmål kan køres fra repository-roden med `node scripts/chatbot/test-chatbot.js`.
+---
 
-## Vigtigt ved ændringer
+## Automatisk opbygning og spørgsmålstræning
 
-Når husordenen eller andre kilder ændres, skal vidensdatabasen bygges igen via workflowet. Kontroller altid, at hvert svar linker til det rigtige dokument og punkt. Chatbotten må aldrig ændre de officielle dokumenter eller selv godkende foreslåede regelændringer.
+- **Byggeworkflow (`update-chatbot-knowledge.yml`):** Udløses ved push til godkendte kilder på `main`, hver søndag kl. 05:20 UTC og manuelt. Bruger `pypdf`, `python-docx`, `poppler-utils` og dansk Tesseract OCR samt valgfri Gemini-berigelse af søgeord (`GEMINI_API_KEY`).
+- **Træningsworkflow (`train-chatbot.yml`):** Kører dagligt kl. 06:15 UTC (`workflow_dispatch` tillader styring af `question_batch_size`). Bruger `gemini-4-hydrogen` (med fallback til `gemini-3.1-flash-lite` og lokal Python-generator) til at foreslå spørgsmål, som kun optages i `response-rules.json`, hvis `train-generated-questions.js` bekræfter korrekt kildematch og svarlængde ≤ 120 ord.
+- **Lokal regressionstest:**
+  ```bash
+  python3 scripts/chatbot/validate-knowledge.py
+  node scripts/chatbot/test-chatbot.js
+  ```
 
-
-## Automatisk spørgsmålstræning
-
-Workflowet `.github/workflows/train-chatbot.yml` genererer dagligt nye naturlige danske hverdags- og scenariespørgsmål ud fra `data/knowledge.json`. Det kan også startes manuelt under **Actions → Træn chatbot med nye spørgsmål → Run workflow**. Workflowet bruger `gemini-4-hydrogen` (med automatisk fallback til `gemini-3.1-flash-lite`) og falder tilbage til en lokal Python-generator, hvis Gemini ikke kan bruges. Opbygningen af viden i `.github/workflows/update-chatbot-knowledge.yml` kan ligeledes berige nye afsnit med hverdags-søgeord via Gemini og kører automatisk både `validate-knowledge.py` og `test-chatbot.js`.
-
-### Gemini-opsætning
-
-1. Opret en API-nøgle i [Google AI Studio](https://aistudio.google.com/apikey).
-2. Tilføj den i repositoryets **Settings → Secrets and variables → Actions** med navnet `GEMINI_API_KEY`.
-3. Kør workflowet manuelt første gang.
-
-Gemini Developer API har kvoter og hastighedsbegrænsninger, som Google kan ændre. Der er ingen garanti for ubegrænset eller gratis adgang.
-
-API-nøglen bruges kun af GitHub Actions og må aldrig placeres i JavaScript, HTML eller `config.json`.
-
-### Hvis Gemini ikke er tilgængelig
-
-Hvis `GEMINI_API_KEY` mangler, eller Gemini returnerer en fejl/kvotegrænse, falder scriptet automatisk tilbage til en lokal Python-generator uden API-kald. Den lokale generator laver spørgsmålsvarianter ud fra eksisterende kildeoverskrifter. Disse spørgsmål skal stadig bestå den samme JavaScript-test, før de godkendes.
-
-### Sådan bliver spørgsmål godkendt
-
-- Gemini må kun generere spørgsmål ud fra de eksisterende kildeafsnit og skal angive det præcise `document_id`.
-- `train-generated-questions.js` tester hvert spørgsmål mod chatbotens faktiske søge- og svarfunktion.
-- Spørgsmålet godkendes kun, hvis søgemotoren finder det angivne kildeafsnit (eller samme kategori/sektion) som bedste resultat, kilden har indhold og URL, og svaret er højst 120 ord.
-- Godkendte spørgsmål gemmes i `config/response-rules.json`. Reglen peger kun på et eksisterende kildeafsnit; den indeholder ikke nye foreningsregler eller selvstændige fakta.
-- Chatbotten indlæser reglerne og bruger dem til at finde det rigtige kildeafsnit ved præcis samme spørgsmål.
-- Afviste spørgsmål gemmes i `data/learning-results.json`.
-- Nye spørgsmål bliver ikke automatisk til officielle svar. Det er stadig `knowledge.json` og hjemmesidens kilder, der bestemmer indholdet.
-
-Workflowet kører dagligt kl. 06:15 UTC og kan startes manuelt. Det ændrer aldrig husorden, vedtægter eller andre officielle kilder.
+---
 
 [Tilbage til repositoryoversigten](../README.md)
