@@ -2008,6 +2008,186 @@
       "answer_word_count": 53,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-18T12:35:05.894Z"
+    },
+    {
+      "question": "Hvordan kommer jeg på venteliste til en parkeringsplads, og hvem ringer jeg til, hvis der holder en fremmed bil på min plads?",
+      "document_id": "deeb133f1cca3cb4",
+      "source_file": "parkering/index.html",
+      "source_url": "/parkering/",
+      "answer_word_count": 20,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-19T11:56:34.172Z"
+    },
+    {
+      "question": "Jeg har lige købt bil og vil gerne skrives op til en fast parkeringsplads i foreningen, hvordan gør jeg?",
+      "document_id": "deeb133f1cca3cb4",
+      "source_file": "parkering/index.html",
+      "source_url": "/parkering/",
+      "answer_word_count": 19,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-19T11:56:34.172Z"
+    },
+    {
+      "question": "Der holder en fremmed bil på min parkeringsplads lige nu, hvilke oplysninger skal jeg give videre til DinParkering?",
+      "document_id": "37045bd9fac779f9",
+      "source_file": "parkering/index.html",
+      "source_url": "/parkering/",
+      "answer_word_count": 20,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-19T11:56:34.172Z"
+    },
+    {
+      "question": "Hvordan opkræves lejen, hvis jeg lejer en parkeringsplads til min motorcykel?",
+      "document_id": "a7bb465f5558b915",
+      "source_file": "parkering/index.html",
+      "source_url": "/parkering/",
+      "answer_word_count": 25,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-19T11:56:34.172Z"
+    },
+    {
+      "question": "Hvis jeg lejer et ekstra kælderrum af foreningen, reguleres prisen så hvert år, og hvem dækker mine ting i rummet forsikringsmæssigt?",
+      "document_id": "1d87d55f2a6946f7",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 53,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-19T11:56:34.172Z"
+    },
+    {
+      "question": "Jeg har spørgsmål til opkrævningen af fællesudgifter efter et ejerskifte, skal jeg tage fat i bestyrelsen eller DEAS?",
+      "document_id": "dc1eece8029a3829",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 37,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-19T11:56:34.172Z"
+    },
+    {
+      "question": "Hvor kan jeg logge ind som beboer for at se opkrævninger og foreningens dokumenter hos DEAS?",
+      "document_id": "dc1eece8029a3829",
+      "source_file": "kontakt/index.html",
+      "source_url": "/kontakt/",
+      "answer_word_count": 37,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-19T11:56:34.172Z"
+    },
+    {
+      "question": "Jeg har klippet grene ned i januar måned, kan jeg bestille tømning af haveaffald nu, eller skal jeg køre det på genbrugspladsen?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 33,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-19T11:56:34.172Z"
+    },
+    {
+      "question": "Hvor finder jeg miljøskabet til gamle batterier og malingrester, og hvad sker der, hvis nogen sætter affald uden for containerne?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-19T11:56:34.172Z"
+    },
+    {
+      "question": "Hvor tit kommer Hebsoe Rengøring normalt herud, og hvad tager de sig egentlig af på fællesarealerne?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-19T11:56:34.172Z"
+    },
+    {
+      "question": "Hvor langt tilbage kan man finde gamle generalforsamlingsreferater og årsregnskaber på hjemmesiden?",
+      "document_id": "c8d4296f8fc49b52",
+      "source_file": "generalforsamling/index.html",
+      "source_url": "/generalforsamling/",
+      "answer_word_count": 27,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-19T11:56:34.172Z"
+    },
+    {
+      "question": "Hvad kan konsekvensen være, hvis en ejer udlejer sin lejlighed via Airbnb mere end 30 dage om året eller glemmer at give bestyrelsen besked?",
+      "document_id": "766b8c07b4dcf66e",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-19T11:56:34.172Z"
+    },
+    {
+      "question": "Hvilke oplysninger skal med på udlejningsblanketten, inden min nye lejer flytter ind, og hvilken mail skal den sendes til?",
+      "document_id": "f4ec61bd31059a1d",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 74,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-19T11:56:34.172Z"
+    },
+    {
+      "question": "Jeg har nogle løse klinker i badeværelset og et trægulv i stuen der skal ordnes, hører det under mit eget ansvar som ejer?",
+      "document_id": "465ffeea80f6d77b",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 63,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-19T11:56:34.172Z"
+    },
+    {
+      "question": "Et vandrør er pludselig sprunget i lejligheden og vandet løber ud over gulvet, hvad skal jeg gøre lige nu?",
+      "document_id": "9703ea0c9cec90a6",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 53,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-19T11:56:34.172Z"
+    },
+    {
+      "question": "Jeg har fået en vandskade i mit badeværelse, fordi mit eget armatur var slidt og utæt, dækker ejendommens bygningsforsikring det?",
+      "document_id": "97716fde28e88baa",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 77,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-19T11:56:34.172Z"
+    },
+    {
+      "question": "Jeg har set uvedkommende i kælderen fordi kælderdøren ned mod opgangen ikke var smækket, skal de døre altid holdes låst?",
+      "document_id": "b62bed061a40ddc5",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 9,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-19T11:56:34.172Z"
+    },
+    {
+      "question": "Hvorfor er det forbudt at stille en barnevogn eller cykel ude i trappeopgangen foran sin egen dør?",
+      "document_id": "692314bd890445e2",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 46,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-19T11:56:34.172Z"
+    },
+    {
+      "question": "Jeg spiller klaver herhjemme i lejligheden, hvad siger husordenen om at bruge musikinstrumenter og skrue ned om aftenen?",
+      "document_id": "f857c24a7e2fd061",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 36,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-19T11:56:34.172Z"
+    },
+    {
+      "question": "Hvad sker der, hvis en vedtægtsændring får 2/3 flertal blandt os der er mødt op, men der ikke er mødt nok ejere op i alt?",
+      "document_id": "d73a8018114eeb4b",
+      "source_file": "Vedtægter.pdf",
+      "source_url": "/Vedtægter.pdf",
+      "answer_word_count": 68,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-19T11:56:34.172Z"
     }
   ]
 }
