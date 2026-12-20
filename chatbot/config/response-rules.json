@@ -1783,6 +1783,96 @@
       "answer_word_count": 68,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-19T11:56:34.172Z"
+    },
+    {
+      "question": "Er det tilladt at opsætte udvendige antenner?",
+      "document_id": "04f17b59d499bf79",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 22,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-20T10:46:52.454Z"
+    },
+    {
+      "question": "Hvordan forholder jeg mig til naboer, der spiller høj musik med meget bas om aftenen?",
+      "document_id": "f857c24a7e2fd061",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 36,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-20T10:46:52.454Z"
+    },
+    {
+      "question": "Hvem skal jeg kontakte, hvis der er en vandskade, der stammer fra faldstammen?",
+      "document_id": "97716fde28e88baa",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 77,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-20T10:46:52.454Z"
+    },
+    {
+      "question": "Hvornår afholdes den ordinære generalforsamling?",
+      "document_id": "c58e12f17809ab11",
+      "source_file": "generalforsamling/index.html",
+      "source_url": "/generalforsamling/",
+      "answer_word_count": 27,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-20T10:46:52.454Z"
+    },
+    {
+      "question": "Hvor mange fuldmagter kan jeg tage med til generalforsamlingen?",
+      "document_id": "c58e12f17809ab11",
+      "source_file": "generalforsamling/index.html",
+      "source_url": "/generalforsamling/",
+      "answer_word_count": 27,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-20T10:46:52.454Z"
+    },
+    {
+      "question": "Hvordan får jeg en ny nøglebrik til opgangen?",
+      "document_id": "564eb2bb69dae7ff",
+      "source_file": "noegler/index.html",
+      "source_url": "/noegler/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-20T10:46:52.454Z"
+    },
+    {
+      "question": "Hvem står for at vedligeholde vinduerne udvendigt?",
+      "document_id": "71ad739af2aff0a0",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 56,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-20T10:46:52.454Z"
+    },
+    {
+      "question": "Hvem har ansvaret for at vedligeholde vandhaner og blandingsbatterier i min lejlighed?",
+      "document_id": "37d6b6eed5d52dbe",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 50,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-20T10:46:52.454Z"
+    },
+    {
+      "question": "Er det tilladt at opbevare cykler i trappeopgangen?",
+      "document_id": "692314bd890445e2",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 46,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-20T10:46:52.454Z"
+    },
+    {
+      "question": "Må anvendelse: Kælderrum anvendes til erhvervsaktiviteter (jf?",
+      "document_id": "c55b63973138575b",
+      "source_file": "kaelderrum/index.html",
+      "source_url": "/kaelderrum/",
+      "answer_word_count": 59,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-20T10:46:52.454Z"
     }
   ]
 }
