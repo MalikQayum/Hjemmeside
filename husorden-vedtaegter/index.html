@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="/assets/css/main.css" />
 
     <link rel="stylesheet" href="/assets/css/pdf-viewer.css" />
+    <link rel="stylesheet" href="/assets/css/docx-viewer.css?v=20261220-docx-3" />
   </head>
 
   <body class="is-preload">
@@ -56,10 +57,6 @@
                   <p>Ejerforeningens gældende husorden.</p>
                 </header>
 
-                <p class="box" style="margin-bottom: 1.5em; border-left: 4px solid #f56a6a;">
-                  <strong>Bemærk om husdyr:</strong> I den ældre <em>Husorden</em> står et generelt forbud mod husdyr (punkt 6). I foreningens gældende <em>Vedtægter</em> (2026) § 32, stk. 2–3 fremgår det, at husdyr kræver bestyrelsens skriftlige samtykke – dog må ejere, der erhverver deres ejerlejlighed den <strong>1. august 2026 eller senere</strong>, ikke holde eller anskaffe sig husdyr.
-                </p>
-
                 <div
                   id="husorden-pdf"
                   class="pdf-container"
@@ -79,11 +76,11 @@
                 </header>
 
                 <div
-                  id="vedtaegter-pdf"
-                  class="pdf-container"
+                  id="vedtaegter-docx"
+                  class="docx-container"
                   aria-live="polite"
                 >
-                  <p class="pdf-loading">Indlæser vedtægter...</p>
+                  <p class="docx-loading">Indlæser vedtægter...</p>
                 </div>
               </section>
             </div>
@@ -104,7 +101,12 @@
     <!-- PDF.js -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
-    <script src="/assets/js/pdf-viewer.js"></script>
+    <script src="/assets/js/pdf-viewer.js?v=20261220-docx-1"></script>
+
+    <!-- DOCX viewer dependencies: JSZip must load before docx-preview -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://unpkg.com/docx-preview@0.3.6/dist/docx-preview.js"></script>
+    <script src="/assets/js/docx-viewer.js?v=20261220-docx-3"></script>
 
   </body>
 </html>

@@ -166,5 +166,4 @@ async function renderPDF(file, containerId) {
 
 document.addEventListener("DOMContentLoaded", () => {
   renderPDF("/Husorden.pdf", "husorden-pdf");
-  renderPDF("/Vedtægter.pdf", "vedtaegter-pdf");
 });

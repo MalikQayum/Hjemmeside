@@ -16,7 +16,7 @@ on:
       - "udlejning/**"
       - "vedligeholdelse/**"
       - "Husorden.pdf"
-      - "Vedtægter.pdf"
+      - "Vedtægter.docx"
       - "chatbot/config/**"
       - "scripts/chatbot/**"
       - ".github/workflows/update-chatbot-knowledge.yml"

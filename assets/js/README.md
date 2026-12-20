@@ -1,6 +1,6 @@
 # JavaScript - Browserfunktioner og scripts (`/assets/js/`)
 
-Denne mappe indeholder alle 19 klientside-JavaScript-filer, som driver interaktion, formularer, live-datahentning fra `Vigerslev-Skyttegard/bestyrelsen`, kort, PDF-visning, chatbot og bestyrelsespanel på **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
+Denne mappe indeholder alle 20 klientside-JavaScript-filer, som driver interaktion, formularer, live-datahentning fra `Vigerslev-Skyttegard/bestyrelsen`, kort, PDF- og DOCX-visning, chatbot og bestyrelsespanel på **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
 
 Samtlige scripts afvikles direkte i brugerens browser uden eksterne build-trinskrav.
 
@@ -44,11 +44,13 @@ Samtlige scripts afvikles direkte i brugerens browser uden eksterne build-trinsk
 - **`kaelderrumsliste.js`:**
   - Driver 3-trins indberetningsformularen på `/kaelderrumsliste/` med de 69 lejlighedsadresser, de 69 depotrumnumre (`4–89`), live forhåndsvisning (`kælderrum [nr] - [adresse]`), bekræftelsesafkrydsning og `mailto:`-afsendelse til bestyrelsen.
 
-### 4. Kort, PDF, chatbot og bestyrelsespanel
+### 4. Kort, PDF, DOCX, chatbot og bestyrelsespanel
 - **`home-map.js`:**
   - Initialiserer det cirkulære Leaflet-områdekort (`#home-area-map`) på forsiden over `assets/data/ejerforeningen-omraadekort.geojson` med 1,5 km radius og lagfiltre (`grocery`, `school`, `bus`, `train`, `parkingFree`, `parkingPrivate`).
 - **`pdf-viewer.js`:**
-  - Indlæser `Husorden.pdf` og `Vedtægter.pdf` på `/husorden-vedtaegter/` via Mozilla PDF.js og tegner sider responsivt på `<canvas>`.
+  - Indlæser `Husorden.pdf` på `/husorden-vedtaegter/` via Mozilla PDF.js og tegner sider responsivt på `<canvas>`.
+- **`docx-viewer.js`:**
+  - Indlæser `Vedtægter.docx` på `/husorden-vedtaegter/` via `JSZip` + `docx-preview` med værktøjslinje og direkte download-link.
 - **`chatbot.js`:**
   - Klientside-chatbot med dansk synonym-, emne- og tekstsøgning mod `chatbot/data/knowledge.json` samt direkte match mod `chatbot/config/response-rules.json` og `PREDEFINED_ANSWERS`.
 - **`bestyrelsen.js`:**

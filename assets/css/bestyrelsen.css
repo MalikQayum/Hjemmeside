@@ -1042,4 +1042,222 @@
   }
 }
 
+/* NemAffald overview and manual ordering guide */
+.admin-nemaffald-section {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
 
+.admin-nemaffald-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1em;
+  margin-bottom: 1.25em;
+}
+
+.admin-nemaffald-heading h2 {
+  margin-bottom: 0.25em;
+}
+
+.admin-nemaffald-heading p {
+  margin-bottom: 0;
+}
+
+.admin-nemaffald-heading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em;
+  flex: 0 0 auto;
+}
+
+.admin-nemaffald-heading .button {
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+.admin-nemaffald-block {
+  margin-bottom: 1.75em;
+}
+
+.admin-nemaffald-block:last-child {
+  margin-bottom: 0;
+}
+
+.admin-nemaffald-block-title {
+  margin: 0 0 0.85em;
+  padding-bottom: 0.45em;
+  border-bottom: 1px solid rgba(210, 215, 217, 0.85);
+  color: #3d4449;
+  font-size: 1.08em;
+}
+
+.admin-nemaffald-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1.25em;
+}
+
+.admin-nemaffald-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+}
+
+.admin-nemaffald-card h4 {
+  margin: 0 0 0.85em;
+  color: #3d4449;
+  font-size: 1.02em;
+}
+
+.admin-nemaffald-season-box {
+  margin: 0 0 1.15em;
+  padding: 1em 1.2em;
+  border: 1px solid rgba(210, 215, 217, 0.9);
+  border-left: 5px solid #64748b;
+  border-radius: 0.375em;
+  background: #f8fafc;
+}
+
+.admin-nemaffald-season-box.is-open {
+  border-left-color: #237a46;
+  background: #f0fdf4;
+}
+
+.admin-nemaffald-season-box.is-paused {
+  border-left-color: #c68a17;
+  background: #fff9e9;
+}
+
+.admin-nemaffald-season-box strong {
+  display: block;
+  margin-bottom: 0.35em;
+  color: #3d4449;
+}
+
+.admin-nemaffald-season-box p {
+  margin: 0;
+  color: #475569;
+  font-size: 0.92em;
+  line-height: 1.55;
+}
+
+.admin-nemaffald-intro {
+  margin: -0.25em 0 1em;
+  line-height: 1.55;
+}
+
+.admin-nemaffald-steps {
+  margin: 0;
+  padding-left: 1.35em;
+  color: #3d4449;
+  font-size: 0.94em;
+  line-height: 1.6;
+}
+
+.admin-nemaffald-steps li {
+  margin-bottom: 0.55em;
+  padding-left: 0.2em;
+}
+
+.admin-nemaffald-steps li:last-child {
+  margin-bottom: 0;
+}
+
+.admin-nemaffald-facts {
+  margin: 0;
+  display: grid;
+  gap: 0.7em;
+}
+
+.admin-nemaffald-facts > div {
+  padding-bottom: 0.65em;
+  border-bottom: 1px solid rgba(160, 160, 160, 0.22);
+}
+
+.admin-nemaffald-facts > div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.admin-nemaffald-facts dt {
+  margin: 0 0 0.15em;
+  color: #7f888f;
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.admin-nemaffald-facts dd {
+  margin: 0;
+  color: #3d4449;
+  font-size: 0.94em;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.admin-nemaffald-inline-note {
+  margin-top: auto;
+  padding: 0.95em 1.15em;
+  border: 1px solid rgba(160, 160, 160, 0.25);
+  border-left: 5px solid #c68a17;
+  border-radius: 0.375em;
+  background: #fff9e9;
+}
+
+.admin-nemaffald-card .admin-nemaffald-facts + .admin-nemaffald-inline-note {
+  margin-top: auto;
+}
+
+.admin-nemaffald-inline-note strong {
+  display: block;
+  margin-bottom: 0.3em;
+  color: #3d4449;
+  font-size: 0.92em;
+}
+
+.admin-nemaffald-inline-note p {
+  margin: 0;
+  color: #475569;
+  font-size: 0.88em;
+  line-height: 1.55;
+}
+
+.admin-nemaffald-note {
+  margin: auto 0 0;
+  padding-top: 0.85em;
+  border-top: 1px solid rgba(160, 160, 160, 0.25);
+  color: #52616b;
+  font-size: 0.86em;
+  line-height: 1.55;
+}
+
+.admin-nemaffald-steps + .admin-nemaffald-note {
+  margin-top: 1em;
+}
+
+@media screen and (max-width: 980px) {
+  .admin-nemaffald-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 736px) {
+  .admin-nemaffald-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .admin-nemaffald-heading-actions {
+    flex-direction: column;
+  }
+  .admin-nemaffald-heading .button {
+    width: 100%;
+  }
+  .admin-nemaffald-season-box {
+    padding: 0.95em 1.05em;
+  }
+}

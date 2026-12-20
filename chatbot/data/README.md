@@ -10,7 +10,7 @@ Filerne i mappen må **ikke** redigeres manuelt, da de genopbygges og valideres 
 
 | Fil | Rolle og indhold | Opdateres af |
 |---|---|---|
-| `knowledge.json` | **Kompileret vidensbase.** Indeholder samtlige udtrukne og segmenterede afsnit fra HTML-sider, `Husorden.pdf` (nummererede punkter med sidetal) og `Vedtægter.pdf` (§§ 1–33 med sidetal). | `scripts/chatbot/build-knowledge.py` |
+| `knowledge.json` | **Kompileret vidensbase.** Indeholder samtlige udtrukne og segmenterede afsnit fra HTML-sider, `Husorden.pdf` (nummererede punkter med sidetal) og `Vedtægter.docx` (§§ 1–33). | `scripts/chatbot/build-knowledge.py` |
 | `learning-results.json` | **Trænings- og evalueringsrapport.** Indeholder `schema_version`, tidsstempel (`tested_at`), antal genererede/godkendte/afviste spørgsmål, listen `attempted_questions` (alle tidligere afprøvede spørgsmål for at undgå dubletter) samt begrundelser for afviste forslag. | `scripts/chatbot/train-generated-questions.js` |
 
 ---

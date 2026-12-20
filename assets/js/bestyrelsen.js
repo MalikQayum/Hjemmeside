@@ -260,19 +260,21 @@
   let savedChatbotEnabled = true;
   let chatbotUpdatedAt = null;
   let hasUnsavedChatbotChanges = false;
-  const TAB_IDS = ["parking", "price", "cellar", "depot", "chatbot"];
+  const TAB_IDS = ["parking", "price", "cellar", "depot", "chatbot", "nemaffald"];
   const TAB_BASE_LABELS = {
     parking: "Parkering",
     price: "Prisblad",
     cellar: "Kælderrum",
     depot: "Kælder/depotrum",
-    chatbot: "Chatbot"
+    chatbot: "Chatbot",
+    nemaffald: "NemAffald"
   };
   const TAB_HASH_ALIASES = {
     parkering: "parking",
     prisblad: "price",
     kaelderrum: "cellar",
-    depotrum: "depot"
+    depotrum: "depot",
+    haveaffald: "nemaffald"
   };
   let activeTab = "parking";
 
@@ -288,7 +290,8 @@
       price: hasUnsavedPriceChanges,
       cellar: hasUnsavedCellarChanges || hasUnsavedCellarWaitlistChanges,
       depot: hasUnsavedDepotChanges,
-      chatbot: hasUnsavedChatbotChanges
+      chatbot: hasUnsavedChatbotChanges,
+      nemaffald: false
     };
     adminTabButtons.forEach((button) => {
       const tabId = button.dataset.tab;
@@ -2496,6 +2499,64 @@
     logout();
   });
 
+  function renderNemAffaldStatus() {
+    const box = document.getElementById("nemaffald-season-box");
+    const title = document.getElementById("nemaffald-season-title");
+    const text = document.getElementById("nemaffald-season-text");
+    if (!box || !title || !text) return;
+
+    const seasonStartMonth = 3;
+    const seasonEndMonth = 11;
+    const reopenMonth = 2;
+    const reopenDay = 22;
+    const now = new Date();
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Europe/Copenhagen",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).formatToParts(now);
+    const v = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+    const year = Number(v.year);
+    const month = Number(v.month);
+    const day = Number(v.day);
+
+    const nextFriday = new Date(Date.UTC(year, month - 1, day));
+    const daysUntilFriday = (5 - nextFriday.getUTCDay() + 7) % 7;
+    nextFriday.setUTCDate(nextFriday.getUTCDate() + (daysUntilFriday === 0 ? 7 : daysUntilFriday));
+    const nextFridayMonth = nextFriday.getUTCMonth() + 1;
+
+    const isOpenReopenWindow = month === reopenMonth && day >= reopenDay;
+    const isClosed = !isOpenReopenWindow && (
+      month > seasonEndMonth ||
+      month < reopenMonth ||
+      (month === reopenMonth && day < reopenDay && nextFridayMonth < seasonStartMonth) ||
+      nextFridayMonth > seasonEndMonth ||
+      nextFridayMonth < seasonStartMonth
+    );
+
+    box.classList.remove("is-open", "is-paused");
+    if (isClosed) {
+      const reopenYear = month >= seasonEndMonth ? year + 1 : year;
+      const reopenLabel = `${reopenDay}/${reopenMonth}-${reopenYear}`;
+      box.classList.add("is-paused");
+      title.textContent = "Haveaffald-script: Sæsonpause aktiv (vinterpause)";
+      text.textContent = `Havesæsonen for etageejendomme løber fra marts til november, og det automatiske haveaffaldsscript holder vinterpause (forventet genåbning omkring ${reopenLabel}). Øvrige bestillinger på NemAffald kan stadig foretages manuelt via portalen.`;
+      return;
+    }
+
+    const nextFridayLabel = new Intl.DateTimeFormat("da-DK", {
+      timeZone: "UTC",
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    }).format(nextFriday);
+    box.classList.add("is-open");
+    title.textContent = "Haveaffald-script: Havesæsonen er åben";
+    text.textContent = `Det automatiske haveaffaldsscript kører fredag kl. 04:00 dansk tid (næste planlagte afhentningsmål: ${nextFridayLabel}). Ved manuel bestilling af haveaffald eller øvrige ydelser bør du altid tjekke aktive ordrer på NemAffald først.`;
+  }
+
   window.addEventListener("pagehide", () => { sessionToken = ""; });
   populateCellarWaitlistAddressOptions();
   cellarWaitlistRows = normalizeCellarWaitlistRows([]);
@@ -2504,6 +2565,7 @@
   updateCellarWaitlistField();
   renderCellarWaitlistRows();
   renderDepotRooms();
+  renderNemAffaldStatus();
   updateTabDirtyIndicators();
   setActiveTab(resolveInitialTab(), { updateHash: false });
 })();

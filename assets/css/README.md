@@ -1,6 +1,6 @@
 # CSS - Hjemmesidens stylesheets (`/assets/css/`)
 
-Denne mappe indeholder samtlige 11 færdige CSS-filer, som indlæses af browseren på **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
+Denne mappe indeholder samtlige 12 færdige CSS-filer, som indlæses af browseren på **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
 
 ---
 
@@ -31,13 +31,13 @@ Denne mappe indeholder samtlige 11 færdige CSS-filer, som indlæses af browsere
 - **`kaelderrumsliste.css`:**
   - Styling til den midlertidige 3-trins indberetningsside `/kaelderrumsliste/`: frist-/advarselsboksen (`.kaelderliste-notice`), nummererede trin (`.kaelderliste-step-num`), live e-mail-forhåndsvisning (`.kaelderliste-preview`) og bekræftelsesboks.
 - **`pdf-viewer.css`:**
-  - Styling af PDF.js-beholdere og responsive `<canvas class="pdf-page">`-sider på `/husorden-vedtaegter/`.
+  - Styling af PDF.js-beholder og responsive `<canvas class="pdf-page">`-sider for `Husorden.pdf` på `/husorden-vedtaegter/`.
+- **`docx-viewer.css`:**
+  - Styling af DOCX-beholder, værktøjslinje (inkl. *Download DOCX*-knap) og dokumentsider for `Vedtægter.docx` på `/husorden-vedtaegter/`.
 - **`chatbot.css`:**
   - Flydende `"Spørg os"`-knap nederst til højre, dialogpanel (`.acb-panel`), emnegenveje, beskedbobler, kildechips og fuld mobiltilpasning. *(Indlæses dynamisk af `chatbot.js`.)*
 - **`bestyrelsen.css`:**
-  - Styling for det interne administrationspanel `/bestyrelsen/`: login-kort, sikkerhedsnotits, faneoversigt (`.admin-tabs`), prisblads-editor inkl. indeksfelter, kælderrums-/depotrumstabeller (inkl. filterknapper), parkeringsoversigt og chatbot-aktivering.
-
-*(Bemærk: `docx-viewer.css` til den tidligere nyhedsløsning er arkiveret under `.github/archive/nyheder/assets/css/`.)*
+  - Styling for det interne administrationspanel `/bestyrelsen/`: login-kort, sikkerhedsnotits, faneoversigt (`.admin-tabs`), prisblads-editor inkl. indeksfelter, kælderrums-/depotrumstabeller (inkl. filterknapper), parkeringsoversigt, NemAffald-guide og chatbot-aktivering.
 
 ---
 

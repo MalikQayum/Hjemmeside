@@ -69,7 +69,7 @@ Hjemmesiden fungerer som den samlede digitale informationsportal, dokumentplatfo
 
 ### 7. Husorden og vedtægter (`/husorden-vedtaegter/`)
 - **Dokumentation:** [`husorden-vedtaegter/README.md`](husorden-vedtaegter/README.md)
-- **Indhold:** Direkte browserlæsning af `Husorden.pdf` og `Vedtægter.pdf` via Mozilla **PDF.js** (`assets/js/pdf-viewer.js` og `assets/css/pdf-viewer.css`) uden behov for download.
+- **Indhold:** Direkte browserlæsning af `Husorden.pdf` via Mozilla **PDF.js** (`assets/js/pdf-viewer.js` og `assets/css/pdf-viewer.css`) og `Vedtægter.docx` via `JSZip` + `docx-preview` (`assets/js/docx-viewer.js` og `assets/css/docx-viewer.css`) inkl. direkte download af DOCX.
 
 ### 8. Udlejning (`/udlejning/`)
 - **Dokumentation:** [`udlejning/README.md`](udlejning/README.md)
@@ -138,8 +138,8 @@ Områdekortet på forsiden viser ejerforeningens placering (`55.6617458, 12.4828
 
 Hjemmesiden har en indbygget, browserbaseret informationsassistent (`assets/js/chatbot.js` og `assets/css/chatbot.css`):
 - **Aktivering:** `chatbot/config/config.json` (`"enabled": true/false`) lokalt samt `chatbot/config.json` i `Vigerslev-Skyttegard/bestyrelsen` i produktion.
-- **Kildeallowlist:** `chatbot/config/knowledge-config.json` styrer præcis hvilke HTML-sider og PDF-filer (`Husorden.pdf`, `Vedtægter.pdf`) der indekseres.
-- **Vidensbase:** `chatbot/data/knowledge.json` (strukturerede afsnit med sidetal og forankrede URL'er).
+- **Kildeallowlist:** `chatbot/config/knowledge-config.json` styrer præcis hvilke HTML-sider og dokumentfiler (`Husorden.pdf`, `Vedtægter.docx`) der indekseres.
+- **Vidensbase:** `chatbot/data/knowledge.json` (strukturerede afsnit med URL'er og PDF-sidetal for `Husorden.pdf`).
 - **Trænede svarregler:** `chatbot/config/response-rules.json` (verificerede spørgsmålsformuleringer, der peger på godkendte kildeafsnit).
 - **Sikkerhedsprincip:** Chatbotten opfinder aldrig regler eller foretager live AI-API-kald fra besøgendes browsere; hele søgningen afvikles lokalt i browseren mod statiske JSON-filer. Læs mere i [`chatbot/README.md`](chatbot/README.md).
 
@@ -169,7 +169,7 @@ I dette repository ligger 4 aktive workflows under [`.github/workflows/`](.githu
 | `dokumenter/` | Officielle PDF- og Word-dokumenter (forening, generalforsamling, udlejning, velkomstbrev). | [`dokumenter/README.md`](dokumenter/README.md) |
 | `generalforsamling/` | Side for indkaldelser, referater, årsregnskaber, budget og live prisblad. | [`generalforsamling/README.md`](generalforsamling/README.md) |
 | `.github/` | GitHub Actions-workflows, arkiveret nyhedsløsning og NemAffald-automatisering. | [`.github/README.md`](.github/README.md) |
-| `husorden-vedtaegter/` | Side til browserbaseret PDF.js-læsning af `Husorden.pdf` og `Vedtægter.pdf`. | [`husorden-vedtaegter/README.md`](husorden-vedtaegter/README.md) |
+| `husorden-vedtaegter/` | Side til browserbaseret læsning af `Husorden.pdf` (PDF.js) og `Vedtægter.docx` (DOCX-viewer). | [`husorden-vedtaegter/README.md`](husorden-vedtaegter/README.md) |
 | `images/` | Grafiske billedaktiver (bl.a. oversigtskortet `Storskraldrum.png`). | [`images/README.md`](images/README.md) |
 | `kaelderrum/` | Side for leje af ekstra kælderrum med live lejeberegner og venteliste. | [`kaelderrum/README.md`](kaelderrum/README.md) |
 | `kaelderrumsliste/` | Midlertidig formularside til indberetning af depotrum samt tosproget QR-opslag. | [`kaelderrumsliste/README.md`](kaelderrumsliste/README.md) |
@@ -179,7 +179,7 @@ I dette repository ligger 4 aktive workflows under [`.github/workflows/`](.githu
 | `scripts/` | Python- og Node.js-scripts til GeoJSON, chatbot-pipeline og PDF-generering. | [`scripts/README.md`](scripts/README.md) |
 | `udlejning/` | Side med udlejningsregler, § 30 Airbnb-grænser og blanketter. | [`udlejning/README.md`](udlejning/README.md) |
 | `vedligeholdelse/` | Side om ansvarsfordeling (indvendig vs. udvendig), vandlukning og forsikring. | [`vedligeholdelse/README.md`](vedligeholdelse/README.md) |
-| `Husorden.pdf` & `Vedtægter.pdf` | Foreningens autoritative, gældende regelsæt i roden. | [`husorden-vedtaegter/README.md`](husorden-vedtaegter/README.md) |
+| `Husorden.pdf` & `Vedtægter.docx` | Foreningens autoritative, gældende regelsæt i roden. | [`husorden-vedtaegter/README.md`](husorden-vedtaegter/README.md) |
 | `sidebar.html` | Fælles sidemenu og sidefod indlæst dynamisk af `load-sidebar.js`. | — |
 | `404.html` / `robots.txt` / `sitemap.xml` / `CNAME` / `favicon.svg` | Fejlside, SEO-filer, domænekonfiguration og site-ikon. | — |
 

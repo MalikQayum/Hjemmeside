@@ -38,7 +38,7 @@ Chatbotten styres via en simpel JSON-konfiguration:
 1. **Prædefinerede hilsner & generelle svar:** Spørgsmål om selve chatbotten besvares via `PREDEFINED_ANSWERS` i `assets/js/chatbot.js`.
 2. **Godkendte svarregler (`response-rules.json`):** Præcist testede formuleringer matcher direkte mod et verificeret `document_id` i `knowledge.json`.
 3. **Kildebaseret søgning i `knowledge.json`:**
-   - Vidensbasen indeholder opdelte afsnit fra HTML-sider samt hvert nummereret punkt i `Husorden.pdf` og hver paragraf (§§ 1–33) i `Vedtægter.pdf` med sidetal og URL-anker.
+   - Vidensbasen indeholder opdelte afsnit fra HTML-sider samt hvert nummereret punkt i `Husorden.pdf` (med sidetal) og hver paragraf (§§ 1–33) i `Vedtægter.docx`.
    - Danske synonymer og emnegenkendelse hjælper søgningen på tværs af alle emner (et valgt emne i startmenuen viser blot forslag og begrænser aldrig efterfølgende søgning).
    - **Streng regel mod opdigtede svar:** Chatbotten må kun gengive og linke til faktiske kilder. Hvis intet afsnit opnår tilstrækkelig relevans, oplyses brugeren ærligt herom og henvises til bestyrelsen.
 

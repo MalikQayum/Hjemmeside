@@ -18,9 +18,9 @@ Portalen gør det muligt for bemyndigede bestyrelsesmedlemmer at opdatere foreni
 
 ---
 
-## De 5 administrationsfaner
+## De 6 administrationsfaner
 
-Brugergrænsefladen er opdelt i fem faner (`role="tablist"`):
+Brugergrænsefladen er opdelt i seks faner (`role="tablist"`):
 
 ### 1. Parkering (`#tab-panel-parking`)
 - Viser alle foreningens **69 faste lejlighedsadresser** (Vigerslevvej 144–148 og Skyttegårdvej 1–11).
@@ -53,11 +53,16 @@ Består af to sammenhængende moduler på samme fane:
 - **Datakilde i produktion:** `Vigerslev-Skyttegard/bestyrelsen/chatbot/config.json` (workflow: `update-chatbot-config.yml`).
 - **Lokal fallback:** Ved udvikling på `localhost`/`127.0.0.1` eller `*.run.app` kan panelet falde tilbage til lokal konfiguration (`/chatbot/config/config.json` / `/api/chatbot/config`).
 
+### 6. NemAffald (`#tab-panel-nemaffald`)
+- Generel trin-for-trin-guide til **manuel bestilling** på Københavns Kommunes portal (`https://nemaffaldsservice.kk.dk/`), hvor brugeren indtaster sin egen eller den relevante adresse, vælger ønsket affaldstype/ydelse (gælder ikke kun haveaffald) og angiver `bestyrelsen@skyttegaardvej.dk` som e-mailadresse, så bekræftelsen lander i bestyrelsens fælles postkasse.
+- Viser aktuel **havesæsonstatus** for det automatiske haveaffaldsscript (beregnet lokalt i dansk tid efter samme regel som `.github/workflows/nemaffald-weekly.yml`: marts–november, genåbner normalt ca. `22/2`).
+- Direkte link og kort vejledning til manuel kørsel af haveaffaldsscriptet via GitHub Actions (`Run workflow` med `test`/`production` og evt. `force_season`).
+
 ---
 
 ## Tilhørende filer
 
-- `index.html`: HTML-struktur, login-formular, CSP-politik og de 5 tab-paneler.
+- `index.html`: HTML-struktur, login-formular, CSP-politik og de 6 tab-paneler.
 - `../assets/js/bestyrelsen.js`: Applikationslogik, GitHub REST API-kald, polling af workflow-kørsler (`POLL_INTERVAL_MS: 1500`, `RUN_TIMEOUT_MS: 90000`) og formularvalidering.
 - `../assets/js/cellar-pricing.js`: Fælles beregning og formatering af indeksregulerede priser.
 - `../assets/css/bestyrelsen.css`: Styling for login-kort, faner, redigeringsformularer, tabeller og statusbjælker.

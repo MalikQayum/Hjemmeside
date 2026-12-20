@@ -10,12 +10,12 @@ Alle dokumenter leveres som direkte tilgængelige statiske filer fra GitHub Page
 
 | Undermappe | Formål og indhold | Tilknyttet underside |
 |---|---|---|
-| [`forening/`](forening/README.md) | Overordnede foreningsdokumenter og historiske vedtægtsfiler (`fiva-vedtaegter-2012.doc`, `ny-vedtaegter.pdf`). | `/kontakt/#fiva` |
+| [`forening/`](forening/README.md) | Overordnede foreningsdokumenter og historiske vedtægtsfiler (`fiva-vedtaegter-2012.doc`, arkiveret `Vedtægter.pdf`, `ny-vedtaegter.pdf` m.fl.). | `/kontakt/#fiva` |
 | [`generalforsamling/`](generalforsamling/README.md) | Referater (2022–2026), reviderede årsregnskaber (1996–2027) samt historisk prisblad (`prisblad-2026.pdf`). | `/generalforsamling/` |
 | [`udlejning/`](udlejning/README.md) | Officiel udlejningsblanket til anmeldelse af lejemål i både PDF- og Word-format (`udlejningsblanket.pdf`, `udlejningsblanket.docx`). | `/udlejning/#blanket` |
 | [`velkomstbrev/`](velkomstbrev/README.md) | Velkomstbrev til nye ejere og beboere (`velkomstbrev.pdf`). | Velkomstmateriale |
 
-> **Gældende vedtægter og husorden:** De juridisk gældende udgaver af ejerforeningens vedtægter og husorden ligger ikke her, men direkte i repositoryets rod som `/Vedtægter.pdf` og `/Husorden.pdf`, så de kan vises interaktivt på `/husorden-vedtaegter/` og indekseres af chatbotten.
+> **Gældende vedtægter og husorden:** De juridisk gældende udgaver af ejerforeningens vedtægter og husorden ligger ikke her, men direkte i repositoryets rod som `/Vedtægter.docx` og `/Husorden.pdf`, så de kan vises interaktivt på `/husorden-vedtaegter/` og indekseres af chatbotten.
 
 ---
 

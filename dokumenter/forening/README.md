@@ -9,6 +9,8 @@ Denne mappe indeholder historiske vedtægtsdokumenter og vaskeriforeningens vedt
 | Fil | Format | Beskrivelse, oprindelse og brug |
 |---|---|---|
 | `fiva-vedtaegter-2012.doc` | Microsoft Word (`.doc`) | **Vedtægter fra 2012 for Andelsvaskeriforeningen FIVA**, som driver det selvstændige fællesvaskeri i kælderen under Skyttegårdvej 9. Downloades direkte fra FIVA-kontaktkortet på `/kontakt/#fiva`. |
+| `Vedtægter.pdf` | PDF-dokument | **Arkiveret tidligere PDF-udgave af ejerforeningens vedtægter.** Flyttet hertil efter skiftet til DOCX i repositoryets rod (`/Vedtægter.docx`). Bevares udelukkende til arkiv- og sammenligningsformål. |
+| `Vedtægter for Ejerforeningen Skyttegårdvej 1-11 og Vigerslevvej 144-148.docx` | Microsoft Word (`.docx`) | **Arkiv-/originalnavngivet kopi** af den gældende vedtægtsfil (identisk med `/Vedtægter.docx` i roden). |
 | `ny-vedtaegter.pdf` | PDF-dokument | **Arkiveret historisk udkast / tidligere vedtægtsversion** for ejerforeningen. Bevares udelukkende til dokumentations- og sammenligningsformål. |
 
 ---
@@ -16,9 +18,9 @@ Denne mappe indeholder historiske vedtægtsdokumenter og vaskeriforeningens vedt
 ## Vigtig skelnen: Gældende vedtægter vs. arkiverede filer
 
 - **Ejerforeningens gældende officielle vedtægter:**
-  Ligger direkte i repositoryets rod under `/Vedtægter.pdf` og vises på `/husorden-vedtaegter/` via PDF.js samt danner grundlag for chatbottens paragrafhenvisninger (§§ 1–33).
+  Ligger direkte i repositoryets rod under `/Vedtægter.docx` og vises på `/husorden-vedtaegter/` via `docx-viewer.js` (`JSZip` + `docx-preview`) samt danner grundlag for chatbottens paragrafhenvisninger (§§ 1–33).
 - **Filer i denne mappe:**
-  `ny-vedtaegter.pdf` må **aldrig** linkes eller præsenteres som gældende vedtægter (mappen `dokumenter/forening/` holdes også ude af chatbottens kildeallowlist i `chatbot/config/knowledge-config.json`).
+  `Vedtægter.pdf`, `ny-vedtaegter.pdf` og kopien i denne mappe må **aldrig** linkes eller præsenteres som gældende vedtægter (mappen `dokumenter/forening/` holdes også ude af chatbottens kildeallowlist i `chatbot/config/knowledge-config.json`).
 
 ---
 
