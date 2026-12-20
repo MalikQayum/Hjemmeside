@@ -183,15 +183,6 @@
       "approved_at": "2026-11-25T07:00:45.551Z"
     },
     {
-      "question": "Hvornår skal forslag til den ordinære generalforsamling senest være indsendt?",
-      "document_id": "c8d4296f8fc49b52",
-      "source_file": "generalforsamling/index.html",
-      "source_url": "/generalforsamling/",
-      "answer_word_count": 27,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-25T07:00:45.551Z"
-    },
-    {
       "question": "Hvad gør jeg, hvis jeg har mistet min nøglebrik?",
       "document_id": "564eb2bb69dae7ff",
       "source_file": "noegler/index.html",
@@ -224,15 +215,6 @@
       "source_file": "Husorden.pdf",
       "source_url": "/Husorden.pdf",
       "answer_word_count": 12,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-25T07:02:49.985Z"
-    },
-    {
-      "question": "Hvem har ansvaret for vedligeholdelse af faldstammerne i bygningen?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 43,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-11-25T07:02:49.985Z"
     },
@@ -291,29 +273,11 @@
       "approved_at": "2026-11-26T16:49:34.896Z"
     },
     {
-      "question": "Hvem har ansvaret for vedligeholdelse af de vandrette rørforgreninger inde i min lejlighed?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 41,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-26T16:49:34.896Z"
-    },
-    {
       "question": "Skal jeg varsle naboerne, hvis jeg får lavet VVS-arbejde, der kræver lukning af vandet?",
       "document_id": "9703ea0c9cec90a6",
       "source_file": "vedligeholdelse/index.html",
       "source_url": "/vedligeholdelse/",
       "answer_word_count": 50,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-26T16:49:34.896Z"
-    },
-    {
-      "question": "Hvor finder jeg information om kommende generalforsamlinger?",
-      "document_id": "c8d4296f8fc49b52",
-      "source_file": "generalforsamling/index.html",
-      "source_url": "/generalforsamling/",
-      "answer_word_count": 27,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-11-26T16:49:34.896Z"
     },
@@ -359,24 +323,6 @@
       "source_file": "udlejning/index.html",
       "source_url": "/udlejning/",
       "answer_word_count": 43,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-27T16:34:20.093Z"
-    },
-    {
-      "question": "Hvem har ansvaret for vedligeholdelse af mine indvendige vandrør i badeværelset?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 63,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-27T16:34:20.093Z"
-    },
-    {
-      "question": "Skal jeg varsle mine naboer, hvis jeg skal have lukket for vandet i forbindelse med VVS-arbejde?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 50,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-11-27T16:34:20.093Z"
     },
@@ -543,24 +489,6 @@
       "approved_at": "2026-11-28T15:26:11.938Z"
     },
     {
-      "question": "Hvem har ansvaret for vedligeholdelse af blandingsbatteriet i mit køkken?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 50,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-28T15:26:11.938Z"
-    },
-    {
-      "question": "Hvor finder jeg referater fra tidligere generalforsamlinger?",
-      "document_id": "c8d4296f8fc49b52",
-      "source_file": "generalforsamling/index.html",
-      "source_url": "/generalforsamling/",
-      "answer_word_count": 27,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-28T15:26:11.938Z"
-    },
-    {
       "question": "Hvad gør jeg ved et akut rørbrud i min lejlighed?",
       "document_id": "9703ea0c9cec90a6",
       "source_file": "vedligeholdelse/index.html",
@@ -584,42 +512,6 @@
       "source_file": "vedligeholdelse/index.html",
       "source_url": "/vedligeholdelse/",
       "answer_word_count": 53,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-29T10:07:31.347Z"
-    },
-    {
-      "question": "Hvis der er utæthed i et rør under mit badeværelsesgulv, er det så mig eller ejerforeningen, der skal betale for reparationen?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 63,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-29T10:07:31.347Z"
-    },
-    {
-      "question": "Hvor går grænsen præcis mellem foreningens faldstammer og mine egne rørforgreninger?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 43,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-29T10:07:31.347Z"
-    },
-    {
-      "question": "Skal jeg bruge en bestemt VVS-installatør, når der skal lukkes for vandet i hele opgangen?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 50,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-29T10:07:31.347Z"
-    },
-    {
-      "question": "Hvor mange dage i forvejen skal jeg hænge en seddel op i opgangen, før VVS'eren lukker for vandet?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 50,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-11-29T10:07:31.347Z"
     },
@@ -674,15 +566,6 @@
       "source_file": "Husorden.pdf",
       "source_url": "/Husorden.pdf",
       "answer_word_count": 46,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-29T10:07:31.347Z"
-    },
-    {
-      "question": "Hvordan får jeg fat i referater fra tidligere generalforsamlinger og årsregnskaber?",
-      "document_id": "c8d4296f8fc49b52",
-      "source_file": "generalforsamling/index.html",
-      "source_url": "/generalforsamling/",
-      "answer_word_count": 27,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-11-29T10:07:31.347Z"
     },
@@ -750,15 +633,6 @@
       "approved_at": "2026-11-29T13:51:54.543Z"
     },
     {
-      "question": "Er det foreningens ansvar at vedligeholde faldstammerne i min lejlighed?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 43,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-29T13:51:54.543Z"
-    },
-    {
       "question": "Hvad er reglerne for ubudne gæster og aflåsning af kælderdøre?",
       "document_id": "b62bed061a40ddc5",
       "source_file": "Husorden.pdf",
@@ -822,29 +696,11 @@
       "approved_at": "2026-11-29T15:28:56.774Z"
     },
     {
-      "question": "Er det foreningen eller mig selv, der skal betale for reparation af et dryppende toilet?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 50,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-29T15:28:56.774Z"
-    },
-    {
       "question": "Er det tilladt at leje min lejlighed ud via Airbnb i nogle dage?",
       "document_id": "766b8c07b4dcf66e",
       "source_file": "udlejning/index.html",
       "source_url": "/udlejning/",
       "answer_word_count": 43,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-29T15:28:56.774Z"
-    },
-    {
-      "question": "Hvor lang tid før generalforsamlingen skal jeg sende et forslag ind til bestyrelsen?",
-      "document_id": "c8d4296f8fc49b52",
-      "source_file": "generalforsamling/index.html",
-      "source_url": "/generalforsamling/",
-      "answer_word_count": 27,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-11-29T15:28:56.774Z"
     },
@@ -876,15 +732,6 @@
       "approved_at": "2026-11-29T15:28:56.774Z"
     },
     {
-      "question": "Hvordan varsler jeg naboerne, hvis jeg skal have lukket for vandet i forbindelse med VVS-arbejde?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 50,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-29T15:28:56.774Z"
-    },
-    {
       "question": "Er det tilladt at opbevare min barnevogn i trappeopgangen?",
       "document_id": "692314bd890445e2",
       "source_file": "Husorden.pdf",
@@ -908,15 +755,6 @@
       "source_file": "udlejning/index.html",
       "source_url": "/udlejning/",
       "answer_word_count": 43,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-30T19:00:37.691Z"
-    },
-    {
-      "question": "Hvem har ansvaret for at vedligeholde afløbet inde i min lejlighed?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 63,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-11-30T19:00:37.691Z"
     },
@@ -975,29 +813,11 @@
       "approved_at": "2026-11-30T19:00:37.691Z"
     },
     {
-      "question": "Hvem står for vedligeholdelse af vinduerne udvendigt?",
-      "document_id": "d1c8355921a7c966",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 56,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-30T19:00:37.691Z"
-    },
-    {
       "question": "Hvad skal jeg gøre, hvis min nabo spiller meget høj musik sent om aftenen?",
       "document_id": "f857c24a7e2fd061",
       "source_file": "Husorden.pdf",
       "source_url": "/Husorden.pdf",
       "answer_word_count": 36,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-30T19:00:37.691Z"
-    },
-    {
-      "question": "Hvem har ansvaret for vedligeholdelse af radiatorer i min lejlighed?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 63,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-11-30T19:00:37.691Z"
     },
@@ -1016,15 +836,6 @@
       "source_file": "Husorden.pdf",
       "source_url": "/Husorden.pdf",
       "answer_word_count": 46,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-30T19:00:37.691Z"
-    },
-    {
-      "question": "Hvor lang tid før skal en generalforsamling varsles?",
-      "document_id": "c8d4296f8fc49b52",
-      "source_file": "generalforsamling/index.html",
-      "source_url": "/generalforsamling/",
-      "answer_word_count": 27,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-11-30T19:00:37.691Z"
     },
@@ -1133,33 +944,6 @@
       "source_file": "udlejning/index.html",
       "source_url": "/udlejning/",
       "answer_word_count": 74,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-12T22:00:49.636Z"
-    },
-    {
-      "question": "Min radiator i stuen varmer ikke og ventilen sidder fast, er det mig selv eller ejerforeningen der skal betale for at få den fikset?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 63,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-12T22:00:49.636Z"
-    },
-    {
-      "question": "Et rør under min håndvask lækker lige efter forgreningen fra den lodrette stamme, hører det under mit eget ansvar?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 50,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-12T22:00:49.636Z"
-    },
-    {
-      "question": "Tagrenden på bygningen er utæt og yderdøren til opgangen binder, er det foreningen der står for det?",
-      "document_id": "d1c8355921a7c966",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 56,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-12T22:00:49.636Z"
     },
@@ -1281,38 +1065,11 @@
       "approved_at": "2026-12-13T21:24:23.028Z"
     },
     {
-      "question": "Hvor langt tilbage kan man finde gamle referater og årsregnskaber fra tidligere generalforsamlinger?",
-      "document_id": "c8d4296f8fc49b52",
-      "source_file": "generalforsamling/index.html",
-      "source_url": "/generalforsamling/",
-      "answer_word_count": 27,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-13T21:24:23.028Z"
-    },
-    {
       "question": "Hvad kan konsekvensen blive, hvis en ejer udlejer via Airbnb mere end de tilladte dage eller glemmer at give bestyrelsen besked?",
       "document_id": "766b8c07b4dcf66e",
       "source_file": "udlejning/index.html",
       "source_url": "/udlejning/",
       "answer_word_count": 43,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-13T21:24:23.028Z"
-    },
-    {
-      "question": "Røret under min køkkenvask er utæt på min egen forgrening efter faldstammen, hvem skal betale for reparationen?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 43,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-13T21:24:23.028Z"
-    },
-    {
-      "question": "Faldstammen der løber ned gennem etagerne er begyndt at lække vand i min lejlighed, er det ejerforeningen der står for at få den lavet?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 50,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-13T21:24:23.028Z"
     },
@@ -1416,15 +1173,6 @@
       "approved_at": "2026-12-15T01:27:10.800Z"
     },
     {
-      "question": "Kan jeg bruge min egen VVS-installatør til arbejde i lejligheden?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 63,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-15T01:27:10.800Z"
-    },
-    {
       "question": "Må jeg opbevare min barnevogn i opgangen?",
       "document_id": "692314bd890445e2",
       "source_file": "Husorden.pdf",
@@ -1448,24 +1196,6 @@
       "source_file": "Husorden.pdf",
       "source_url": "/Husorden.pdf",
       "answer_word_count": 36,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-15T01:27:10.800Z"
-    },
-    {
-      "question": "Hvem betaler for reparation af en utæt radiator?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 63,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-15T01:27:10.800Z"
-    },
-    {
-      "question": "Er det foreningen eller mig selv, der står for vedligeholdelse af faldstammer?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 43,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-15T01:27:10.800Z"
     },
@@ -1632,15 +1362,6 @@
       "approved_at": "2026-12-16T17:05:59.700Z"
     },
     {
-      "question": "Jeg skal have renoveret mit badeværelse, står jeg selv for vådrumsmembran?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 63,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-16T17:05:59.700Z"
-    },
-    {
       "question": "Jeg har købt lejlighed og skal hente min første nøglebrik, hvem skriver jeg til?",
       "document_id": "564eb2bb69dae7ff",
       "source_file": "noegler/index.html",
@@ -1695,47 +1416,11 @@
       "approved_at": "2026-12-16T17:05:59.700Z"
     },
     {
-      "question": "Jeg skal have lukket for vandet pga. VVS-arbejde, skal jeg varsle mine naboer?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 50,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-16T17:05:59.700Z"
-    },
-    {
-      "question": "Må jeg lade min nabo bruge mit kælderrum, hvis jeg ikke bruger det?",
-      "document_id": "1d87d55f2a6946f7",
-      "source_file": "kaelderrum/index.html",
-      "source_url": "/kaelderrum/",
-      "answer_word_count": 53,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-16T17:05:59.700Z"
-    },
-    {
       "question": "Hvad gør jeg, hvis der er en vandskade i badeværelset?",
       "document_id": "97716fde28e88baa",
       "source_file": "vedligeholdelse/index.html",
       "source_url": "/vedligeholdelse/",
       "answer_word_count": 77,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-16T17:05:59.700Z"
-    },
-    {
-      "question": "Må jeg bruge min egen VVS-installatør til arbejde i lejligheden?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 63,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-16T17:05:59.700Z"
-    },
-    {
-      "question": "Jeg har opdaget utætte rør under køkkenvasken, hvem betaler?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 63,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-16T17:05:59.700Z"
     },
@@ -1754,15 +1439,6 @@
       "source_file": "vedligeholdelse/index.html",
       "source_url": "/vedligeholdelse/",
       "answer_word_count": 77,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-17T11:24:35.497Z"
-    },
-    {
-      "question": "Er det foreningens ansvar at reparere et utæt rør under køkkenvasken?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 63,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-17T11:24:35.497Z"
     },
@@ -1812,15 +1488,6 @@
       "approved_at": "2026-12-17T11:24:35.497Z"
     },
     {
-      "question": "Må jeg fremleje mit kælderrum til en nabo i foreningen?",
-      "document_id": "1d87d55f2a6946f7",
-      "source_file": "kaelderrum/index.html",
-      "source_url": "/kaelderrum/",
-      "answer_word_count": 53,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-17T11:24:35.497Z"
-    },
-    {
       "question": "Hvordan anmelder jeg en skade på bygningens fællesrør?",
       "document_id": "97716fde28e88baa",
       "source_file": "vedligeholdelse/index.html",
@@ -1848,15 +1515,6 @@
       "approved_at": "2026-12-17T11:24:35.497Z"
     },
     {
-      "question": "Er det tilladt at bruge min egen VVS-installatør til arbejde i lejligheden?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 63,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-17T11:24:35.497Z"
-    },
-    {
       "question": "Hvad gør jeg, hvis jeg har tabt min elektroniske nøglebrik?",
       "document_id": "564eb2bb69dae7ff",
       "source_file": "noegler/index.html",
@@ -1875,15 +1533,6 @@
       "approved_at": "2026-12-17T12:54:10.706Z"
     },
     {
-      "question": "Hvem har ansvaret for vedligeholdelse af de lodrette faldstammer i ejendommen?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 43,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-17T12:54:10.706Z"
-    },
-    {
       "question": "Må jeg fodre fugle og katte på ejendommens område?",
       "document_id": "339345fc42039ac6",
       "source_file": "Husorden.pdf",
@@ -1898,15 +1547,6 @@
       "source_file": "affald-storskrald/index.html",
       "source_url": "/affald-storskrald/",
       "answer_word_count": 43,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-17T12:54:10.706Z"
-    },
-    {
-      "question": "Hvad gør jeg, hvis min radiator ikke virker?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 63,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-17T12:54:10.706Z"
     },
@@ -1934,15 +1574,6 @@
       "source_file": "noegler/index.html",
       "source_url": "/noegler/",
       "answer_word_count": 49,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-18T12:35:05.894Z"
-    },
-    {
-      "question": "Skal jeg varsle mine naboer, hvis jeg skal have lukket for vandet pga. VVS-arbejde?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 50,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-18T12:35:05.894Z"
     },
@@ -2001,15 +1632,6 @@
       "approved_at": "2026-12-18T12:35:05.894Z"
     },
     {
-      "question": "Hvem skal jeg kontakte for at blive skrevet op på venteliste til et ekstra kælderrum?",
-      "document_id": "1d87d55f2a6946f7",
-      "source_file": "kaelderrum/index.html",
-      "source_url": "/kaelderrum/",
-      "answer_word_count": 53,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-18T12:35:05.894Z"
-    },
-    {
       "question": "Hvordan kommer jeg på venteliste til en parkeringsplads, og hvem ringer jeg til, hvis der holder en fremmed bil på min plads?",
       "document_id": "deeb133f1cca3cb4",
       "source_file": "parkering/index.html",
@@ -2042,15 +1664,6 @@
       "source_file": "parkering/index.html",
       "source_url": "/parkering/",
       "answer_word_count": 25,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-19T11:56:34.172Z"
-    },
-    {
-      "question": "Hvis jeg lejer et ekstra kælderrum af foreningen, reguleres prisen så hvert år, og hvem dækker mine ting i rummet forsikringsmæssigt?",
-      "document_id": "1d87d55f2a6946f7",
-      "source_file": "kaelderrum/index.html",
-      "source_url": "/kaelderrum/",
-      "answer_word_count": 53,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-19T11:56:34.172Z"
     },
@@ -2100,15 +1713,6 @@
       "approved_at": "2026-12-19T11:56:34.172Z"
     },
     {
-      "question": "Hvor langt tilbage kan man finde gamle generalforsamlingsreferater og årsregnskaber på hjemmesiden?",
-      "document_id": "c8d4296f8fc49b52",
-      "source_file": "generalforsamling/index.html",
-      "source_url": "/generalforsamling/",
-      "answer_word_count": 27,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-19T11:56:34.172Z"
-    },
-    {
       "question": "Hvad kan konsekvensen være, hvis en ejer udlejer sin lejlighed via Airbnb mere end 30 dage om året eller glemmer at give bestyrelsen besked?",
       "document_id": "766b8c07b4dcf66e",
       "source_file": "udlejning/index.html",
@@ -2123,15 +1727,6 @@
       "source_file": "udlejning/index.html",
       "source_url": "/udlejning/",
       "answer_word_count": 74,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-19T11:56:34.172Z"
-    },
-    {
-      "question": "Jeg har nogle løse klinker i badeværelset og et trægulv i stuen der skal ordnes, hører det under mit eget ansvar som ejer?",
-      "document_id": "465ffeea80f6d77b",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 63,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-19T11:56:34.172Z"
     },

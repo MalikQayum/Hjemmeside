@@ -58,7 +58,7 @@ Hjemmesiden fungerer som den samlede digitale informationsportal, dokumentplatfo
 
 ### 5. Generel vedligeholdelse (`/vedligeholdelse/`)
 - **Dokumentation:** [`vedligeholdelse/README.md`](vedligeholdelse/README.md)
-- **Indhold:** Tydelig opdeling mellem ejerens indvendige ansvar og foreningens fælles ansvar jf. vedtægterne § 7, stk. 2 (bl.a. fælles lodrette hovedstigstrenge og faldstammer frem til den individuelle forgrening), procedure for vandlukning (koordinering med autoriseret VVS hos Finn L. & Davidsen og varsling 3–5 dage før) samt gennemgang af bygningsforsikring (Protector Forsikring) vs. egen indboforsikring og selvrisiko (`price-007`).
+- **Indhold:** Tydelig opdeling mellem ejerens indvendige ansvar og foreningens fælles ansvar jf. vedtægterne § 26, stk. 1 (bl.a. fælles lodrette hovedstigstrenge og faldstammer frem til den individuelle forgrening), procedure for vandlukning (koordinering med autoriseret VVS hos Finn L. & Davidsen og varsling 3–5 dage før) samt gennemgang af bygningsforsikring (Protector Forsikring) vs. egen indboforsikring og selvrisiko (`price-007`).
 
 ### 6. Leje af kælderrum (`/kaelderrum/`)
 - **Dokumentation:** [`kaelderrum/README.md`](kaelderrum/README.md)

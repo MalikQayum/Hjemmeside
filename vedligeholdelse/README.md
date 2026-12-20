@@ -21,7 +21,7 @@ Ejeren har den fulde vedligeholdelses-, reparations- og fornyelsespligt inde i e
 #### Højre kolonne: Udvendig og fælles vedligeholdelse (Foreningens ansvar)
 Ejerforeningen vedligeholder og fornyer bygningens klimaskærm og fælles hovedinstallationer:
 - **Klimaskærm:** Tag, tagrender, nedløbsrør, facader, ydermure, gesimser og sokkel.
-- **Fælles hovedforsyningslinjer (§ 7, stk. 2):** Ejendommens fælles lodrette hovedstigstrenge (vand og varme) samt fælles lodrette faldstammer frem til den enkelte lejligheds individuelle forgrening.
+- **Fælles hovedforsyningslinjer (§ 26, stk. 1):** Ejendommens fælles lodrette hovedstigstrenge (vand og varme) samt fælles lodrette faldstammer frem til den enkelte lejligheds individuelle forgrening.
 - **Udvendige døre & vinduer:** Hoved-/opgangsdøre, kælder-/bagdøre og udvendig vedligeholdelse/maling af vinduer.
 - **Fællesarealer:** Trappeopgange, kældre, cykelrum og grønne gårdområder (ugentlig renholdelse af Hebsoe Rengøring).
 - **Adgangskontrol & dørtelefoner:** Hoveddørlåse, elektroniske dørtelefoner og nøglebrik-læsere (link til `/noegler/` og `/kontakt/#bestyrelsen`).

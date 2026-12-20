@@ -29,7 +29,7 @@ GitHub Pages kører uden server-side build-trin og leverer udelukkende den kompi
      ```
      *(Eller med komprimering: `sass assets/sass/main.scss assets/css/main.css --style compressed`)*
 2. **Sidespecifikke stylesheets (`assets/css/*.css`):**
-   - Modulerne `home.css`, `kontakt.css`, `contact-form.css`, `parking-overview.css`, `kaelderrum-live.css`, `kaelderrumsliste.css`, `pdf-viewer.css`, `chatbot.css`, `bestyrelsen.css` og `excel-viewer.css` vedligeholdes direkte som ren CSS i `assets/css/` uden om `main.scss`.
+   - Modulerne `home.css`, `kontakt.css`, `contact-form.css`, `parking-overview.css`, `kaelderrum-live.css`, `kaelderrumsliste.css`, `pdf-viewer.css`, `chatbot.css` og `bestyrelsen.css` vedligeholdes direkte som ren CSS i `assets/css/` uden om `main.scss`.
 
 ---
 

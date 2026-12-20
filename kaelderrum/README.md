@@ -9,12 +9,12 @@ Denne mappe indeholder `index.html`, informations-, henvendelses- og live-oversi
 ### 1. Øverste sektion: Information, vilkår og kontaktformular
 
 #### Venstre kolonne: Information & Lejevilkår
-- **Generel information:** Foreningen råder over **11 nummererede ekstra kælderrum** i ejendommens kældre, som kan lejes af foreningens beboere til privat opbevaring.
+- **Generel information:** Hver af de 69 ejerlejligheder har et almindeligt depotrum tilknyttet. Derudover råder foreningen over **11 nummererede ekstra kælderrum** (3–27 m²), som kan lejes af foreningens beboere til privat opbevaring.
 - **Venteliste:** Når rummene er udlejet, fører bestyrelsen venteliste efter tilmeldingsdato.
 - **Lejevilkår og automatisk regulering:**
   - **Månedlig leje:** Beregnes ud fra den aktuelle kvadratmetersats (`price-008` fra prisbladet) ganget med rummets faste m²-areal og opkræves månedligt via DEAS sammen med fællesudgifterne.
   - **Årlig regulering:** Satsen `price-008` reguleres automatisk hvert år pr. 1. januar med den vedtagne årlige procentsats (standard +2 % fra basisår 2026) via `assets/js/cellar-pricing.js`. Satsens reguleringsnote vises automatisk i `#kaelderrum-rate-summary`.
-  - **Brugsret:** Må udelukkende anvendes af beboere i ejerforeningen; fremleje eller overdragelse til tredjepart er forbudt.
+  - **Anvendelse:** Kælderrum må ikke anvendes til erhvervsaktiviteter (jf. vedtægterne § 33, stk. 2).
   - **Sikkerhed:** Rummene skal holdes aflåst, og opbevaring sker på beboerens eget ansvar (indboforsikring).
 
 #### Højre kolonne: Kontaktformular til bestyrelsen

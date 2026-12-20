@@ -2,7 +2,7 @@
 
 Denne mappe indeholder `index.html` og `kaelderrumsliste-opslag.pdf`, som tilsammen udgør ejerforeningens midlertidige registreringsløsning for de **69 almindelige (ikke-betalte) kælder- og depotrum** i **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
 
-Formålet er at få kortlagt, hvilke kælderrum der hører til de enkelte ejerlejligheder, så bestyrelsen kan rydde op i historiske uoverensstemmelser og sikre, at ejere uden kælderrum kan tildeles et ledigt rum efter fristen i marts måned.
+Formålet er at få kortlagt, hvilke kælderrum der hører til de enkelte ejerlejligheder, så bestyrelsen kan rydde op i historiske uoverensstemmelser og sikre, at ejere uden kælderrum kan tildeles et ledigt rum efter fristen i marts 2027.
 
 ---
 

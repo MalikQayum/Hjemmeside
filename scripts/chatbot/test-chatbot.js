@@ -174,8 +174,8 @@ if (!verticalResults.length || verticalResults[0].doc.source?.url !== "/vedligeh
   throw new Error("Faldstammespørgsmålet fandt ikke /vedligeholdelse/");
 }
 const verticalAnswer = api.formatAnswer(verticalResults, "hvem har ansvaret for lodrette faldstammer");
-if (!verticalAnswer.includes("frem til den individuelle forgrening") || !verticalAnswer.includes("§ 7, stk. 2")) {
-  throw new Error(`Faldstammesvaret mangler henvisning til forgrening og § 7, stk. 2: ${verticalAnswer}`);
+if (!verticalAnswer.includes("frem til den individuelle forgrening") || !verticalAnswer.includes("§ 26, stk. 1")) {
+  throw new Error(`Faldstammesvaret mangler henvisning til forgrening og § 26, stk. 1: ${verticalAnswer}`);
 }
 
 const insuranceResults = api.search("hvad dækker bygningsforsikringen ved skade");
