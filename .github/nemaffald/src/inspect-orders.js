@@ -23,7 +23,7 @@ function parseOrders(text) {
   const section = text.slice(start, end);
   const blocks = section.match(/Haveaffald[\s\S]*?(?=Haveaffald|$)/g) || [];
   return blocks.filter((b) => /Tømning af materiel/i.test(b) && /Vigerslevvej\s+148/i.test(b) && /240\s*l\s*Havebeholder/i.test(b)).map((block) => ({
-    service: 'Haveaffald – Tømning af materiel',
+    service: 'Haveaffald - Tømning af materiel',
     site: 'Vigerslevvej 148',
     equipment: '240 l Havebeholder',
     requestedDate: dateFromText(block),

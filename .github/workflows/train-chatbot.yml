@@ -48,12 +48,12 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Kontrollér eksisterende chatbot
+      - name: Kontroller eksisterende chatbot
         run: |
           python scripts/chatbot/validate-knowledge.py
           node scripts/chatbot/test-chatbot.js
 
-      - name: Generér nye scenariespørgsmål med Gemini
+      - name: Generer nye scenariespørgsmål med Gemini
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-4-hydrogen
@@ -63,7 +63,7 @@ jobs:
       - name: Test svar og godkend beståede spørgsmål
         run: node scripts/chatbot/train-generated-questions.js
 
-      - name: Kontrollér chatbot efter træning
+      - name: Kontroller chatbot efter træning
         run: |
           python scripts/chatbot/validate-knowledge.py
           node scripts/chatbot/test-chatbot.js

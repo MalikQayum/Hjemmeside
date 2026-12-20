@@ -8,7 +8,7 @@ Denne mappe indeholder skabeloner og driftsparametre for NemAffald-automatiserin
 
 | Fil | Formål og brug |
 |---|---|
-| `settings.example.json` | **Lokal skabelon.** Indeholder den komplette konfigurationsstruktur inkl. `submission`-blokken (`"enabled": false`, `"buttonText": "GODKEND"`). Kopiéres til lokal `settings.json` ved drift på Windows-pc. |
+| `settings.example.json` | **Lokal skabelon.** Indeholder den komplette konfigurationsstruktur inkl. `submission`-blokken (`"enabled": false`, `"buttonText": "GODKEND"`). Kopieres til lokal `settings.json` ved drift på Windows-pc. |
 | `settings.github.json` | **GitHub Actions-konfiguration.** Indeholder de versionsstyrede, ikke-følsomme produktionsindstillinger, som bruges af `.github/workflows/nemaffald-weekly.yml` og `scripts/prepare-github-config.js`. |
 
 ---

@@ -10,9 +10,10 @@
   const updatedLabel = document.getElementById("kaelderrum-waitlist-updated");
   if (!tableWrap || !updatedLabel) return;
 
+  const RAW_ROOT = "https://raw.githubusercontent.com/Vigerslev-Skyttegard/bestyrelsen/main";
   const API_ROOT = "https://api.github.com/repos/Vigerslev-Skyttegard/bestyrelsen/contents";
-  const WAITLIST_URL = `${API_ROOT}/kaelderrum/venteliste.json?ref=main`;
-  const ROOMS_URL = `${API_ROOT}/kaelderrum/data.json?ref=main`;
+  const WAITLIST_PATH = "kaelderrum/venteliste.json";
+  const ROOMS_PATH = "kaelderrum/data.json";
   const GITHUB_API_VERSION = "2026-03-10";
   const TOTAL_ROOMS = 11;
   const FIXED_ADDRESSES = [
@@ -170,7 +171,7 @@
 
     const roomAvailable = document.createElement("div");
     roomAvailable.className = "kaelderrum-waitlist-status-available";
-    roomAvailable.append(document.createTextNode(stats.availableRooms === null ? "—" : String(stats.availableRooms)));
+    roomAvailable.append(document.createTextNode(stats.availableRooms === null ? "-" : String(stats.availableRooms)));
     const roomCapacity = document.createElement("span");
     roomCapacity.textContent = ` / ${stats.totalRooms}`;
     roomAvailable.append(roomCapacity);
@@ -181,7 +182,7 @@
     const roomBottom = document.createElement("div");
     roomBottom.className = "kaelderrum-waitlist-status-waiting";
     const rentedCount = document.createElement("strong");
-    rentedCount.textContent = stats.rentedRooms === null ? "—" : String(stats.rentedRooms);
+    rentedCount.textContent = stats.rentedRooms === null ? "-" : String(stats.rentedRooms);
     const rentedLabel = document.createElement("span");
     rentedLabel.textContent = "Udlejede lokaler";
     roomBottom.append(rentedCount, rentedLabel);
@@ -295,15 +296,34 @@
     updatedLabel.textContent = formatUpdatedAt(data.updatedAt);
   }
 
-  async function fetchGitHubJson(baseUrl, { allow404 = false } = {}) {
+  async function fetchGitHubJson(path, { allow404 = false } = {}) {
     const cacheBuster = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-    const response = await fetch(`${baseUrl}&_=${cacheBuster}`, {
-      headers: {
-        Accept: "application/vnd.github.raw+json",
-        "X-GitHub-Api-Version": GITHUB_API_VERSION
-      },
-      cache: "no-store"
-    });
+    const rawUrl = `${RAW_ROOT}/${path}?_=${cacheBuster}`;
+    const apiUrl = `${API_ROOT}/${path}?ref=main&_=${cacheBuster}`;
+
+    try {
+      const rawResponse = await fetch(rawUrl);
+      if (allow404 && rawResponse.status === 404) {
+        return null;
+      }
+      if (rawResponse.ok) {
+        return rawResponse.json();
+      }
+    } catch (_rawError) {
+      // Falder tilbage til GitHub REST API nedenfor.
+    }
+
+    let response;
+    try {
+      response = await fetch(apiUrl, {
+        headers: {
+          Accept: "application/vnd.github.raw+json",
+          "X-GitHub-Api-Version": GITHUB_API_VERSION
+        }
+      });
+    } catch (_apiError) {
+      throw new Error("Ventelisten kunne ikke hentes lige nu. Kontroller internetforbindelsen eller prøv igen senere.");
+    }
 
     if (allow404 && response.status === 404) {
       return null;
@@ -326,8 +346,8 @@
     }));
     try {
       const [waitlistResult, roomsResult] = await Promise.allSettled([
-        fetchGitHubJson(WAITLIST_URL, { allow404: true }),
-        fetchGitHubJson(ROOMS_URL)
+        fetchGitHubJson(WAITLIST_PATH, { allow404: true }),
+        fetchGitHubJson(ROOMS_PATH)
       ]);
 
       if (waitlistResult.status === "rejected") {
@@ -338,7 +358,7 @@
       const roomsData = roomsResult.status === "fulfilled" ? roomsResult.value : null;
       renderTable(waitlistData, roomsData);
     } catch (error) {
-      console.error("Kælderrumssiden kunne ikke indlæse venteliste:", error);
+      console.warn("Kælderrumssiden kunne ikke indlæse venteliste:", error);
       const message = document.createElement("p");
       message.className = "kaelderrum-waitlist-load-error";
       message.setAttribute("role", "alert");

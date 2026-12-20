@@ -1,6 +1,6 @@
 # CSS - Hjemmesidens stylesheets (`/assets/css/`)
 
-Denne mappe indeholder samtlige 12 færdige CSS-filer, som indlæses af browseren på **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
+Denne mappe indeholder samtlige 13 færdige CSS-filer, som indlæses af browseren på **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
 
 ---
 
@@ -30,6 +30,8 @@ Denne mappe indeholder samtlige 12 færdige CSS-filer, som indlæses af browsere
   - Styling til live-tabellen over de 11 lejede kælderrum (`.kaelderrum-live-table`), status-pills (`.kaelderrum-live-status-pill.is-rented` / ledig), den årlige reguleringsnote (`.kaelderrum-rate-summary`) samt kælderrumsventelisten (`.kaelderrum-waitlist-table-wrap`).
 - **`kaelderrumsliste.css`:**
   - Styling til den midlertidige 3-trins indberetningsside `/kaelderrumsliste/`: frist-/advarselsboksen (`.kaelderliste-notice`), nummererede trin (`.kaelderliste-step-num`), live e-mail-forhåndsvisning (`.kaelderliste-preview`) og bekræftelsesboks.
+- **`login-guide.css`:**
+  - Genanvendelig styling til skjulte login- og vejledningssider uden sidemenu-link (bl.a. `/hofor-login/` og `/ista-login/`): 2 lige høje og brede kolonner pr. afsnit (`.login-guide-grid`), nummererede trin og CTA-knapper.
 - **`pdf-viewer.css`:**
   - Styling af PDF.js-beholder og responsive `<canvas class="pdf-page">`-sider for `Husorden.pdf` på `/husorden-vedtaegter/`.
 - **`docx-viewer.css`:**

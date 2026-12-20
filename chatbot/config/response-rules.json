@@ -120,24 +120,6 @@
       "approved_at": "2026-11-25T07:00:05.969Z"
     },
     {
-      "question": "Hvem har vedligeholdelsespligten for fælles faldstammer og hovedstigstrenge?",
-      "document_id": "97716fde28e88baa",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 43,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-25T07:00:05.969Z"
-    },
-    {
-      "question": "Hvordan anmelder jeg en skade til bygningsforsikringen hos Protector?",
-      "document_id": "97716fde28e88baa",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 71,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-25T07:00:05.969Z"
-    },
-    {
       "question": "Hvor mange dage om året må jeg korttidsudleje min lejlighed via Airbnb?",
       "document_id": "766b8c07b4dcf66e",
       "source_file": "udlejning/index.html",
@@ -192,15 +174,6 @@
       "approved_at": "2026-11-25T07:00:45.551Z"
     },
     {
-      "question": "Jeg har fået en vandskade i badeværelset, hvad gør jeg?",
-      "document_id": "97716fde28e88baa",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 77,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-25T07:02:49.985Z"
-    },
-    {
       "question": "Er det tilladt at holde hund eller kat i lejligheden?",
       "document_id": "7cf05b95e8d5a01a",
       "source_file": "Husorden.pdf",
@@ -233,15 +206,6 @@
       "source_file": "parkering/index.html",
       "source_url": "/parkering/",
       "answer_word_count": 20,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-26T16:49:34.896Z"
-    },
-    {
-      "question": "Jeg har opdaget en vandskade på badeværelset – hvad gør jeg?",
-      "document_id": "97716fde28e88baa",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 77,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-11-26T16:49:34.896Z"
     },
@@ -417,15 +381,6 @@
       "approved_at": "2026-11-28T15:26:11.938Z"
     },
     {
-      "question": "Hvem skal jeg kontakte, hvis der er en vandskade i mit badeværelse?",
-      "document_id": "97716fde28e88baa",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 77,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-28T15:26:11.938Z"
-    },
-    {
       "question": "Hvordan tilmelder jeg mig ventelisten til en parkeringsplads?",
       "document_id": "deeb133f1cca3cb4",
       "source_file": "parkering/index.html",
@@ -507,15 +462,6 @@
       "approved_at": "2026-11-29T10:07:31.347Z"
     },
     {
-      "question": "Dækker ejendommens forsikring mine møbler og ting, hvis der opstår en vandskade i lejligheden?",
-      "document_id": "97716fde28e88baa",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 77,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-29T10:07:31.347Z"
-    },
-    {
       "question": "Der holder en ukendt bil på min faste parkeringsplads lige nu, hvem kan jeg ringe til?",
       "document_id": "37045bd9fac779f9",
       "source_file": "parkering/index.html",
@@ -568,15 +514,6 @@
       "answer_word_count": 49,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-11-29T10:07:31.347Z"
-    },
-    {
-      "question": "Hvad gør jeg hvis jeg har opdaget en vandskade på badeværelset?",
-      "document_id": "97716fde28e88baa",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 77,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-29T13:51:54.543Z"
     },
     {
       "question": "Hvad er reglerne for ubudne gæster og aflåsning af kælderdøre?",
@@ -633,15 +570,6 @@
       "approved_at": "2026-11-29T13:51:54.543Z"
     },
     {
-      "question": "Jeg har opdaget en vandskade på mit badeværelse, hvem skal jeg kontakte?",
-      "document_id": "97716fde28e88baa",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 77,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-29T15:28:56.774Z"
-    },
-    {
       "question": "Er det tilladt at leje min lejlighed ud via Airbnb i nogle dage?",
       "document_id": "766b8c07b4dcf66e",
       "source_file": "udlejning/index.html",
@@ -683,15 +611,6 @@
       "source_file": "Husorden.pdf",
       "source_url": "/Husorden.pdf",
       "answer_word_count": 31,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-11-30T19:00:37.691Z"
-    },
-    {
-      "question": "Hvordan forholder jeg mig, hvis jeg har opdaget en vandskade på mit badeværelse?",
-      "document_id": "97716fde28e88baa",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 77,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-11-30T19:00:37.691Z"
     },
@@ -795,15 +714,6 @@
       "approved_at": "2026-11-30T19:00:37.691Z"
     },
     {
-      "question": "Hvor mange ejerlejligheder er vi i alt i foreningen, og hvem står for den daglige ejendomsadministration?",
-      "document_id": "b08845f34fed1fa6",
-      "source_file": "index.html",
-      "source_url": "/",
-      "answer_word_count": 57,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-12T22:00:49.636Z"
-    },
-    {
       "question": "Der holder en ukendt bil på min lejede parkeringsplads lige nu, hvem ringer jeg til og hvad skal jeg oplyse?",
       "document_id": "37045bd9fac779f9",
       "source_file": "parkering/index.html",
@@ -885,15 +795,6 @@
       "approved_at": "2026-12-12T22:00:49.636Z"
     },
     {
-      "question": "Hvor skal jeg sende udlejningsblanketten hen når jeg udlejer min lejlighed, og hvordan får min lejer navn på postkassen?",
-      "document_id": "f4ec61bd31059a1d",
-      "source_file": "udlejning/index.html",
-      "source_url": "/udlejning/",
-      "answer_word_count": 74,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-12T22:00:49.636Z"
-    },
-    {
       "question": "Et vandrør er sprunget og der fosser vand ud på badeværelsesgulvet lige nu, hvad skal jeg gøre med det samme?",
       "document_id": "9703ea0c9cec90a6",
       "source_file": "vedligeholdelse/index.html",
@@ -908,24 +809,6 @@
       "source_file": "vedligeholdelse/index.html",
       "source_url": "/vedligeholdelse/",
       "answer_word_count": 50,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-12T22:00:49.636Z"
-    },
-    {
-      "question": "Dækker ejerforeningens bygningsforsikring hvis mit gamle toilet eller blandingsbatteri går i stykker på grund af almindeligt slid?",
-      "document_id": "97716fde28e88baa",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 50,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-12T22:00:49.636Z"
-    },
-    {
-      "question": "Behøver jeg min egen indboforsikring når ejerforeningen allerede har tegnet en bygningsforsikring?",
-      "document_id": "97716fde28e88baa",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 71,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-12T22:00:49.636Z"
     },
@@ -1020,15 +903,6 @@
       "approved_at": "2026-12-13T21:24:23.028Z"
     },
     {
-      "question": "Dækker ejerforeningens bygningsforsikring mine møbler og ting ved en vandskade, eller skal jeg bruge min egen indboforsikring?",
-      "document_id": "97716fde28e88baa",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 77,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-13T21:24:23.028Z"
-    },
-    {
       "question": "Må jeg stille min knallert nede i opgangen, eller hvor skal den stå?",
       "document_id": "692314bd890445e2",
       "source_file": "Husorden.pdf",
@@ -1052,15 +926,6 @@
       "source_file": "Husorden.pdf",
       "source_url": "/Husorden.pdf",
       "answer_word_count": 35,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-15T01:27:10.800Z"
-    },
-    {
-      "question": "Hvordan anmelder jeg en vandskade på mit badeværelse?",
-      "document_id": "97716fde28e88baa",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 77,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-15T01:27:10.800Z"
     },
@@ -1254,15 +1119,6 @@
       "approved_at": "2026-12-16T02:14:33.660Z"
     },
     {
-      "question": "Jeg har opdaget en vandskade på badeværelset, hvem skal jeg kontakte?",
-      "document_id": "97716fde28e88baa",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 77,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-16T17:05:59.700Z"
-    },
-    {
       "question": "Jeg har haft et sprunget rør inde i min lejlighed, skal jeg selv betale for VVS-arbejdet?",
       "document_id": "9703ea0c9cec90a6",
       "source_file": "vedligeholdelse/index.html",
@@ -1295,15 +1151,6 @@
       "source_file": "noegler/index.html",
       "source_url": "/noegler/",
       "answer_word_count": 49,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-16T17:05:59.700Z"
-    },
-    {
-      "question": "Jeg har vaskekort-spørgsmål til vaskeriet i kælderen, hvem kontakter jeg?",
-      "document_id": "26e625eb220f7373",
-      "source_file": "kontakt/index.html",
-      "source_url": "/kontakt/",
-      "answer_word_count": 53,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-16T17:05:59.700Z"
     },
@@ -1344,15 +1191,6 @@
       "approved_at": "2026-12-16T17:05:59.700Z"
     },
     {
-      "question": "Hvad gør jeg, hvis der er en vandskade i badeværelset?",
-      "document_id": "97716fde28e88baa",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 77,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-16T17:05:59.700Z"
-    },
-    {
       "question": "Hvem skal jeg skrive til for at leje en parkeringsplads?",
       "document_id": "deeb133f1cca3cb4",
       "source_file": "parkering/index.html",
@@ -1360,15 +1198,6 @@
       "answer_word_count": 19,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-16T17:05:59.700Z"
-    },
-    {
-      "question": "Hvem skal jeg kontakte, hvis jeg opdager en vandskade på badeværelset?",
-      "document_id": "97716fde28e88baa",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 77,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-17T11:24:35.497Z"
     },
     {
       "question": "Hvordan får jeg fat i en ekstra nøglebrik til opgangen?",
@@ -1412,15 +1241,6 @@
       "source_file": "Husorden.pdf",
       "source_url": "/Husorden.pdf",
       "answer_word_count": 36,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-17T11:24:35.497Z"
-    },
-    {
-      "question": "Hvordan anmelder jeg en skade på bygningens fællesrør?",
-      "document_id": "97716fde28e88baa",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 77,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-17T11:24:35.497Z"
     },
@@ -1542,15 +1362,6 @@
       "approved_at": "2026-12-18T12:35:05.894Z"
     },
     {
-      "question": "Hvem skal jeg sende min udlejningsblanket til, når jeg vil leje min lejlighed ud?",
-      "document_id": "f4ec61bd31059a1d",
-      "source_file": "udlejning/index.html",
-      "source_url": "/udlejning/",
-      "answer_word_count": 74,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-18T12:35:05.894Z"
-    },
-    {
       "question": "Hvorfor må jeg ikke bruge min egen vvs-installatør uden videre, hvis jeg skal lukke for vandet i hele opgangen?",
       "document_id": "9703ea0c9cec90a6",
       "source_file": "vedligeholdelse/index.html",
@@ -1650,29 +1461,11 @@
       "approved_at": "2026-12-19T11:56:34.172Z"
     },
     {
-      "question": "Hvilke oplysninger skal med på udlejningsblanketten, inden min nye lejer flytter ind, og hvilken mail skal den sendes til?",
-      "document_id": "f4ec61bd31059a1d",
-      "source_file": "udlejning/index.html",
-      "source_url": "/udlejning/",
-      "answer_word_count": 74,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-19T11:56:34.172Z"
-    },
-    {
       "question": "Et vandrør er pludselig sprunget i lejligheden og vandet løber ud over gulvet, hvad skal jeg gøre lige nu?",
       "document_id": "9703ea0c9cec90a6",
       "source_file": "vedligeholdelse/index.html",
       "source_url": "/vedligeholdelse/",
       "answer_word_count": 53,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-19T11:56:34.172Z"
-    },
-    {
-      "question": "Jeg har fået en vandskade i mit badeværelse, fordi mit eget armatur var slidt og utæt, dækker ejendommens bygningsforsikring det?",
-      "document_id": "97716fde28e88baa",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 77,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-19T11:56:34.172Z"
     },
@@ -1722,56 +1515,11 @@
       "approved_at": "2026-12-20T10:46:52.454Z"
     },
     {
-      "question": "Hvem skal jeg kontakte, hvis der er en vandskade, der stammer fra faldstammen?",
-      "document_id": "97716fde28e88baa",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 77,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-20T10:46:52.454Z"
-    },
-    {
-      "question": "Hvornår afholdes den ordinære generalforsamling?",
-      "document_id": "c58e12f17809ab11",
-      "source_file": "generalforsamling/index.html",
-      "source_url": "/generalforsamling/",
-      "answer_word_count": 27,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-20T10:46:52.454Z"
-    },
-    {
-      "question": "Hvor mange fuldmagter kan jeg tage med til generalforsamlingen?",
-      "document_id": "c58e12f17809ab11",
-      "source_file": "generalforsamling/index.html",
-      "source_url": "/generalforsamling/",
-      "answer_word_count": 27,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-20T10:46:52.454Z"
-    },
-    {
       "question": "Hvordan får jeg en ny nøglebrik til opgangen?",
       "document_id": "564eb2bb69dae7ff",
       "source_file": "noegler/index.html",
       "source_url": "/noegler/",
       "answer_word_count": 49,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-20T10:46:52.454Z"
-    },
-    {
-      "question": "Hvem står for at vedligeholde vinduerne udvendigt?",
-      "document_id": "71ad739af2aff0a0",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 56,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-20T10:46:52.454Z"
-    },
-    {
-      "question": "Hvem har ansvaret for at vedligeholde vandhaner og blandingsbatterier i min lejlighed?",
-      "document_id": "37d6b6eed5d52dbe",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 50,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-20T10:46:52.454Z"
     },
@@ -1785,38 +1533,11 @@
       "approved_at": "2026-12-20T10:46:52.454Z"
     },
     {
-      "question": "Må anvendelse: Kælderrum anvendes til erhvervsaktiviteter (jf?",
-      "document_id": "c55b63973138575b",
-      "source_file": "kaelderrum/index.html",
-      "source_url": "/kaelderrum/",
-      "answer_word_count": 59,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-20T10:46:52.454Z"
-    },
-    {
-      "question": "Er det foreningens eller mit eget ansvar at fikse min utætte vandhane?",
-      "document_id": "37d6b6eed5d52dbe",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 50,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-20T12:02:22.998Z"
-    },
-    {
       "question": "Hvem skal jeg kontakte, hvis der opstår et akut rørbrud i min lejlighed?",
       "document_id": "9703ea0c9cec90a6",
       "source_file": "vedligeholdelse/index.html",
       "source_url": "/vedligeholdelse/",
       "answer_word_count": 53,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-20T12:02:22.998Z"
-    },
-    {
-      "question": "Hvor lang tid skal jeg varsle naboerne, hvis jeg skal have lukket for vandet pga. VVS-arbejde?",
-      "document_id": "37d6b6eed5d52dbe",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 50,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-20T12:02:22.998Z"
     },
@@ -1866,42 +1587,6 @@
       "approved_at": "2026-12-20T12:02:22.998Z"
     },
     {
-      "question": "Er det tilladt at drive erhverv fra mit kælderrum?",
-      "document_id": "c55b63973138575b",
-      "source_file": "kaelderrum/index.html",
-      "source_url": "/kaelderrum/",
-      "answer_word_count": 59,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-20T12:02:22.998Z"
-    },
-    {
-      "question": "Hvem skal male vinduerne indvendigt, når foreningen maler dem udvendigt?",
-      "document_id": "37d6b6eed5d52dbe",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 63,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-20T12:02:22.998Z"
-    },
-    {
-      "question": "Kan jeg stille et forslag til generalforsamlingen nu?",
-      "document_id": "c58e12f17809ab11",
-      "source_file": "generalforsamling/index.html",
-      "source_url": "/generalforsamling/",
-      "answer_word_count": 27,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-20T12:02:22.998Z"
-    },
-    {
-      "question": "Hvem har ansvaret for vedligeholdelse af mine egne el-installationer?",
-      "document_id": "37d6b6eed5d52dbe",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 63,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-20T12:02:22.998Z"
-    },
-    {
       "question": "Er det tilladt at fodre fugle og katte i gården?",
       "document_id": "339345fc42039ac6",
       "source_file": "Husorden.pdf",
@@ -1920,33 +1605,6 @@
       "approved_at": "2026-12-20T12:02:22.998Z"
     },
     {
-      "question": "Er det foreningens ansvar at reparere min radiator?",
-      "document_id": "37d6b6eed5d52dbe",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 63,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-20T12:02:22.998Z"
-    },
-    {
-      "question": "Må jeg sætte et navneskilt på dørtelefonen ved udlejning?",
-      "document_id": "f4ec61bd31059a1d",
-      "source_file": "udlejning/index.html",
-      "source_url": "/udlejning/",
-      "answer_word_count": 74,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-20T12:02:22.998Z"
-    },
-    {
-      "question": "Hvornår afholdes den ordinære generalforsamling senest?",
-      "document_id": "c58e12f17809ab11",
-      "source_file": "generalforsamling/index.html",
-      "source_url": "/generalforsamling/",
-      "answer_word_count": 27,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-20T12:02:22.998Z"
-    },
-    {
       "question": "Hvilke regler gælder for brug af storskraldsrummet?",
       "document_id": "fc9433b29403d4f7",
       "source_file": "affald-storskrald/index.html",
@@ -1956,47 +1614,11 @@
       "approved_at": "2026-12-20T12:02:22.998Z"
     },
     {
-      "question": "Hvem skal jeg kontakte angående problemer med vaskeriet?",
-      "document_id": "26e625eb220f7373",
-      "source_file": "kontakt/index.html",
-      "source_url": "/kontakt/",
-      "answer_word_count": 53,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-20T12:02:22.998Z"
-    },
-    {
       "question": "Må jeg opsætte altankasser på min altan?",
       "document_id": "04f17b59d499bf79",
       "source_file": "Husorden.pdf",
       "source_url": "/Husorden.pdf",
       "answer_word_count": 22,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-20T12:02:22.998Z"
-    },
-    {
-      "question": "Kan jeg leje et ekstra kælderrum, hvis jeg har brug for mere plads?",
-      "document_id": "c55b63973138575b",
-      "source_file": "kaelderrum/index.html",
-      "source_url": "/kaelderrum/",
-      "answer_word_count": 59,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-20T12:02:22.998Z"
-    },
-    {
-      "question": "Hvem står for vedligeholdelse af ejendommens facader og tag?",
-      "document_id": "71ad739af2aff0a0",
-      "source_file": "vedligeholdelse/index.html",
-      "source_url": "/vedligeholdelse/",
-      "answer_word_count": 56,
-      "approved_by": "automated-source-and-answer-test",
-      "approved_at": "2026-12-20T12:02:22.998Z"
-    },
-    {
-      "question": "Skal jeg udfylde en udlejningsblanket, når jeg lejer min lejlighed ud?",
-      "document_id": "f4ec61bd31059a1d",
-      "source_file": "udlejning/index.html",
-      "source_url": "/udlejning/",
-      "answer_word_count": 74,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-20T12:02:22.998Z"
     },

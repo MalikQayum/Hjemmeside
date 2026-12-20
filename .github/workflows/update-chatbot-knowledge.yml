@@ -62,7 +62,7 @@ jobs:
           GEMINI_MODEL: gemini-4-hydrogen
         run: python scripts/chatbot/build-knowledge.py
 
-      - name: Kontrollér vidensdatabase og søgemotor
+      - name: Kontroller vidensdatabase og søgemotor
         run: |
           python scripts/chatbot/validate-knowledge.py
           node scripts/chatbot/test-chatbot.js

@@ -25,8 +25,8 @@ Denne mappe indeholder `index.html`, den offentlige informations-, henvendelses-
 
 ### 2. Nederste sektion: Live parkeringsstatus og venteliste (`#parking-table-wrap`)
 
-- **Datakilde:** `assets/js/parking-overview.js` henter JSON-data direkte via GitHub REST API fra bestyrelsens datalager:
-  `https://api.github.com/repos/Vigerslev-Skyttegard/bestyrelsen/contents/parkering/data.json?ref=main`
+- **Datakilde:** `assets/js/parking-overview.js` henter JSON-data fra bestyrelsens datalager via `raw.githubusercontent.com` (med GitHub REST API som fallback):
+  `https://raw.githubusercontent.com/Vigerslev-Skyttegard/bestyrelsen/main/parkering/data.json`
 - **Live nøgletal & statuskort:** Beregner automatisk antal optagede/ledige pladser (ud af **9 bilpladser** og **2 MC/scooter-pladser**) samt antal aktive ansøgere på hver venteliste.
 - **Tabelvisning:** Viser alle **69 faste adresser** i foreningen med kolonner for adresse, Bil (ventelistedato eller registreringsstatus) og MC/scooter, samt tidspunkt for seneste opdatering (`#parking-updated`).
 - **Sikkerhed & letvægtsformat:** Erstatter tidligere afhængighed af lokale Excel-regneark og SheetJS med letvægts-JSON, strikt skemavalidering (præcis 69 rækker) og mobiloptimeret visning.

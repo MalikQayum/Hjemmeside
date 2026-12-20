@@ -22,7 +22,7 @@ Denne mappe indeholder Node.js- og PowerShell-scripts til konfiguration af GitHu
 - Logger kun ikke-følsomme statusmeddelelser.
 
 ### 2. `install-weekly-task.ps1` (kun lokal Windows-drift)
-- Forudsætter, at `npm ci` og mindst én succesfuld testkørsel (`npm run weekly:test`) allerede er gennemført, så en gyldig readiness-tilstand er verificeret.
+- Forudsætter, at `npm ci` og mindst en succesfuld testkørsel (`npm run weekly:test`) allerede er gennemført, så en gyldig readiness-tilstand er verificeret.
 - Køres i PowerShell fra `.github/nemaffald/`:
   ```powershell
   .\scripts\install-weekly-task.ps1

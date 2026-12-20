@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const updateTotalPrice = () => {
       if (!totalPriceEl) return;
       if (!isUnitPriceReady()) {
-        totalPriceEl.textContent = "—";
+        totalPriceEl.textContent = "-";
         if (priceBreakdownEl) priceBreakdownEl.textContent = "Prisoplysninger indlæses …";
         return;
       }
@@ -162,7 +162,7 @@ document.addEventListener("DOMContentLoaded", () => {
         type ? `Henvendelsestype: ${type}` : null,
         hasOrderFields ? `Antal nøglebrikker: ${brikQty} stk.` : null,
         hasOrderFields ? `Antal nøglekort: ${kortQty} stk.` : null,
-        totalFormatted ? `Samlet pris: ${totalFormatted} (${totalQty} stk. à ${unitPrice} kr.)` : null,
+        totalFormatted ? `Samlet pris: ${totalFormatted} (${totalQty} stk. a ${unitPrice} kr.)` : null,
         mailboxApproved
           ? "Samtykke og godkendelse af postkasse-aflevering: Ja, beboeren giver samtykke til og godkendelse af, at bestyrelsen må aflevere nøglebrikker/nøglekort i min postkasse."
           : null,

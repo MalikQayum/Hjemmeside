@@ -377,7 +377,7 @@
         return "Ved planlagt VVS-arbejde, der kræver lukning af vandet for en streng eller opgangen, skal det koordineres med autoriseret VVS (foreningens faste partner er FLD på tlf. 70 12 20 20). Der skal ophænges en tydelig varslingsseddel i opgangen i god tid (min. 3-5 dage før) med dato, tidsrum og kontaktoplysninger.";
       }
       if (/forgrening/.test(q) && !/faldstamm|stigeror|stigstreng|hovedstig|lodrette/.test(q)) {
-        return "Vedtægterne (§§ 26–27) skelner mellem lodrette fællesrør og indvendige forgreninger: Alle individuelle forgreninger på vand-, varme- og afløbsrør inde i lejligheden er ejerens eget ansvar (§ 27, stk. 1), mens foreningen har ansvaret for de fælles lodrette hovedstigstrenge og faldstammer frem til den individuelle forgrening (§ 26, stk. 1).";
+        return "Vedtægterne (§§ 26-27) skelner mellem lodrette fællesrør og indvendige forgreninger: Alle individuelle forgreninger på vand-, varme- og afløbsrør inde i lejligheden er ejerens eget ansvar (§ 27, stk. 1), mens foreningen har ansvaret for de fælles lodrette hovedstigstrenge og faldstammer frem til den individuelle forgrening (§ 26, stk. 1).";
       }
       if (/faldstamm|stigeror|stigstreng|hovedstig|lodrette.*ror|faelles.*ror/.test(q)) {
         return "Ejerforeningen har ansvaret for ejendommens fælles lodrette hovedstigstrenge til vand og varme samt lodrette faldstammer frem til den individuelle forgrening til den enkelte lejlighed (vedtægterne § 26, stk. 1). Alle individuelle indvendige rørforgreninger i lejligheden er ejerens eget ansvar (§ 27, stk. 1).";
@@ -397,7 +397,7 @@
       return "Havesæsonen for haveaffald (etageejendomme) løber fra marts til november hvert år, og bestilling åbner normalt fra 22. februar. Uden for sæsonen kan grønt haveaffald afleveres på genbrugspladsen.";
     }
     if (/cykelkaelder|cykelrum|cykler|cykel|knallert/.test(q)) {
-      return "Cykelkældrene er en del af ejerforeningens fællesarealer (fællesejendom), som tilhører ejerforeningen – det vil sige alle lejlighedsejerne i fællesskab jf. vedtægterne § 1, stk. 2 og § 26. Cykler, knallerter og barnevogne må ifølge husordenens punkt 4 kun stilles i de dertil indrettede rum eller cykelstativer.";
+      return "Cykelkældrene er en del af ejerforeningens fællesarealer (fællesejendom), som tilhører ejerforeningen, det vil sige alle lejlighedsejerne i fællesskab jf. vedtægterne § 1, stk. 2 og § 26. Cykler, knallerter og barnevogne må ifølge husordenens punkt 4 kun stilles i de dertil indrettede rum eller cykelstativer.";
     }
     if (/ubudn|ubuden|fremmed|gaest|mistaenkelig|indbrud|aflas|laste.*dore|lukke.*dore/.test(q)) {
       return "Af hensyn til ejendommens sikkerhed og for at undgå ubudne gæster skal alle gadedøre, kælderdøre samt døre til loftsrum og cykelkældre altid holdes forsvarligt lukkede og låste. Luk aldrig fremmede eller ukendte personer ind i opgangen, medmindre du kender deres konkrete ærinde.";

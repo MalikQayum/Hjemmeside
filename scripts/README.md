@@ -26,7 +26,15 @@ Denne mappe indeholder alle Python- og Node.js-værktøjer til datavedligeholdel
 - **Kørsel & bemærkning om sti:**
   Scriptet peger som standard outputsti på `public/kaelderrumsliste/kaelderrumsliste-opslag.pdf`; hvis det køres direkte mod dette repository uden `public/`-mappe, bør `outputPath` peges på `kaelderrumsliste/kaelderrumsliste-opslag.pdf` eller flyttes bagefter.
 
-### 3. `chatbot/` – Chatbot-bygge-, validerings- og træningspipeline
+### 3. `generate-velkomstbrev-pdf.mjs` - Opdateret velkomstbrev (7-siders A4 PDF)
+- **Sprog & afhængigheder:** Node.js (ES-modul) med `pdfkit`, `qrcode` samt DejaVu-fonte under `/usr/share/fonts/truetype/dejavu/`.
+- **Formål:** Genererer det opdaterede 7-siders velkomstbrev `dokumenter/velkomstbrev/velkomstbrev.pdf` med enkel forside, hurtigt overblik og QR-kode til `skyttegaardvej.dk`, klikbar indholdsfortegnelse samt alle aktuelle oplysninger om DEAS, ISTA/HOFOR-loginvejledninger, kælderrum (brugsret, leje og vedligeholdelse/indbrud/tyveri), generalforsamling og prisblad.
+- **Kørsel:**
+  ```bash
+  node scripts/generate-velkomstbrev-pdf.mjs
+  ```
+
+### 4. `chatbot/` – Chatbot-bygge-, validerings- og træningspipeline
 Se den fulde tekniske dokumentation i [`chatbot/README.md`](chatbot/README.md). Indeholder:
 - `build-knowledge.py`: Ekstraherer og opbygger `chatbot/data/knowledge.json`.
 - `validate-knowledge.py`: Skema-, URL- og regressionsvalidering af `knowledge.json` og `response-rules.json`.
@@ -39,6 +47,6 @@ Se den fulde tekniske dokumentation i [`chatbot/README.md`](chatbot/README.md). 
 ## Generelle retningslinjer
 
 1. **Kør altid scripts fra repositoryets rodmappe**, så relative stier til `assets/` og `chatbot/` opløses korrekt.
-2. **Redigér aldrig genererede filer manuelt:** `assets/data/ejerforeningen-omraadekort.geojson`, `chatbot/data/knowledge.json`, `chatbot/data/learning-results.json` og `chatbot/config/response-rules.json` skal altid opdateres gennem deres respektive scripts.
+2. **Rediger aldrig genererede filer manuelt:** `assets/data/ejerforeningen-omraadekort.geojson`, `chatbot/data/knowledge.json`, `chatbot/data/learning-results.json` og `chatbot/config/response-rules.json` skal altid opdateres gennem deres respektive scripts.
 
 [Chatbot-scripts: detaljeret vejledning](chatbot/README.md) · [Tilbage til repositoryoversigten](../README.md)

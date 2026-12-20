@@ -27,7 +27,7 @@ python3 -m pip install pypdf python-docx
 # 2. Genopbyg vidensbasen
 python3 scripts/chatbot/build-knowledge.py
 
-# 3. Validér datastruktur og regler
+# 3. Valider datastruktur og regler
 python3 scripts/chatbot/validate-knowledge.py
 
 # 4. Kør fuld test mod browser-chatbotten

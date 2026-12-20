@@ -5,6 +5,7 @@
   const REPOSITORY = "bestyrelsen";
   const BRANCH = "main";
   const API_VERSION = "2026-03-10";
+  const RAW_ROOT = `https://raw.githubusercontent.com/${OWNER}/${REPOSITORY}/${encodeURIComponent(BRANCH)}`;
   const API_ROOT = `https://api.github.com/repos/${OWNER}/${REPOSITORY}/contents`;
   const ROOMS_PATH = "kaelderrum/data.json";
   const PRICES_PATH = "generalforsamling/prisblad.json";
@@ -22,11 +23,24 @@
   let renderedYear = null;
 
   async function fetchJson(path) {
-    const url = `${API_ROOT}/${path}?ref=${encodeURIComponent(BRANCH)}&_=${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-    const response = await fetch(url, {
-      headers: { Accept: "application/vnd.github.raw+json", "X-GitHub-Api-Version": API_VERSION },
-      cache: "no-store"
-    });
+    const cacheBuster = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    const rawUrl = `${RAW_ROOT}/${path}?_=${cacheBuster}`;
+    const apiUrl = `${API_ROOT}/${path}?ref=${encodeURIComponent(BRANCH)}&_=${cacheBuster}`;
+    try {
+      const rawResponse = await fetch(rawUrl);
+      if (rawResponse.ok) return rawResponse.json();
+    } catch (_rawError) {
+      // Falder tilbage til GitHub REST API nedenfor.
+    }
+
+    let response;
+    try {
+      response = await fetch(apiUrl, {
+        headers: { Accept: "application/vnd.github.raw+json", "X-GitHub-Api-Version": API_VERSION }
+      });
+    } catch (_apiError) {
+      throw new Error("Kælderrumsdata kunne ikke hentes lige nu. Prøv igen senere.");
+    }
     if (!response.ok) {
       if (response.status === 403 && response.headers?.get("X-RateLimit-Remaining") === "0") {
         throw new Error("GitHubs offentlige API har midlertidigt nået sin forespørgselsgrænse.");
@@ -97,7 +111,7 @@
         : Math.round((room.areaM2 * ratePerM2 + Number.EPSILON) * 100) / 100;
       const values = [
         String(room.roomNumber),
-        room.tenantAddress.trim() || "—",
+        room.tenantAddress.trim() || "-",
         `${new Intl.NumberFormat("da-DK", { maximumFractionDigits: 2 }).format(room.areaM2)} m²`,
         formatMoney(monthlyRent)
       ];

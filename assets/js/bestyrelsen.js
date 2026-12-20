@@ -329,10 +329,10 @@
   }
 
   function apiErrorMessage(status, details) {
-    if (status === 401) return "GitHub afviste adgangsnøglen. Kontrollér, at tokenen er kopieret korrekt og stadig er aktiv.";
-    if (status === 403) return "GitHub afviste anmodningen. Kontrollér, at tokenen er aktiv, at Vigerslev-Skyttegard har godkendt den, og at den har Actions: Read and write ved gemning.";
-    if (status === 404) return "GitHub fandt ikke repositoryet eller workflowet. Kontrollér, at repositoryet hedder Vigerslev-Skyttegard/bestyrelsen, og at workflowet ligger på main.";
-    if (status === 422) return "GitHub kunne ikke starte workflowet. Kontrollér, at workflow_dispatch er aktiveret, og at workflowet ligger på main.";
+    if (status === 401) return "GitHub afviste adgangsnøglen. Kontroller, at tokenen er kopieret korrekt og stadig er aktiv.";
+    if (status === 403) return "GitHub afviste anmodningen. Kontroller, at tokenen er aktiv, at Vigerslev-Skyttegard har godkendt den, og at den har Actions: Read and write ved gemning.";
+    if (status === 404) return "GitHub fandt ikke repositoryet eller workflowet. Kontroller, at repositoryet hedder Vigerslev-Skyttegard/bestyrelsen, og at workflowet ligger på main.";
+    if (status === 422) return "GitHub kunne ikke starte workflowet. Kontroller, at workflow_dispatch er aktiveret, og at workflowet ligger på main.";
     return details || `GitHub returnerede HTTP ${status}.`;
   }
 
@@ -486,7 +486,7 @@
       if (response.status === 403 && response.headers?.get("X-RateLimit-Remaining") === "0") {
         throw new Error("GitHubs offentlige API har midlertidigt nået sin grænse. Prøv igen om lidt.");
       }
-      throw new Error(`Prisbladet kunne ikke hentes (HTTP ${response.status}). Kontrollér, at generalforsamling/prisblad.json er lagt i repositoryet bestyrelsen.`);
+      throw new Error(`Prisbladet kunne ikke hentes (HTTP ${response.status}). Kontroller, at generalforsamling/prisblad.json er lagt i repositoryet bestyrelsen.`);
     }
     const parsed = await response.json();
     if (!parsed || parsed.schemaVersion !== 1 || !Array.isArray(parsed.rows)) throw new Error("prisblad.json har ikke det forventede format.");
@@ -535,7 +535,7 @@
       if (response.status === 403 && response.headers?.get("X-RateLimit-Remaining") === "0") {
         throw new Error("GitHubs offentlige API har midlertidigt nået sin grænse. Prøv igen om lidt.");
       }
-      throw new Error(`Kælderrumsdata kunne ikke hentes (HTTP ${response.status}). Kontrollér, at kaelderrum/data.json findes i repositoryet bestyrelsen.`);
+      throw new Error(`Kælderrumsdata kunne ikke hentes (HTTP ${response.status}). Kontroller, at kaelderrum/data.json findes i repositoryet bestyrelsen.`);
     }
     const parsed = await response.json();
     if (!parsed || parsed.schemaVersion !== 1 || !Array.isArray(parsed.rooms)) throw new Error("kaelderrum/data.json har ikke det forventede format.");
@@ -735,7 +735,7 @@
       setStatus(mainStatus, "GitHub behandler ændringerne …");
       await sleep(POLL_INTERVAL_MS);
     }
-    throw new Error("GitHub accepterede gemmeanmodningen, men workflowet blev ikke færdigt inden for tidsgrænsen. Kontrollér Actions i repositoryet bestyrelsen.");
+    throw new Error("GitHub accepterede gemmeanmodningen, men workflowet blev ikke færdigt inden for tidsgrænsen. Kontroller Actions i repositoryet bestyrelsen.");
   }
 
   async function waitForWorkflowByRequestId(requestId, token) {
@@ -754,7 +754,7 @@
       }
       await sleep(POLL_INTERVAL_MS);
     }
-    throw new Error("GitHub modtog gemmeanmodningen, men workflowet blev ikke færdigt inden for tidsgrænsen. Kontrollér Actions i repositoryet bestyrelsen.");
+    throw new Error("GitHub modtog gemmeanmodningen, men workflowet blev ikke færdigt inden for tidsgrænsen. Kontroller Actions i repositoryet bestyrelsen.");
   }
 
   async function dispatchWorkflow(token, data) {
@@ -782,7 +782,7 @@
       setStatus(priceStatus, "GitHub opdaterer prisbladet …");
       await sleep(POLL_INTERVAL_MS);
     }
-    throw new Error("GitHub accepterede prisændringerne, men workflowet blev ikke færdigt inden for tidsgrænsen. Kontrollér Actions i repositoryet bestyrelsen.");
+    throw new Error("GitHub accepterede prisændringerne, men workflowet blev ikke færdigt inden for tidsgrænsen. Kontroller Actions i repositoryet bestyrelsen.");
   }
 
   async function waitForPriceWorkflowByRequestId(requestId, token) {
@@ -801,7 +801,7 @@
       }
       await sleep(POLL_INTERVAL_MS);
     }
-    throw new Error("GitHub modtog prisændringerne, men workflowet blev ikke færdigt inden for tidsgrænsen. Kontrollér Actions i repositoryet bestyrelsen.");
+    throw new Error("GitHub modtog prisændringerne, men workflowet blev ikke færdigt inden for tidsgrænsen. Kontroller Actions i repositoryet bestyrelsen.");
   }
 
   async function dispatchPriceWorkflow(token, data) {
@@ -1895,7 +1895,7 @@
     const rawAmount = Number(String(priceAmountInput.value).replace(",", "."));
     const unit = priceUnitInput.value.trim();
     if (!title || title.length > 160 || description.length > 400 || !Number.isFinite(rawAmount) || rawAmount < 0 || rawAmount > 1000000 || unit.length > 40) {
-      setStatus(priceStatus, "Kontrollér ydelse, beskrivelse og pris. Prisen skal være mellem 0 og 1.000.000 kr.", "error");
+      setStatus(priceStatus, "Kontroller ydelse, beskrivelse og pris. Prisen skal være mellem 0 og 1.000.000 kr.", "error");
       return;
     }
     const amount = roundPriceAmount(rawAmount);
@@ -1985,7 +1985,7 @@
         return;
       }
       if (priceRows.length <= 1) {
-        setStatus(priceStatus, "Prisbladet skal mindst indeholde én ydelse. Redigér den sidste række i stedet for at slette den.", "error");
+        setStatus(priceStatus, "Prisbladet skal mindst indeholde en ydelse. Rediger den sidste række i stedet for at slette den.", "error");
         return;
       }
       if (!window.confirm(`Vil du slette “${item.title}” fra prisbladet? Ændringen træder først i kraft, når du gemmer.`)) return;
@@ -2299,10 +2299,10 @@
       const firstHalf = depotRooms.slice(0, splitIndex);
       const secondHalf = depotRooms.slice(splitIndex);
       const firstTitle = firstHalf.length
-        ? `Kælderrum nr. ${firstHalf[0].roomNumber}–${firstHalf[firstHalf.length - 1].roomNumber} (${firstHalf.length} rum)`
+        ? `Kælderrum nr. ${firstHalf[0].roomNumber}-${firstHalf[firstHalf.length - 1].roomNumber} (${firstHalf.length} rum)`
         : "Kælderrum";
       const secondTitle = secondHalf.length
-        ? `Kælderrum nr. ${secondHalf[0].roomNumber}–${secondHalf[secondHalf.length - 1].roomNumber} (${secondHalf.length} rum)`
+        ? `Kælderrum nr. ${secondHalf[0].roomNumber}-${secondHalf[secondHalf.length - 1].roomNumber} (${secondHalf.length} rum)`
         : "Kælderrum";
       depotTablesContainer.replaceChildren(
         buildDepotTableCard(firstTitle, firstHalf),

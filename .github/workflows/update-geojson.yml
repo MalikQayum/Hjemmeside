@@ -30,7 +30,7 @@ jobs:
       - name: Opdater GeoJSON fra manuelle data og OpenStreetMap
         run: python scripts/update-geojson.py
 
-      - name: Kontrollér ændringer
+      - name: Kontroller ændringer
         id: changes
         shell: bash
         run: |
