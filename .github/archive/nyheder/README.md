@@ -30,15 +30,15 @@ Løsningen er arkiveret under `.github/archive/nyheder/`, så den hverken udstil
 - `.github/archive/nyheder/.github/workflows/sync-onedrive-to-github.yml` → `/.github/workflows/sync-onedrive-to-github.yml`
 - `.github/archive/nyheder/.github/scripts/sync-onedrive-to-github.mjs` → `/.github/scripts/sync-onedrive-to-github.mjs`
 
-*(Kontrollér target-stien i `sync-onedrive-to-github.mjs`, så den peger på `/Nyhedsbrev.docx`.)*
+*(Kontroller target-stien i `sync-onedrive-to-github.mjs`, så den peger på `/Nyhedsbrev.docx`.)*
 
 ### 2. Gendan navigation, 404 og sitemap
 1. **`sidebar.html`:** Tilføj `<li><a href="/nyhed/">Nyheder</a></li>` under navigationsgruppen `Overblik`.
 2. **`404.html`:** Tilføj evt. genvejsknappen `<li><a href="/nyhed/" class="button icon solid fa-newspaper">Nyheder</a></li>`.
 3. **`sitemap.xml`:** Tilføj `<url><loc>https://skyttegaardvej.dk/nyhed/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`.
 
-### 3. Kontrollér GitHub Secrets til OneDrive
-Kontrollér under **Settings → Secrets and variables → Actions**, at `ONEDRIVE_EMAIL` og `ONEDRIVE_PASSWORD` fortsat er gyldige.
+### 3. Kontroller GitHub Secrets til OneDrive
+Kontroller under **Settings → Secrets and variables → Actions**, at `ONEDRIVE_EMAIL` og `ONEDRIVE_PASSWORD` fortsat er gyldige.
 
 ### 4. Genaktiver nyheder i chatbotten (valgfrit)
 1. **`chatbot/config/knowledge-config.json`:** Tilføj `"nyhed/index.html"` og `"Nyhedsbrev.docx"` under `"include"`.

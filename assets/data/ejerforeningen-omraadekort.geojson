@@ -484,8 +484,8 @@
         ]
       },
       "properties": {
-        "name": "365discount Vigerslev Allé (1342 m)",
-        "description": "Adresse: Vigerslev Allé 126-128, 2500 Valby\nDagligvarebutik. Butiksadresse bekræftet af Coop; placering fra adressekoordinater.\nAfstand fra Vigerslevvej 144: ca. 1342 m i luftlinje.\nKilde: https://coop.dk/brugsforening-soegeside/",
+        "name": "365discount Vigerslev Alle (1342 m)",
+        "description": "Adresse: Vigerslev Alle 126-128, 2500 Valby\nDagligvarebutik. Butiksadresse bekræftet af Coop; placering fra adressekoordinater.\nAfstand fra Vigerslevvej 144: ca. 1342 m i luftlinje.\nKilde: https://coop.dk/brugsforening-soegeside/",
         "category": "grocery",
         "categoryLabel": "Dagligvarebutikker",
         "source": "manual"
@@ -620,8 +620,8 @@
         ]
       },
       "properties": {
-        "name": "Vigerslev Kirke (Vigerslev Allé) - bus 11 (begge retninger, 555-570 m)",
-        "description": "Adresse: Vigerslev Allé ved Vigerslev Kirke, 2500 Valby\nNærmeste busstoppested for buslinje 11 i begge retninger (mod Rådhuspladsen St. og Avedøre St.; stoppestederne ligger på hver sin side af Vigerslev Allé, ca. 555-570 m væk).\nAfstand fra Vigerslevvej 144: ca. 555-570 m i luftlinje.\nKilde: https://www.openstreetmap.org/node/1308199201",
+        "name": "Vigerslev Kirke (Vigerslev Alle) - bus 11 (begge retninger, 555-570 m)",
+        "description": "Adresse: Vigerslev Alle ved Vigerslev Kirke, 2500 Valby\nNærmeste busstoppested for buslinje 11 i begge retninger (mod Rådhuspladsen St. og Avedøre St.; stoppestederne ligger på hver sin side af Vigerslev Alle, ca. 555-570 m væk).\nAfstand fra Vigerslevvej 144: ca. 555-570 m i luftlinje.\nKilde: https://www.openstreetmap.org/node/1308199201",
         "category": "bus",
         "categoryLabel": "Busstoppesteder",
         "source": "manual"
@@ -654,8 +654,8 @@
         ]
       },
       "properties": {
-        "name": "Vigerslevvej / Vigerslev Allé - busknudepunkt: bus 1A, 10 & 11 (789 m)",
-        "description": "Adresse: Vigerslevvej ved Vigerslev Allé / Folehaven, 2500 Valby\nBusknudepunkt mod syd med omstigning mellem buslinje 1A, 10 og 11 (stoppestederne i begge retninger ligger omkring krydset, ca. 693-838 m væk).\nAfstand fra Vigerslevvej 144: ca. 789 m i luftlinje.\nKilde: OpenStreetMap",
+        "name": "Vigerslevvej / Vigerslev Alle - busknudepunkt: bus 1A, 10 & 11 (789 m)",
+        "description": "Adresse: Vigerslevvej ved Vigerslev Alle / Folehaven, 2500 Valby\nBusknudepunkt mod syd med omstigning mellem buslinje 1A, 10 og 11 (stoppestederne i begge retninger ligger omkring krydset, ca. 693-838 m væk).\nAfstand fra Vigerslevvej 144: ca. 789 m i luftlinje.\nKilde: OpenStreetMap",
         "category": "bus",
         "categoryLabel": "Busstoppesteder",
         "source": "manual"
@@ -740,7 +740,7 @@
       },
       "properties": {
         "name": "Danshøj Station (738 m)",
-        "description": "Adresse: Ansgars Allé 20, 2500 Valby\nS-togsstation. Linje B, Bx og F.\nAfstand fra Vigerslevvej 144: ca. 738 m i luftlinje.\nKilde: https://www.dsb.dk/trafikinformation/stationer/danshoj/",
+        "description": "Adresse: Ansgars Alle 20, 2500 Valby\nS-togsstation. Linje B, Bx og F.\nAfstand fra Vigerslevvej 144: ca. 738 m i luftlinje.\nKilde: https://www.dsb.dk/trafikinformation/stationer/danshoj/",
         "category": "train",
         "categoryLabel": "Togstationer",
         "source": "manual"
@@ -1057,7 +1057,7 @@
     {
       "type": "Feature",
       "properties": {
-        "name": "Vigerslev Allé",
+        "name": "Vigerslev Alle",
         "description": "Togstationer\nAfstand fra Vigerslevvej 144: ca. 1041 m i luftlinje.\nKilde: OpenStreetMap.\nhttps://www.openstreetmap.org/",
         "category": "train",
         "categoryLabel": "Togstationer",

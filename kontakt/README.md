@@ -17,8 +17,8 @@ Siden er opbygget i to hovedsektioner med et ensartet responsivt kortgitter (`.c
 | `#bestyrelsen` | **Bestyrelsen** | Overordnet drift, husorden, vedtægter, generalforsamling, kælderrum og parkering | E-mail (`bestyrelsen@skyttegaardvej.dk`) |
 | `#deas` | **DEAS A/S** | Ejendomsadministration, fællesudgifter, regnskab, ejerskifte og forsikringssager | E-mail (`Kundeteam1@deas.dk` / `SANW@deas.dk`), tlf. `70 30 20 20`, DEAS Selvbetjening (anmeld skade) |
 | `#protector` | **Protector Forsikring** | Ejendommens bygningsforsikring | Vejledning til skadeanmeldelse, hjemmeside |
-| `#ista` | **ISTA Danmark A/S** | Vand- og varmemålere samt forbrugsregnskaber | E-mail (`ista@ista.dk`), tlf. `77 32 33 34` |
-| `#hofor` | **HOFOR** | Fjernvarme og vandforsyning i København | E-mail (`kundeservice@hofor.dk`), tlf. `33 95 33 95` |
+| `#ista` | **ISTA Danmark A/S** | Vand- og varmemålere samt forbrugsregnskaber | E-mail (`ista@ista.dk`), tlf. `77 32 33 34`, **Vejledning til login** (`/ista-login/`) |
+| `#hofor` | **HOFOR** | Fjernvarme og vandforsyning i København | E-mail (`kundeservice@hofor.dk`), tlf. `33 95 33 95`, **Vejledning til login** (`/hofor-login/`) |
 | `#fld` | **Finn L. & Davidsen A/S** | Autoriseret VVS, el-arbejde, stigerørslukning og døgnvagt | E-mail (`salg@fld.dk`), tlf. `70 12 20 20` |
 | `#fiva` | **Andelsvaskeriforeningen FIVA** | Selvstændig andelsvaskeriforening i kælderen under Skyttegårdvej 9 | E-mail (`vaskeri@skyttegaardvej.dk`), download af vedtægter (`dokumenter/forening/fiva-vedtaegter-2012.doc`) |
 | `#hebsoe` | **Hebsoe Rengøring** | Trappevask, renholdelse af fællesarealer og have-/gårdarbejde (kontakt sker kun via bestyrelsen) | Informationskort |
@@ -54,7 +54,7 @@ Siden er opbygget i to hovedsektioner med et ensartet responsivt kortgitter (`.c
 ## Retningslinjer ved opdatering
 
 1. **Bevar eksisterende anker-ID'er:** Både `/vedligeholdelse/`, `/affald-storskrald/`, `/generalforsamling/`, `/parkering/` og chatbottens `knowledge.json` linker direkte til `#id`-ankre her på siden.
-2. **Verificér eksterne links:** Kontrollér altid telefonnumre, e-mailadresser og portal-URL'er ved leverandørskifte.
+2. **Verificer eksterne links:** Kontroller altid telefonnumre, e-mailadresser og portal-URL'er ved leverandørskifte.
 3. **Chatbot-opdatering:** Ændringer på `kontakt/index.html` udløser automatisk opdatering af chatbottens vidensdatabase via `.github/workflows/update-chatbot-knowledge.yml`.
 
 ---

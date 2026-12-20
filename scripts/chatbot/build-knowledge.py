@@ -52,7 +52,7 @@ DOMAIN_SCENARIO_KEYWORDS: list[tuple[str, list[str]]] = [
         ],
     ),
     (
-        r"yderdøre|aflåst|låste døre|nøglebrik|nøglekort|adgangssystem|entredør|entrédøre|kælderdør|gadedør",
+        r"yderdøre|aflåst|låste døre|nøglebrik|nøglekort|adgangssystem|entredør|entredøre|entrédøre|kælderdør|gadedør",
         [
             "ubudne gæster", "fremmede", "sikkerhed", "indbrud", "låse døre", "spærring",
             "mistet brik", "opgangsdør", "kælderdør",
@@ -483,7 +483,7 @@ def chunks_with_metadata(rel: str, text: str, size: int, overlap: int) -> list[d
             res.append({
                 "title": "Forside - Om Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148",
                 "content": " ".join(p for p in [welcome, board] if p),
-                "keywords": ["ejerforening", "valby", "69 ejerlejligheder", "deas", "bestyrelse", "cykelkælder", "cykelparkering", "kælderrum", "gårdareal", "fællesarealer"],
+                "keywords": ["ejerforening", "valby", "69 ejerlejligheder", "deas", "bestyrelse", "cykelkælder", "cykelparkering", "kælderrum", "loftsrum", "depotrum", "brugsret", "gårdareal", "fællesarealer"],
                 "topic": "overview",
             })
         if area:
@@ -507,12 +507,12 @@ def chunks_with_metadata(rel: str, text: str, size: int, overlap: int) -> list[d
             }]
 
     if posix_rel == "kaelderrum/index.html":
-        gen = slice_between("Generel information", {"Oversigt over kælderrum", "Henvendelse om kælderrum"})
+        rental = slice_between("Ekstra kælderrum til leje", {"Oversigt over kælderrum", "Henvendelse om kælderrum"})
         terms = slice_between("Lejevilkår & priser", {"Oversigt over kælderrum", "Henvendelse om kælderrum"})
-        combined = " ".join(p for p in [gen, terms] if p) or clean_price_placeholders(re.sub(r"Oversigt over kælderrum.*", "", " ".join(l for l in lines if l), flags=re.S))
+        combined = rental or terms or clean_price_placeholders(re.sub(r"Oversigt over kælderrum.*", "", " ".join(l for l in lines if l), flags=re.S))
         if combined.strip():
             return [{
-                "title": "Kælderrum - leje af ekstra kælderrum, venteliste og vilkår",
+                "title": "Leje af ekstra kælderrum - vilkår, priser og venteliste",
                 "content": clean_price_placeholders(combined.strip()),
                 "keywords": ["kælderrum", "kælder", "ekstra kælderrum", "leje", "venteliste", "opbevaring", "prisblad", "forsikring"],
                 "topic": "storage",
@@ -808,7 +808,7 @@ def enrich_new_entries_with_gemini(entries: list[dict[str, Any]], existing_cache
                     "Du er vidensarkitekt for en dansk ejerforening. Giv hvert dokumentafsnit 4-8 "
                     "hverdags-nøgleord eller typiske spørgsmålsord på dansk (f.eks. 'vandskade', "
                     "'cykelkælder', 'ubudne gæster', 'airbnb', 'sprunget rør'), som beboere ville "
-                    "skrive, når de søger efter dette indhold. Returnér JSON.\n\n"
+                    "skrive, når de søger efter dette indhold. Returner JSON.\n\n"
                     + json.dumps(compact, ensure_ascii=False)
                 )
             }]

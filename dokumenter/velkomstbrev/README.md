@@ -8,15 +8,21 @@ Denne mappe indeholder det officielle velkomstbrev til nye ejere og beboere i **
 
 | Fil | Format | Formål og indhold |
 |---|---|---|
-| `velkomstbrev.pdf` | PDF-dokument | **Velkomstbrev til tilflyttere.** Samler en kort introduktion til ejendommen, bestyrelsen, ejendomsadministrationen (DEAS), adgangsforhold (nøglebrikker, dørtelefoner), affalds- og storskraldsrum, vaskeri (FIVA), parkering samt henvisning til hjemmesiden `skyttegaardvej.dk`. |
+| `velkomstbrev.pdf` | PDF-dokument | **Velkomstbrev til tilflyttere.** 7-siders guide med enkel forside, hurtigt overblik med QR-kode, klikbar indholdsfortegnelse samt introduktion til ejendommen (inkl. brugsret til kælder-/loftsrum), bestyrelsen, DEAS (`Kundeteam1@deas.dk` / `SANW@deas.dk`), loginvejledninger til ISTA og HOFOR, adgangsforhold (nøglebrikker, dørtelefoner), affalds- og storskraldsrum, vaskeri (FIVA), parkering, kælderrum og vedligeholdelse/indbrud/forsikring, husorden/vedtægter, udlejning samt generalforsamling og prisblad. |
 
 ---
 
-## Retningslinjer for vedligeholdelse
+## Generering og vedligeholdelse
 
-1. **Overensstemmelse med hjemmesiden:** Sørg for at oplysninger om kontaktadresser, affaldsregler, nøglebrikker, parkering og udlejning i `velkomstbrev.pdf` stemmer overens med de gældende tekster på `skyttegaardvej.dk`, `Husorden.pdf` og `Vedtægter.docx`.
+`velkomstbrev.pdf` dannes ud fra `scripts/generate-velkomstbrev-pdf.mjs`:
+
+```bash
+node scripts/generate-velkomstbrev-pdf.mjs
+```
+
+1. **Overensstemmelse med hjemmesiden:** Sørg for at oplysninger om kontaktadresser, loginvejledninger, affaldsregler, nøglebrikker, parkering, kælderrum, vedligeholdelse og udlejning i `scripts/generate-velkomstbrev-pdf.mjs` og `velkomstbrev.pdf` stemmer overens med `skyttegaardvej.dk`, `Husorden.pdf` og `Vedtægter.docx`.
 2. **Ingen priser i fast tekst hvor det ikke er nødvendigt:** Henvis så vidt muligt til det dynamiske prisblad på `/generalforsamling/#prisblad`, så velkomstbrevet ikke forældes ved takstændringer.
-3. **Tekstsøgbar PDF:** Gem altid dokumentet med indbygget tekstlag (ikke som rent billede) og uden følsomme personoplysninger.
+3. **Tekstsøgbar PDF:** Generer altid PDF'en via scriptet, så teksten forbliver fuldt søgbar, med aktive links og uden følsomme personoplysninger.
 
 ---
 

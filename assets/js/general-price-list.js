@@ -5,6 +5,7 @@
   const REPOSITORY = "bestyrelsen";
   const BRANCH = "main";
   const API_VERSION = "2026-03-10";
+  const RAW_URL = `https://raw.githubusercontent.com/${OWNER}/${REPOSITORY}/${encodeURIComponent(BRANCH)}/generalforsamling/prisblad.json`;
   const DATA_URL = `https://api.github.com/repos/${OWNER}/${REPOSITORY}/contents/generalforsamling/prisblad.json?ref=${encodeURIComponent(BRANCH)}`;
   const tableBody = document.getElementById("price-table-body");
   const updatedLabel = document.getElementById("price-last-updated");
@@ -39,20 +40,34 @@
 
   async function loadPriceList() {
     const cacheBuster = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-    const response = await fetch(`${DATA_URL}&_=${cacheBuster}`, {
-      headers: {
-        Accept: "application/vnd.github.raw+json",
-        "X-GitHub-Api-Version": API_VERSION
-      },
-      cache: "no-store"
-    });
-    if (!response.ok) {
-      if (response.status === 403 && response.headers?.get("X-RateLimit-Remaining") === "0") {
-        throw new Error("GitHubs offentlige API har midlertidigt nået sin grænse.");
-      }
-      throw new Error(`Prisbladet kunne ikke indlæses (HTTP ${response.status}).`);
+    let data = null;
+    try {
+      const rawResponse = await fetch(`${RAW_URL}?_=${cacheBuster}`);
+      if (rawResponse.ok) data = await rawResponse.json();
+    } catch (_rawError) {
+      // Falder tilbage til GitHub REST API nedenfor.
     }
-    const data = await response.json();
+
+    if (!data) {
+      let response;
+      try {
+        response = await fetch(`${DATA_URL}&_=${cacheBuster}`, {
+          headers: {
+            Accept: "application/vnd.github.raw+json",
+            "X-GitHub-Api-Version": API_VERSION
+          }
+        });
+      } catch (_apiError) {
+        throw new Error("Prisbladet kunne ikke hentes lige nu.");
+      }
+      if (!response.ok) {
+        if (response.status === 403 && response.headers?.get("X-RateLimit-Remaining") === "0") {
+          throw new Error("GitHubs offentlige API har midlertidigt nået sin grænse.");
+        }
+        throw new Error(`Prisbladet kunne ikke indlæses (HTTP ${response.status}).`);
+      }
+      data = await response.json();
+    }
     validatePriceData(data);
     return data;
   }

@@ -108,7 +108,7 @@ Hjemmesiden fungerer som den samlede digitale informationsportal, dokumentplatfo
 
 ## Dataflow med `Vigerslev-Skyttegard/bestyrelsen`
 
-For at undgå at udsætte hjemmesidens statiske kildekode for hyppige datacommits opbevares alle løbende driftsdata i det separate repository **`Vigerslev-Skyttegard/bestyrelsen`**, hvorfra offentlige sider læser via GitHub REST API (`Accept: application/vnd.github.raw+json`, `X-GitHub-Api-Version: 2026-03-10`):
+For at undgå at udsætte hjemmesidens statiske kildekode for hyppige datacommits opbevares alle løbende driftsdata i det separate repository **`Vigerslev-Skyttegard/bestyrelsen`**, hvorfra offentlige sider primært læser via `raw.githubusercontent.com` (med GitHub REST API uden `cache: "no-store"` som fallback):
 
 | Datafil i `Vigerslev-Skyttegard/bestyrelsen` | Bruges af på hjemmesiden | Opdateres via workflow i `bestyrelsen` |
 |---|---|---|

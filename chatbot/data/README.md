@@ -35,7 +35,7 @@ Kør altid alle tre trin fra repositoryets rod efter kildeændringer:
 # 1. Genopbyg vidensbasen fra kilderne i knowledge-config.json
 python3 scripts/chatbot/build-knowledge.py
 
-# 2. Validér JSON-skema, unikke ID'er, URL'er og centrale emner
+# 2. Valider JSON-skema, unikke ID'er, URL'er og centrale emner
 python3 scripts/chatbot/validate-knowledge.py
 
 # 3. Kør regressionstest direkte mod frontend-søgemotoren i assets/js/chatbot.js

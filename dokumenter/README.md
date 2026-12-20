@@ -12,6 +12,7 @@ Alle dokumenter leveres som direkte tilgængelige statiske filer fra GitHub Page
 |---|---|---|
 | [`forening/`](forening/README.md) | Overordnede foreningsdokumenter og historiske vedtægtsfiler (`fiva-vedtaegter-2012.doc`, arkiveret `Vedtægter.pdf`, `ny-vedtaegter.pdf` m.fl.). | `/kontakt/#fiva` |
 | [`generalforsamling/`](generalforsamling/README.md) | Referater (2022–2026), reviderede årsregnskaber (1996–2027) samt historisk prisblad (`prisblad-2026.pdf`). | `/generalforsamling/` |
+| [`ista/`](ista/README.md) | Officielle PDF-vejledninger til ISTA EcoTrend-appen (`ISTA-EcoTrend-Guide-Dansk.pdf`, `ISTA-EcoTrend-Guide-English.pdf`). | `/ista-login/` |
 | [`udlejning/`](udlejning/README.md) | Officiel udlejningsblanket til anmeldelse af lejemål i både PDF- og Word-format (`udlejningsblanket.pdf`, `udlejningsblanket.docx`). | `/udlejning/#blanket` |
 | [`velkomstbrev/`](velkomstbrev/README.md) | Velkomstbrev til nye ejere og beboere (`velkomstbrev.pdf`). | Velkomstmateriale |
 

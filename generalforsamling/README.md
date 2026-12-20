@@ -31,7 +31,7 @@ Generalforsamlingen er foreningens øverste myndighed og afholdes ordinært hver
 
 ### 5. Gældende prisblad (`#prisblad`)
 - **Live HTML-tabel (`#price-table-body`):** Indlæses og bygges automatisk i browseren af `assets/js/general-price-list.js`.
-- **Autoritativ datakilde:** `Vigerslev-Skyttegard/bestyrelsen/generalforsamling/prisblad.json` via GitHub REST API (`Accept: application/vnd.github.raw+json`, `X-GitHub-Api-Version: 2026-03-10`).
+- **Autoritativ datakilde:** `Vigerslev-Skyttegard/bestyrelsen/generalforsamling/prisblad.json` via `raw.githubusercontent.com` (med GitHub REST API som fallback).
 - **Indeksregulering:** `assets/js/cellar-pricing.js` (`EfoCellarPricing`) beregner automatisk gældende priser inkl. evt. årlig procentregulering (f.eks. +2 % hvert år pr. 1. januar fra basisår 2026 for kælderrumsleje `price-008`) og viser forklaringsnote under posten samt tidsstempel i `#price-last-updated`.
 - **Historisk PDF:** `dokumenter/generalforsamling/prisblad-2026.pdf` opbevares som historisk bilag, mens prisbladet på siden altid viser den seneste live-version fra bestyrelsens datalager.
 
@@ -40,7 +40,7 @@ Generalforsamlingen er foreningens øverste myndighed og afholdes ordinært hver
 ## Retningslinjer ved nye generalforsamlinger
 
 1. **Referater og regnskaber:**
-   - Placér nye filer i henholdsvis `dokumenter/generalforsamling/referater/` og `dokumenter/generalforsamling/regnskab/`.
+   - Placer nye filer i henholdsvis `dokumenter/generalforsamling/referater/` og `dokumenter/generalforsamling/regnskab/`.
    - Overhold navngivningskonventionen (`YYYY-gf-referat.pdf`, `YYYY-xgf-referat.pdf`, `YYYY-regnskab.pdf`).
    - Sørg for, at PDF-filerne er tekstsøgbare (OCR) og fri for fortrolige restancelister eller personoplysninger (GDPR).
 2. **Opdatering af `index.html`:**

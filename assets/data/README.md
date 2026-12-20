@@ -51,7 +51,7 @@ Denne mappe indeholder de geografiske datasæt, der driver det interaktive cirku
 
 ## Sådan opdateres kortdata
 
-1. **Redigér ikke `ejerforeningen-omraadekort.geojson` manuelt**, da filen overskrives ved næste kørsel af genereringsscriptet.
+1. **Rediger ikke `ejerforeningen-omraadekort.geojson` manuelt**, da filen overskrives ved næste kørsel af genereringsscriptet.
 2. **Tilføj eller ret faste punkter** i `assets/data/ejerforeningen-omraadekort-manual.geojson`.
 3. **Kør opdateringsscriptet lokalt** (kræver internetadgang til Overpass API):
    ```bash

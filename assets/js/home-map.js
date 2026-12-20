@@ -300,7 +300,7 @@
       console.error("Områdekort:", error);
 
       mapElement.textContent =
-        "Kortet kunne ikke indlæses. Kontrollér, at kortdatafilen ligger i assets/data/.";
+        "Kortet kunne ikke indlæses. Kontroller, at kortdatafilen ligger i assets/data/.";
 
       mapElement.classList.add("home-map-error");
     });

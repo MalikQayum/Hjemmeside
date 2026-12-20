@@ -23,7 +23,7 @@ I henhold til ejerforeningens tinglyste vedtægter (§ 30) gælder strenge ramme
 ### 3. Betingelser og ejerens fortsatte ansvar (§ 24)
 - **Lejers forpligtelser:** Lejeren skal overholde foreningens gældende vedtægter og husorden på lige fod med ejere.
 - **Kommunikationsvej:** Al formel dialog med DEAS A/S og bestyrelsen foregår udelukkende gennem lejlighedens ejer – aldrig direkte med lejeren.
-- **Værelsesfremleje:** Udlejning af enkelte værelser er tilladt, så længe ejeren fortsat selv bebor mindst ét værelse, og det samlede antal beboere (inkl. børn) ikke overstiger antallet af værelser i lejligheden.
+- **Værelsesfremleje:** Udlejning af enkelte værelser er tilladt, så længe ejeren fortsat selv bebor mindst et værelse, og det samlede antal beboere (inkl. børn) ikke overstiger antallet af værelser i lejligheden.
 - **Ejerens hæftelse (§ 24):** Ejeren hæfter for lejers adfærd og eventuelle skader eller gebyrer. Ved gentagne husordensovertrædelser eller retsstridig adfærd kan foreningen efter 3 måneders frist overtage ejerens udlejerbeføjelser til at opsige eller ophæve lejemålet.
 
 ---

@@ -26,7 +26,7 @@ Formularen sikrer ensartede og fejlfri indberetninger til bestyrelsen:
 
 ## Generering af PDF-opslaget (`kaelderrumsliste-opslag.pdf`)
 
-PDF-opslaget på én A4-side dannes af scriptet `scripts/generate-kaelderrumsliste-pdf.mjs` ved hjælp af bibliotekerne `pdfkit` og `qrcode` (vektor-QR-kode med høj fejlkorrektion samt indlejrede DejaVu-fonte fra Linux):
+PDF-opslaget på en A4-side dannes af scriptet `scripts/generate-kaelderrumsliste-pdf.mjs` ved hjælp af bibliotekerne `pdfkit` og `qrcode` (vektor-QR-kode med høj fejlkorrektion samt indlejrede DejaVu-fonte fra Linux):
 - Indeholder både **DANSK** og **ENGLISH** spalte side om side.
 - Linkes direkte fra fanen **Kælder/depotrum** i bestyrelsens administrationsportal (`/bestyrelsen/`).
 

@@ -10,6 +10,7 @@
   const updatedLabel = document.getElementById("parking-updated");
   if (!tableWrap || !updatedLabel) return;
 
+  const RAW_URL = "https://raw.githubusercontent.com/Vigerslev-Skyttegard/bestyrelsen/main/parkering/data.json";
   const DATA_URL = "https://api.github.com/repos/Vigerslev-Skyttegard/bestyrelsen/contents/parkering/data.json?ref=main";
   const GITHUB_API_VERSION = "2026-03-10";
   const EXPECTED_ROW_COUNT = 69;
@@ -196,21 +197,31 @@
 
   async function loadData() {
     const cacheBuster = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-    const url = `${DATA_URL}&_=${cacheBuster}`;
-    const response = await fetch(url, {
-      headers: {
-        Accept: "application/vnd.github.raw+json",
-        "X-GitHub-Api-Version": GITHUB_API_VERSION
-      },
-      cache: "no-store"
-    });
+    try {
+      const rawResponse = await fetch(`${RAW_URL}?_=${cacheBuster}`);
+      if (rawResponse.ok) return rawResponse.json();
+    } catch (_rawError) {
+      // Falder tilbage til GitHub REST API nedenfor.
+    }
+
+    let response;
+    try {
+      response = await fetch(`${DATA_URL}&_=${cacheBuster}`, {
+        headers: {
+          Accept: "application/vnd.github.raw+json",
+          "X-GitHub-Api-Version": GITHUB_API_VERSION
+        }
+      });
+    } catch (_apiError) {
+      throw new Error("Ventelisten kunne ikke hentes lige nu. Prøv igen senere.");
+    }
 
     if (!response.ok) {
       if (response.status === 403 && response.headers?.get("X-RateLimit-Remaining") === "0") {
         throw new Error("GitHubs offentlige API har midlertidigt nået sin grænse. Prøv igen om lidt.");
       }
       if (response.status === 404) {
-        throw new Error("Parkeringsdata blev ikke fundet. Kontrollér, at repositoryet Vigerslev-Skyttegard/bestyrelsen er offentligt, og at parkering/data.json ligger på main.");
+        throw new Error("Parkeringsdata blev ikke fundet. Kontroller, at repositoryet Vigerslev-Skyttegard/bestyrelsen er offentligt, og at parkering/data.json ligger på main.");
       }
       throw new Error(`Ventelisten kunne ikke hentes (HTTP ${response.status}).`);
     }
@@ -227,7 +238,7 @@
       const data = await loadData();
       renderTable(data);
     } catch (error) {
-      console.error("Parkeringssiden kunne ikke indlæse data:", error);
+      console.warn("Parkeringssiden kunne ikke indlæse data:", error);
       const message = document.createElement("p");
       message.className = "parking-load-error";
       message.setAttribute("role", "alert");

@@ -17,6 +17,7 @@ Ejeren har den fulde vedligeholdelses-, reparations- og fornyelsespligt inde i e
 - **Elinstallationer:** Lejlighedens egne ledninger, stikkontakter, afbrydere og gruppetavle (henviser til autoriseret el-partner hos Finn L. & Davidsen via `/kontakt/#fld`).
 - **Indvendige rør og forgreninger:** Alle vand-, varme- og afløbsrør inde i lejligheden regnet fra og med den individuelle forgrening efter ejendommens fælles lodrette hovedrør.
 - **Sanitet & radiatorer:** Blandingsbatterier, haner, toiletter, cisterner, radiatorer og varmefordelingsmålere (henviser til FLD og målerservice hos ISTA via `/kontakt/#ista`).
+- **Kælderrum (egen hængelås, tyveri og selvforskyldte skader):** Egne hængelåse, tyveri af opbevarede ejendele (indboforsikring) samt selvforskyldte skader som boring eller anden beskadigelse af vægge i både almindelige depotrum og ekstra lejede kælderrum (*Ejerens/lejerens eget ansvar*).
 
 #### Højre kolonne: Udvendig og fælles vedligeholdelse (Foreningens ansvar)
 Ejerforeningen vedligeholder og fornyer bygningens klimaskærm og fælles hovedinstallationer:
@@ -24,6 +25,7 @@ Ejerforeningen vedligeholder og fornyer bygningens klimaskærm og fælles hovedi
 - **Fælles hovedforsyningslinjer (§ 26, stk. 1):** Ejendommens fælles lodrette hovedstigstrenge (vand og varme) samt fælles lodrette faldstammer frem til den enkelte lejligheds individuelle forgrening.
 - **Udvendige døre & vinduer:** Hoved-/opgangsdøre, kælder-/bagdøre og udvendig vedligeholdelse/maling af vinduer.
 - **Fællesarealer:** Trappeopgange, kældre, cykelrum og grønne gårdområder (ugentlig renholdelse af Hebsoe Rengøring).
+- **Kælderrum (vægge og integrerede låse):** Vægge i både almindelige depotrum og ekstra lejede kælderrum samt eventuelle integrerede dørlåse (låsekasse, hvor nøglen følger rummet), også ved indbrud.
 - **Adgangskontrol & dørtelefoner:** Hoveddørlåse, elektroniske dørtelefoner og nøglebrik-læsere (link til `/noegler/` og `/kontakt/#bestyrelsen`).
 
 ---
@@ -40,7 +42,7 @@ Tydelig tjekliste til ejere og håndværkere ved VVS-arbejde på stigstrenge:
 ### 3. Forsikring og skadeanmeldelse (`#forsikring`)
 
 - **Ejendommens bygningsforsikring:** Tegnet hos **Protector Forsikring**. Dækker selve bygningen, faste bygningsdele og fælles installationer efter forsikringspolicens gældende vilkår. Konkret dækning afgøres altid af forsikringsselskabet ud fra skadens årsag, placering og policevilkår (almindeligt slid eller manglende vedligeholdelse af ejerens egne forgreninger/sanitet er typisk ikke dækket).
-- **Egen indboforsikring:** Hver beboer skal selv have en privat indboforsikring til dækning af løsøre, inventar og ejendele i lejlighed og kælderrum.
+- **Egen indboforsikring:** Hver beboer skal selv have en privat indboforsikring til dækning af løsøre, inventar og ejendele i lejlighed og kælderrum (herunder ved tyveri og beskadigelse af egen hængelås).
 - **Skadeanmeldelse og selvrisiko (`price-007`):**
   - Direkte link til **DEAS Selvbetjening** (`anmeld-forsikringsskade`) og **Protector Forsikring**s skadesvejledning.
   - Den gældende selvrisiko ved dækket selvforskyldt skade indlæses dynamisk fra `Vigerslev-Skyttegard/bestyrelsen/generalforsamling/prisblad.json` (`price-007`).
