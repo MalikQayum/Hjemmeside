@@ -54,10 +54,6 @@ Samtlige scripts afvikles direkte i brugerens browser uden eksterne build-trinsk
 - **`bestyrelsen.js`:**
   - Driver hele den beskyttede administrationsportal `/bestyrelsen/` (GitHub PAT-login i hukommelsen, 5 administrationsfaner, validering, polling af `workflow_dispatch`-kørsler i `Vigerslev-Skyttegard/bestyrelsen`).
 
-### 5. Ældre / udfasede hjælpescripts
-- **`excel-viewer.js` & `parking-waitlist.js`:**
-  - Tidligere SheetJS/Excel-baseret visning og farvekodning af `Venteliste Parkering.xlsx`. Erstattet i aktiv drift af den JSON-baserede `parking-overview.js`, men bevaret i mappen for kompatibilitet/reference.
-
 ---
 
 ## Retningslinjer for JavaScript-udvikling

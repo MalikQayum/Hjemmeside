@@ -31,8 +31,6 @@ Denne mappe indeholder `index.html`, den offentlige informations-, henvendelses-
 - **Tabelvisning:** Viser alle **69 faste adresser** i foreningen med kolonner for adresse, Bil (ventelistedato eller registreringsstatus) og MC/scooter, samt tidspunkt for seneste opdatering (`#parking-updated`).
 - **Sikkerhed & letvægtsformat:** Erstatter tidligere afhængighed af lokale Excel-regneark og SheetJS med letvægts-JSON, strikt skemavalidering (præcis 69 rækker) og mobiloptimeret visning.
 
-*(Bemærk: De ældre hjælpescripts `assets/js/excel-viewer.js`, `assets/js/parking-waitlist.js` og `assets/css/excel-viewer.css` ligger stadig i `assets/` som tidligere Excel-baseret løsning, men bruges ikke af den aktive `parkering/index.html`.)*
-
 ---
 
 ## Administration og opdatering

@@ -179,30 +179,52 @@ document.addEventListener("DOMContentLoaded", () => {
       window.location.href = mailtoUrl;
 
       if (statusContainer) {
-        statusContainer.innerHTML = `
-          <h4><span class="icon solid fa-check-circle"></span> E-mail klargjort</h4>
-          <p>Dit e-mailprogram åbner med emnet <strong>"${subject}"</strong> og dine oplysninger forudfyldt til <strong>${recipient}</strong>.</p>
-          <div class="status-actions">
-            <a href="${mailtoUrl}" class="button primary small icon solid fa-envelope">Åbn e-mail igen</a>
-            <button type="button" class="button small icon solid fa-copy copy-body-btn">Kopier teksten</button>
-          </div>
-        `;
-        statusContainer.classList.add("is-visible");
+        const heading = document.createElement("h4");
+        const checkIcon = document.createElement("span");
+        checkIcon.className = "icon solid fa-check-circle";
+        checkIcon.setAttribute("aria-hidden", "true");
+        heading.append(checkIcon, document.createTextNode(" E-mail klargjort"));
 
-        const copyBtn = statusContainer.querySelector(".copy-body-btn");
-        if (copyBtn) {
-          copyBtn.addEventListener("click", () => {
-            navigator.clipboard.writeText(bodyLines).then(() => {
-              copyBtn.textContent = "Kopieret!";
-              setTimeout(() => {
-                copyBtn.textContent = "Kopier teksten";
-              }, 2000);
-            });
+        const summary = document.createElement("p");
+        const subjectEl = document.createElement("strong");
+        subjectEl.textContent = `"${subject}"`;
+        const recipientEl = document.createElement("strong");
+        recipientEl.textContent = recipient;
+        summary.append(
+          document.createTextNode("Dit e-mailprogram åbner med emnet "),
+          subjectEl,
+          document.createTextNode(" og dine oplysninger forudfyldt til "),
+          recipientEl,
+          document.createTextNode(".")
+        );
+
+        const actions = document.createElement("div");
+        actions.className = "status-actions";
+
+        const mailLink = document.createElement("a");
+        mailLink.href = mailtoUrl;
+        mailLink.className = "button primary small icon solid fa-envelope";
+        mailLink.textContent = "Åbn e-mail igen";
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "button small icon solid fa-copy copy-body-btn";
+        copyBtn.textContent = "Kopier teksten";
+        copyBtn.addEventListener("click", () => {
+          navigator.clipboard.writeText(bodyLines).then(() => {
+            copyBtn.textContent = "Kopieret!";
+            setTimeout(() => {
+              copyBtn.textContent = "Kopier teksten";
+            }, 2000);
           });
-        }
+        });
+
+        actions.append(mailLink, copyBtn);
+        statusContainer.replaceChildren(heading, summary, actions);
+        statusContainer.classList.add("is-visible");
       }
     });
   });
 });
 
-/* Sidst opdateret: 2026-11-18 */
+/* Sidst opdateret: 2026-12-20 */

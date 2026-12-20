@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T04:09:19.641322+00:00",
+  "generated_at": "2026-12-20T06:51:11.880931+00:00",
   "source_count": 13,
   "chunk_count": 72,
   "documents": [
@@ -84,9 +84,9 @@
       "topic": "area"
     },
     {
-      "id": "10002521a6aa4456",
+      "id": "e1711f15e6174a4c",
       "title": "Husorden og vedtægter | Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148",
-      "content": "Husorden og vedtægter | Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148\nEjerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148\nHusorden og vedtægter\nVigtige dokumenter for ejere og beboere.\nHusorden\nEjerforeningens gældende husorden....\nVedtægter\nEjerforeningens gældende vedtægter....",
+      "content": "Husorden og vedtægter | Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148\nEjerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148\nHusorden og vedtægter\nVigtige dokumenter for ejere og beboere.\nHusorden\nEjerforeningens gældende husorden.\nBemærk om husdyr:\nI den ældre\nHusorden\nstår et generelt forbud mod husdyr (punkt 6). I foreningens gældende\nVedtægter\n(2026) § 32, stk. 2–3 fremgår det, at husdyr kræver bestyrelsens skriftlige samtykke – dog må ejere, der erhverver deres ejerlejlighed den\n1. august 2026 eller senere, ikke holde eller anskaffe sig husdyr....\nVedtægter\nEjerforeningens gældende vedtægter....",
       "source": {
         "file": "husorden-vedtaegter/index.html",
         "url": "/husorden-vedtaegter/"
@@ -96,18 +96,30 @@
       "keywords": [
         "144",
         "148",
+        "30 dage",
+        "4 udlejninger",
+        "airbnb",
+        "beboelse",
         "beboere",
+        "bemærk",
         "dokumenter",
         "ejere",
         "ejerforeningen",
         "ejerforeningens",
+        "ferieudlejning",
+        "fremleje",
         "gældende",
+        "husdyr",
         "husorden",
+        "lejekontrakt",
         "skyttegårdvej",
+        "står",
+        "udlejningsblanket",
         "vedtaegter",
         "vedtægter",
         "vigerslevvej",
-        "vigtige"
+        "vigtige",
+        "ældre"
       ]
     },
     {
@@ -237,9 +249,9 @@
       "topic": "prices"
     },
     {
-      "id": "1d87d55f2a6946f7",
+      "id": "c55b63973138575b",
       "title": "Kælderrum - leje af ekstra kælderrum, venteliste og vilkår",
-      "content": "Ejerforeningen råder over et antal ekstra kælderrum i ejendommens kældre, som kan lejes af foreningens beboere til opbevaring. Ledige kælderrum & Venteliste Da efterspørgslen på kælderrum varierer, fører bestyrelsen en samlet venteliste i datorækkefølge. Du skriver dig blot op på ventelisten – når et kælderrum bliver ledigt, tilbydes det af bestyrelsen efter rækkefølgen. Lejevilkår & Priser Månedlig leje: Lejen er fastsat i det gældende prisblad efter rummets faste areal (jf. det gældende prisblad ) og opkræves månedligt sammen med fællesudgifterne via DEAS. Prisen reguleres automatisk pr. 1. januar efter gældende sats i prisbladet. Brugsret: Kælderrummet må kun benyttes af beboere i ejerforeningen og må ikke fremlejes. Sikkerhed: Kælderrum skal holdes aflåst, og opbevaring sker på eget ansvar (dækkes af din indbo- eller husstandsforsikring). Månedlig leje: Lejen er fastsat i det gældende prisblad efter rummets faste areal (jf. det gældende prisblad ) og opkræves månedligt sammen med fællesudgifterne via DEAS. Prisen reguleres automatisk pr. 1. januar efter gældende sats i prisbladet. Brugsret: Kælderrummet må kun benyttes af beboere i ejerforeningen og må ikke fremlejes. Sikkerhed: Kælderrum skal holdes aflåst, og opbevaring sker på eget ansvar (dækkes af din indbo- eller husstandsforsikring).",
+      "content": "Ejerforeningen råder over 69 almindelige depotrum (tilknyttet lejlighederne) samt 11 ekstra kælderrum til leje (3–27 m²), som kan lejes af foreningens beboere til opbevaring. Ledige kælderrum & Venteliste Da efterspørgslen på kælderrum varierer, fører bestyrelsen en samlet venteliste i datorækkefølge. Du skriver dig blot op på ventelisten – når et kælderrum bliver ledigt, tilbydes det af bestyrelsen efter rækkefølgen. Lejevilkår & Priser Månedlig leje: Lejen er fastsat i det gældende prisblad efter rummets faste areal (jf. det gældende prisblad ) og opkræves månedligt sammen med fællesudgifterne via DEAS. Prisen reguleres automatisk pr. 1. januar efter gældende sats i prisbladet. Anvendelse: Kælderrum må ikke anvendes til erhvervsaktiviteter (jf. vedtægterne § 33, stk. 2). Sikkerhed: Kælderrum skal holdes aflåst, og opbevaring sker på eget ansvar (dækkes af din indbo- eller husstandsforsikring). Månedlig leje: Lejen er fastsat i det gældende prisblad efter rummets faste areal (jf. det gældende prisblad ) og opkræves månedligt sammen med fællesudgifterne via DEAS. Prisen reguleres automatisk pr. 1. januar efter gældende sats i prisbladet. Anvendelse: Kælderrum må ikke anvendes til erhvervsaktiviteter (jf. vedtægterne § 33, stk. 2). Sikkerhed: Kælderrum skal holdes aflåst, og opbevaring sker på eget ansvar (dækkes af din indbo- eller husstandsforsikring).",
       "source": {
         "file": "kaelderrum/index.html",
         "url": "/kaelderrum/"
@@ -250,12 +262,11 @@
         "30 dage",
         "4 udlejninger",
         "airbnb",
-        "antal",
+        "almindelige",
         "beboelse",
         "beboere",
-        "bestyrelsen",
+        "depotrum",
         "efterspørgslen",
-        "ejendommens",
         "ejerforeningen",
         "ekstra",
         "ekstra kælderrum",
@@ -264,33 +275,29 @@
         "forsikring",
         "fremleje",
         "fremmede",
-        "fører",
         "indbrud",
         "kaelderrum",
         "kælder",
         "kælderdør",
         "kælderrum",
-        "kældre",
         "ledige",
         "leje",
-        "leje af rum",
         "lejekontrakt",
         "lejes",
-        "lejevilkår",
+        "lejlighederne",
         "låse døre",
         "mistet brik",
         "opbevaring",
         "opgangsdør",
-        "pris på kælderrum",
         "prisblad",
         "råder",
         "sikkerhed",
         "spærring",
+        "tilknyttet",
         "ubudne gæster",
         "udlejningsblanket",
         "varierer",
-        "venteliste",
-        "venteliste til kælderrum"
+        "venteliste"
       ],
       "topic": "storage"
     },
@@ -468,7 +475,6 @@
         "fld",
         "forbrug",
         "forbrugs",
-        "forbrugsmåler",
         "forsyning",
         "forsyningsselskab",
         "fællesejendom",
@@ -478,7 +484,6 @@
         "hofor",
         "hovedstadsområdets",
         "hvem ejer",
-        "håndværker hjælp",
         "indvendig vedligeholdelse",
         "ista",
         "kontakt",
@@ -486,7 +491,6 @@
         "målere",
         "målerudstyr",
         "opgang",
-        "problemer med vand",
         "radiatorventil",
         "rengøring",
         "står",
@@ -494,14 +498,12 @@
         "udarbejdelse",
         "utæt",
         "vand",
-        "vand og varme",
         "vandhane",
         "vandskade",
         "varme",
         "varmeregnskab",
         "vaskeri",
         "vvs",
-        "vvs akut",
         "årlige"
       ],
       "topic": "partners"
@@ -520,23 +522,17 @@
         "adgang",
         "administrationssystemer",
         "beboere",
-        "beboerlogin",
         "beboerportal",
         "bestyrelsen",
-        "betalingsoverblik",
         "deas",
-        "deas portal",
-        "digital selvbetjening",
         "digitale",
         "dinparkering",
         "direkte",
         "disse",
-        "dokumentarkiv",
         "eksterne",
         "finder",
         "fremmede",
         "herunder",
-        "huslejeopkrævning",
         "indbrud",
         "kontakt",
         "kontaktpersoner",
@@ -652,9 +648,9 @@
       "topic": "cleaning"
     },
     {
-      "id": "1b4070717cd6828d",
+      "id": "044aedfb1e850919",
       "title": "Generalforsamling - indkaldelse, forslag, stemmeret og dagsorden",
-      "content": "Generalforsamlingen er det øverste besluttende organ i Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148. I henhold til foreningens vedtægter (§ 14) afholdes den ordinære generalforsamling hvert år inden den 1. juni. Varsel: Tidspunktet bekendtgøres for medlemmerne med mindst 3 ugers skriftligt varsel. Forslag: Eventuelle forslag fra medlemmerne skal være bestyrelsen i hænde senest 14 dage før generalforsamlingen. Stemmeret & Fuldmagt: Kun foreningens medlemmer har stemmeret, som udøves efter lejlighedens tinglyste fordelingstal. Et medlem kan møde ved skriftlig fuldmagt. Indkaldelsen udsendes skriftligt til samtlige ejere med bilag, årsregnskab og budgetforslag. Den ordinære generalforsamling følger den faste dagsorden fastlagt i foreningens vedtægter: 1. Valg af dirigent og referent 2. Formandens beretning om det forløbne år 3. Bestyrelsens forelæggelse til godkendelse af regnskab for det forgangne år 4. Behandling af bestyrelsens og medlemmernes forslag 5. Bestyrelsens forelæggelse til godkendelse af budgetforslag for det kommende regnskabsår 6. Valg af formand og øvrige bestyrelsesmedlemmer samt suppleanter 7. Valg af administrator (DEAS) 8. Valg af revisor 9. Eventuelt Forslag til næste generalforsamling kan sendes til bestyrelsen.",
+      "content": "Generalforsamlingen er det øverste besluttende organ i Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148. I henhold til foreningens vedtægter (§ 9) afholdes den ordinære generalforsamling hvert år senest 5 måneder efter regnskabsårets udløb (inden udgangen af maj). Varsel: Ordinær generalforsamling indkaldes skriftligt med 4–8 ugers varsel (jf. § 9, stk. 2). Ekstraordinær generalforsamling indkaldes med mindst 2 ugers varsel (jf. § 11, stk. 2). Forslag: Forslag fra ejerne skal være bestyrelsens formand i hænde senest 3 uger før generalforsamlingen (jf. § 10, stk. 2). Forslag inkl. bilag, årsregnskab og budget gøres tilgængelige senest 1 uge før mødet. Stemmeret & Fuldmagt: Enhver ejer har stemmeret. Stemmeretten kan udøves ved skriftlig fuldmagt til en myndig person eller bestyrelsen, dog kan en ejer højst afgive 1 fuldmagtsstemme pr. afstemning (jf. § 12, stk. 2). Referat: Referatet underskrives af dirigenten og bestyrelsesformanden og gøres tilgængeligt senest 4 uger efter generalforsamlingen (jf. § 13, stk. 2). Indkaldelsen udsendes skriftligt til samtlige ejere med bilag, årsregnskab og budgetforslag. Den ordinære generalforsamling følger den faste dagsorden fastlagt i foreningens vedtægter: 1. Valg af dirigent og referent 2. Bestyrelsens beretning for det senest forløbne år 3. Forelæggelse af årsregnskab med revisors påtegning til godkendelse 4. Forslag efter § 10 5. Forelæggelse af budget til godkendelse 6. Valg af medlemmer til bestyrelsen 7. Valg af eventuelle suppleanter til bestyrelsen 8. Valg af revisor 9. Eventuelt Forslag til næste generalforsamling kan sendes til bestyrelsen.",
       "source": {
         "file": "generalforsamling/index.html",
         "url": "/generalforsamling/"
@@ -676,11 +672,11 @@
         "generalforsamlingen",
         "henhold",
         "hvert",
-        "inden",
         "indkaldelse",
-        "juni",
+        "måneder",
         "ordinære",
         "organ",
+        "senest",
         "skyttegårdvej",
         "stemmeret",
         "varsel",
@@ -691,9 +687,9 @@
       "topic": "meeting"
     },
     {
-      "id": "c8d4296f8fc49b52",
+      "id": "c58e12f17809ab11",
       "title": "Generalforsamling - referater, regnskab, budget og prisblad",
-      "content": "På generalforsamlingssiden findes officielle referater fra ordinære (GF) og ekstraordinære (XGF) generalforsamlinger samt årsregnskaber fra 1996 til i dag. Foreningens regnskabsår løber fra 1. januar til 31. december og revideres i samarbejde med DEAS. Prisblad Om Generalforsamlingen Generalforsamlingen er det øverste besluttende organ i Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148. I henhold til foreningens vedtægter (§ 14) afholdes den ordinære generalforsamling hvert år inden den 1. juni. Varsel: Tidspunktet bekendtgøres for medlemmerne med mindst 3 ugers skriftligt varsel. Forslag: Eventuelle forslag fra medlemmerne skal være bestyrelsen i hænde senest 14 dage før generalforsamlingen. Stemmeret & Fuldmagt: Kun foreningens medlemmer har stemmeret, som udøves efter lejlighedens tinglyste fordelingstal. Et medlem kan møde ved skriftlig fuldmagt. Seneste indkaldelser & Dagsorden Indkaldelsen udsendes skriftligt til samtlige ejere med bilag, årsregnskab og budgetforslag. Den ordinære generalforsamling følger den faste dagsorden fastlagt i foreningens vedtægter: 1. Valg af dirigent og referent 2. Formandens beretning om det forløbne år 3. Bestyrelsens forelæggelse til godkendelse af regnskab for det forgangne år 4. Behandling af bestyrelsens og medlemmernes forslag 5. Bestyrelsens forelæggelse til godkendelse af budgetforslag for det kommende regnskabsår 6. Valg af formand og øvrige bestyrelsesmedlemmer samt suppleanter 7. Valg af administrator (DEAS) 8. Valg af revisor 9. Eventuelt Forslag til næste generalforsamling kan sendes til bestyrelsen. Indsend forslag Referater (GF & XGF) Efter generalforsamlingen udfærdiges et officielt referat underskrevet af dirigenten og de tilstedeværende bestyrelsesmedlemmer. Herunder kan du læse eller downloade referater fra både ordinære generalforsamlinger ( GF ) og ekstraordinære generalforsamlinger ( XGF ): XGF Ekstraordinær generalforsamling 2026 Afholdt 10. juni 2026 • 2026-xgf-referat.pdf Åbn Download GF Ordinær generalforsamling 2026 Afholdt 6. maj 2026 • 2026-gf-referat.pdf Åbn Download GF Ordinær generalforsamling 2025 Afholdt 28. april 2025 • 2025-gf-referat.pdf Åbn Download GF Ordinær generalforsamling 2024 Afholdt 6. maj 2024 • 2024-gf-referat.pdf Åbn Download GF Ordinær generalforsamling 2023 Afholdt 1. marts 2023 • 2023-gf-referat.pdf Åbn Download XGF Ekstraordinær generalforsamling 2022 Afholdt 6. april 2022 • 2022-xgf-referat.pdf Åbn Download Vis yderligere referater (2022) GF Ordinær generalforsamling 2022 Afholdt 2. marts 2022 • 2022-gf-referat.pdf Åbn Download Regnskab & Revision Foreningens regnskabsår løber fra 1. januar til 31. december (frem til 2010 gik regnskabsåret fra 1. november til 31. oktober). Herunder findes de realiserede regnskabsoversigter og budgettal pr. regnskabsår: Seneste regnskabsår (2022-2027) Regnskab 2027 Inkl. 2026 • 2027-regnskab.pdf Åbn Download Regnskab 2026 2026-regnskab.pdf Åbn Download Regnskab 2025 2025-regnskab.pdf Åbn Download Regnskab 2024 2024-regnskab.pdf Åbn Download Regnskab 2023 2023-regnskab.pdf Åbn Download Regnskab 2022 2022-regnskab.pdf Åbn Download Vis tidligere regnskabsarkiv (1996-2021) Regnskab 2021 2021-regnskab.pdf Åbn Download Regnskab 2020 2020-regnskab.pdf Åbn Download Regnskab 2019 2019-regnskab.pdf Åbn Download Regnskab 2018 2018-regnskab.pdf Åbn Download Regnskab 2017 2017-regnskab.pdf Åbn Download Regnskab 2016 2016-regnskab.pdf Åbn Download Regnskab 2015 2015-regnskab.pdf Åbn Download Regnskab 2014 2014-regnskab.pdf Åbn Download Regnskab 2013 2013-regnskab.pdf Åbn Download Regnskab 2012 2012-regnskab.pdf Åbn Download Regnskab 2011 (inkl. 2010) 2011-regnskab.pdf Åbn Download Regnskab 2009-2010 2009-2010-regnskab.pdf Åbn Download Regnskab 2008-2009 2008-2009-regnskab.pdf Åbn Download Regnskab 2007-2008 2007-2008-regnskab.pdf Åbn Download Regnskab 2006-2007 2006-2007-regnskab.pdf Åbn Download Regnskab 2005-2006 2005-2006-regnskab.pdf Åbn Download Regnskab 2004-2005 2004-2005-regnskab.pdf Åbn Download Regnskab 2003-2004 2003-2004-regnskab.pdf Åbn Download Regnskab 2002-2003 2002-2003-regnskab.pdf Åbn Download Regnskab 2001-2002 2001-2002-regnskab.pdf Åbn Download Regnskab 2000-2001 2000-2001-regnskab.pdf Åbn Download Regnskab 1999-2000 1999-2000-regnskab.pdf Åbn Download Regnskab 1998-1999 1998-1999-regnskab.pdf Åbn Download Regnskab 1997-1998 1997-1998-regnskab.pdf Åbn Download Regnskab 1996-1997 1996-1997-regnskab.pdf Åbn Download Regnskabet udarbejdes og revideres i samarbejde med foreningens administrator, DEAS. Spørgsmål til regnskab (DEAS) Budget Forud for hver ordinær generalforsamling udarbejder bestyrelsen et samlet driftsbudget for det kommende regnskabsår. Driftsbudgettet godkendes af generalforsamlingen og danner grundlag for fastsættelsen af de månedlige fællesudgifter for ejerforeningens medlemmer. Driftsbudgettet dækker bl.a.: Ejendomsadministration og revisionshonorar (DEAS) Ejendomsservice, trappevask og renholdelse (Hebsoe Rengøring) Bygningsforsikring (Protector Forsikring) Forsyning, vand, varme og el på fællesarealer (HOFOR / FLD) Parkeringsadministration og teknisk drift Fastsættelse af fællesudgifter: Fællesudgifterne fordeles blandt medlemmerne i forhold til de tinglyste fordelingstal for den enkelte ejerlejlighed (jf. vedtægterne § 5, stk. 3), og medlemmerne hæfter personligt og solidarisk for foreningens forpligtelser (jf. § 5, stk. 2). Opkrævning af fællesbidrag administreres direkte via DEAS. Gældende gebyrer og takster for Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148 vedtaget af bestyrelsen / generalforsamlingen: Ydelse / Emne Gældende Pris",
+      "content": "På generalforsamlingssiden findes officielle referater fra ordinære (GF) og ekstraordinære (XGF) generalforsamlinger samt årsregnskaber fra 1996 til i dag. Foreningens regnskabsår løber fra 1. januar til 31. december og revideres i samarbejde med DEAS. Prisblad Om Generalforsamlingen Generalforsamlingen er det øverste besluttende organ i Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148. I henhold til foreningens vedtægter (§ 9) afholdes den ordinære generalforsamling hvert år senest 5 måneder efter regnskabsårets udløb (inden udgangen af maj). Varsel: Ordinær generalforsamling indkaldes skriftligt med 4–8 ugers varsel (jf. § 9, stk. 2). Ekstraordinær generalforsamling indkaldes med mindst 2 ugers varsel (jf. § 11, stk. 2). Forslag: Forslag fra ejerne skal være bestyrelsens formand i hænde senest 3 uger før generalforsamlingen (jf. § 10, stk. 2). Forslag inkl. bilag, årsregnskab og budget gøres tilgængelige senest 1 uge før mødet. Stemmeret & Fuldmagt: Enhver ejer har stemmeret. Stemmeretten kan udøves ved skriftlig fuldmagt til en myndig person eller bestyrelsen, dog kan en ejer højst afgive 1 fuldmagtsstemme pr. afstemning (jf. § 12, stk. 2). Referat: Referatet underskrives af dirigenten og bestyrelsesformanden og gøres tilgængeligt senest 4 uger efter generalforsamlingen (jf. § 13, stk. 2). Seneste indkaldelser & Dagsorden Indkaldelsen udsendes skriftligt til samtlige ejere med bilag, årsregnskab og budgetforslag. Den ordinære generalforsamling følger den faste dagsorden fastlagt i foreningens vedtægter: 1. Valg af dirigent og referent 2. Bestyrelsens beretning for det senest forløbne år 3. Forelæggelse af årsregnskab med revisors påtegning til godkendelse 4. Forslag efter § 10 5. Forelæggelse af budget til godkendelse 6. Valg af medlemmer til bestyrelsen 7. Valg af eventuelle suppleanter til bestyrelsen 8. Valg af revisor 9. Eventuelt Forslag til næste generalforsamling kan sendes til bestyrelsen. Indsend forslag Referater (GF & XGF) Efter generalforsamlingen udfærdiges et officielt referat underskrevet af dirigenten og de tilstedeværende bestyrelsesmedlemmer. Herunder kan du læse eller downloade referater fra både ordinære generalforsamlinger ( GF ) og ekstraordinære generalforsamlinger ( XGF ): XGF Ekstraordinær generalforsamling 2026 Afholdt 10. juni 2026 • 2026-xgf-referat.pdf Åbn Download GF Ordinær generalforsamling 2026 Afholdt 6. maj 2026 • 2026-gf-referat.pdf Åbn Download GF Ordinær generalforsamling 2025 Afholdt 28. april 2025 • 2025-gf-referat.pdf Åbn Download GF Ordinær generalforsamling 2024 Afholdt 6. maj 2024 • 2024-gf-referat.pdf Åbn Download GF Ordinær generalforsamling 2023 Afholdt 1. marts 2023 • 2023-gf-referat.pdf Åbn Download XGF Ekstraordinær generalforsamling 2022 Afholdt 6. april 2022 • 2022-xgf-referat.pdf Åbn Download Vis yderligere referater (2022) GF Ordinær generalforsamling 2022 Afholdt 2. marts 2022 • 2022-gf-referat.pdf Åbn Download Regnskab & Revision Foreningens regnskabsår løber fra 1. januar til 31. december (frem til 2010 gik regnskabsåret fra 1. november til 31. oktober). Herunder findes de realiserede regnskabsoversigter og budgettal pr. regnskabsår: Seneste regnskabsår (2022-2027) Regnskab 2027 Inkl. 2026 • 2027-regnskab.pdf Åbn Download Regnskab 2026 2026-regnskab.pdf Åbn Download Regnskab 2025 2025-regnskab.pdf Åbn Download Regnskab 2024 2024-regnskab.pdf Åbn Download Regnskab 2023 2023-regnskab.pdf Åbn Download Regnskab 2022 2022-regnskab.pdf Åbn Download Vis tidligere regnskabsarkiv (1996-2021) Regnskab 2021 2021-regnskab.pdf Åbn Download Regnskab 2020 2020-regnskab.pdf Åbn Download Regnskab 2019 2019-regnskab.pdf Åbn Download Regnskab 2018 2018-regnskab.pdf Åbn Download Regnskab 2017 2017-regnskab.pdf Åbn Download Regnskab 2016 2016-regnskab.pdf Åbn Download Regnskab 2015 2015-regnskab.pdf Åbn Download Regnskab 2014 2014-regnskab.pdf Åbn Download Regnskab 2013 2013-regnskab.pdf Åbn Download Regnskab 2012 2012-regnskab.pdf Åbn Download Regnskab 2011 (inkl. 2010) 2011-regnskab.pdf Åbn Download Regnskab 2009-2010 2009-2010-regnskab.pdf Åbn Download Regnskab 2008-2009 2008-2009-regnskab.pdf Åbn Download Regnskab 2007-2008 2007-2008-regnskab.pdf Åbn Download Regnskab 2006-2007 2006-2007-regnskab.pdf Åbn Download Regnskab 2005-2006 2005-2006-regnskab.pdf Åbn Download Regnskab 2004-2005 2004-2005-regnskab.pdf Åbn Download Regnskab 2003-2004 2003-2004-regnskab.pdf Åbn Download Regnskab 2002-2003 2002-2003-regnskab.pdf Åbn Download Regnskab 2001-2002 2001-2002-regnskab.pdf Åbn Download Regnskab 2000-2001 2000-2001-regnskab.pdf Åbn Download Regnskab 1999-2000 1999-2000-regnskab.pdf Åbn Download Regnskab 1998-1999 1998-1999-regnskab.pdf Åbn Download Regnskab 1997-1998 1997-1998-regnskab.pdf Åbn Download Regnskab 1996-1997 1996-1997-regnskab.pdf Åbn Download Regnskabet udarbejdes og revideres i samarbejde med foreningens administrator, DEAS. Spørgsmål til regnskab (DEAS) Budget Forud for hver ordinær generalforsamling udarbejder bestyrelsen et samlet driftsbudget for det kommende regnskabsår. Driftsbudgettet godkendes af generalforsamlingen og danner grundlag for fastsættelsen af de månedlige fællesudgifter for ejerforeningens medlemmer. Driftsbudgettet dækker bl.a.: Ejendomsadministration og revisionshonorar (DEAS) Ejendomsservice, trappevask og renholdelse (Hebsoe Rengøring) Bygningsforsikring (Protector Forsikring) Forsyning, vand, varme og el på fællesarealer (HOFOR / FLD) Parkeringsadministration og teknisk drift Fastsættelse af fællesudgifter: Fællesudgifterne fastsættes ud fra det godkendte driftsbudget og fordeles blandt ejerne efter de tinglyste fordelingstal (jf. vedtægterne § 1, stk. 5). Ved store, uforudsete og uopsættelige udgifter kan bestyrelsen opkræve en ekstraordinær ydelse på op til 15 % af årsbidraget. Ejerne hæfter personligt, pro rata og subsidiært for foreningens forpligtelser i forhold til deres fordelingstal (jf. § 1, stk. 4). Opkrævning af fællesbidrag administreres direkte via DEAS. Gældende gebyrer og takster for Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148 vedtaget af bestyrelsen / generalforsamlingen: Ydelse / Emne Gældende Pris",
       "source": {
         "file": "generalforsamling/index.html",
         "url": "/generalforsamling/"
@@ -877,9 +873,9 @@
       "topic": "conditions"
     },
     {
-      "id": "465ffeea80f6d77b",
+      "id": "37d6b6eed5d52dbe",
       "title": "Vedligeholdelse - indvendig vedligeholdelse (ejers ansvar)",
-      "content": "Ifølge foreningens vedtægter har den enkelte ejer ansvaret for vedligeholdelse, reparation, istandsættelse og fornyelse af alt det indvendige i ejerlejligheden: Vinduer & Døre (indvendigt): Indvendige døre, gerigter, låse og beslag samt indvendig maling og vedligeholdelse af vinduesrammer og karme. (Udvendig maling og vedligehold af vinduer varetages af foreningen). Gulve, Vægge & Lofter: Alle indvendige overflader, herunder trægulve, klinker, puds, tapet, maling og lofter. Elinstallationer: Alle el-ledninger, stikkontakter, afbrydere, lamper og gruppetavle inde i selve lejligheden. Indvendige rør & forgreninger: Alle individuelle forgreninger på vand-, varme- og afløbsrør inde i lejligheden (fra og med forgreningen efter de fælles lodrette hovedstigstrenge og faldstammer) er ejerens eget ansvar. Sanitet, Armaturer & Radiatorer: Vandhaner, blandingsbatterier, toiletter, cisterner, håndvaske, bruser og radiatorer i lejligheden.",
+      "content": "Ifølge foreningens vedtægter har den enkelte ejer ansvaret for vedligeholdelse, reparation, istandsættelse og fornyelse af alt det indvendige i ejerlejligheden: Vinduer & Døre (indvendigt): Indvendige døre, gerigter, låse og beslag samt indvendig maling og vedligeholdelse af vinduesrammer og karme. (Udvendig maling og vedligehold af vinduer varetages af foreningen). Gulve, Vægge & Lofter: Alle indvendige overflader, herunder trægulve, klinker, puds, tapet, maling og lofter. Elinstallationer: Alle el-ledninger, stikkontakter, afbrydere, lamper og gruppetavle inde i selve lejligheden. Indvendige rør & forgreninger: Alle individuelle forgreninger på vand-, varme- og afløbsrør inde i lejligheden (fra og med forgreningen efter de fælles lodrette hovedstigstrenge og faldstammer) er ejerens eget ansvar. Sanitet, Armaturer & Radiatorer: Vandhaner, blandingsbatterier, toiletter, cisterner, håndvaske, brusere og radiatorer i lejligheden.",
       "source": {
         "file": "vedligeholdelse/index.html",
         "url": "/vedligeholdelse/"
@@ -944,9 +940,9 @@
       "anchor": "indvendig"
     },
     {
-      "id": "d1c8355921a7c966",
+      "id": "71ad739af2aff0a0",
       "title": "Vedligeholdelse - udvendig og fælles vedligeholdelse (foreningen)",
-      "content": "Ejerforeningen varetager den udvendige bygningsvedligeholdelse samt ejendommens fælles forsyningslinjer og udenomsarealer: Murværk, Facader & Tag: Ydermure, tagbelægning, tagrender, nedløbsrør, sokkel og bygningens klimaskærm. Lodrette rør & faldstammer: Ejendommens fælles lodrette hovedstigstrenge til vand og varme samt lodrette faldstammer, som betjener flere lejligheder, frem til den individuelle forgrening til den enkelte lejlighed (jf. vedtægterne § 7, stk. 2). Udvendige døre & Vinduer: Yderdøre, opgangsdøre og udvendig vedligeholdelse/maling af vinduer. Fællesarealer & Opgange: Trappeopgange, kældergange, loftsrum, cykelkældre og udenomsarealer (renholdelse varetages af Hebsoe Rengøring). Dørtelefoner & Adgangskontrol: Hoveddøre, elektronisk låsesystem og dørtelefoner. På dørtelefonen vises kun adressen uden navn, og nye nøglebrikker eller nøglekort koster fastsat i det gældende prisblad pr. stk.",
+      "content": "Ejerforeningen varetager den udvendige bygningsvedligeholdelse samt ejendommens fælles forsyningslinjer og udenomsarealer: Murværk, Facader & Tag: Ydermure, tagbelægning, tagrender, nedløbsrør, sokkel og bygningens klimaskærm. Lodrette rør & faldstammer: Ejendommens fælles lodrette hovedstigstrenge til vand og varme samt lodrette faldstammer, som betjener flere lejligheder, frem til den individuelle forgrening til den enkelte lejlighed (jf. vedtægterne § 26, stk. 1). Udvendige døre & Vinduer: Yderdøre, opgangsdøre og udvendig vedligeholdelse/maling af vinduer. Fællesarealer & Opgange: Trappeopgange, kældergange, loftsrum, cykelkældre og udenomsarealer (renholdelse varetages af Hebsoe Rengøring). Dørtelefoner & Adgangskontrol: Hoveddøre, elektronisk låsesystem og dørtelefoner. På dørtelefonen vises kun adressen uden navn, og nye nøglebrikker eller nøglekort koster fastsat i det gældende prisblad pr. stk.",
       "source": {
         "file": "vedligeholdelse/index.html",
         "url": "/vedligeholdelse/"

@@ -102,7 +102,7 @@
   </nav>
   
   <footer id="footer">
-    <p class="copyright"><i class="fa fa-copyright"></i>Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148 CVR: 78234512<span class="copyright-build">Build: 2026-12-16</span></p>
+    <p class="copyright"><i class="fa fa-copyright" aria-hidden="true"></i> Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148 CVR: 78234512<span class="copyright-build">Build: 2026-12-16</span></p>
   </footer>
 </div>`;
 

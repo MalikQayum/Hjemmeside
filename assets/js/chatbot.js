@@ -368,7 +368,7 @@
         return "Ved vandskade i badeværelset eller lejligheden: Ved akut vandudstrømning luk straks afspærringshanen og ring til FLD Døgnvagt på tlf. 70 12 20 20 samt bestyrelsen. Foreningen har ansvaret for fælles lodrette hovedstigstrenge og faldstammer frem til den individuelle forgrening, mens indvendige rørforgreninger, sanitet og armaturer i lejligheden er ejerens eget ansvar. Eventuel dækning under ejendommens bygningsforsikring hos Protector Forsikring (anmeldes via DEAS selvbetjening) afgøres altid konkret af forsikringen efter policens vilkår; privat løsøre dækkes af egen indboforsikring.";
       }
       if (/toilet|vandhane|armatur|blandingsbatteri|handvask|bruser|cisterne|drypper|lober|sanitet/.test(q)) {
-        return "Som ejer har du selv ansvaret for vedligeholdelse og reparation af sanitet, armaturer og radiatorer i lejligheden (vandhaner, blandingsbatterier, toiletter, cisterner, håndvaske og bruser) samt alle individuelle indvendige rørforgreninger efter tilslutningen til de fælles lodrette hovedstigstrenge og faldstammer. Kontakt en autoriseret VVS-installatør, f.eks. FLD på tlf. 70 12 20 20.";
+        return "Som ejer har du selv ansvaret for vedligeholdelse og reparation af sanitet, armaturer og radiatorer i lejligheden (vandhaner, blandingsbatterier, toiletter, cisterner, håndvaske og brusere) samt alle individuelle indvendige rørforgreninger efter tilslutningen til de fælles lodrette hovedstigstrenge og faldstammer. Kontakt en autoriseret VVS-installatør, f.eks. FLD på tlf. 70 12 20 20.";
       }
       if (/forsikring|bygningsforsikring|indboforsikring|protector|selvrisiko|skadesanmeldelse|skadeanmeldelse|anmeld.*skade/.test(q)) {
         return "Ejerforeningens bygningsforsikring hos Protector Forsikring omfatter selve bygningen, faste bygningsdele og fælles installationer (såsom fælles lodrette hovedstigstrenge og faldstammer) efter policens vilkår. Konkret dækning afgøres altid af forsikringsselskabet ud fra skadens placering og årsag; den dækker f.eks. ikke manglende vedligeholdelse eller almindeligt slid på ejerens egne indvendige forgreninger og sanitet, og privat indbo kræver egen indboforsikring. Skader anmeldes via DEAS selvbetjening eller bestyrelsen, og ved dækket selvforskyldt skade gælder prisbladets selvrisiko.";
@@ -377,10 +377,10 @@
         return "Ved planlagt VVS-arbejde, der kræver lukning af vandet for en streng eller opgangen, skal det koordineres med autoriseret VVS (foreningens faste partner er FLD på tlf. 70 12 20 20). Der skal ophænges en tydelig varslingsseddel i opgangen i god tid (min. 3-5 dage før) med dato, tidsrum og kontaktoplysninger.";
       }
       if (/forgrening/.test(q) && !/faldstamm|stigeror|stigstreng|hovedstig|lodrette/.test(q)) {
-        return "Vedtægterne (§ 7) skelner mellem lodrette fællesrør og indvendige forgreninger: Alle individuelle forgreninger på vand-, varme- og afløbsrør inde i lejligheden er ejerens eget ansvar, mens foreningen har ansvaret for de fælles lodrette hovedstigstrenge og faldstammer frem til den individuelle forgrening.";
+        return "Vedtægterne (§§ 26–27) skelner mellem lodrette fællesrør og indvendige forgreninger: Alle individuelle forgreninger på vand-, varme- og afløbsrør inde i lejligheden er ejerens eget ansvar (§ 27, stk. 1), mens foreningen har ansvaret for de fælles lodrette hovedstigstrenge og faldstammer frem til den individuelle forgrening (§ 26, stk. 1).";
       }
       if (/faldstamm|stigeror|stigstreng|hovedstig|lodrette.*ror|faelles.*ror/.test(q)) {
-        return "Ejerforeningen har ansvaret for ejendommens fælles lodrette hovedstigstrenge til vand og varme samt lodrette faldstammer frem til den individuelle forgrening til den enkelte lejlighed (vedtægterne § 7, stk. 2). Alle individuelle indvendige rørforgreninger i lejligheden er ejerens eget ansvar (§ 7, stk. 1).";
+        return "Ejerforeningen har ansvaret for ejendommens fælles lodrette hovedstigstrenge til vand og varme samt lodrette faldstammer frem til den individuelle forgrening til den enkelte lejlighed (vedtægterne § 26, stk. 1). Alle individuelle indvendige rørforgreninger i lejligheden er ejerens eget ansvar (§ 27, stk. 1).";
       }
     }
     const q = normalize(question);

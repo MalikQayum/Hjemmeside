@@ -1,6 +1,6 @@
 # CSS - Hjemmesidens stylesheets (`/assets/css/`)
 
-Denne mappe indeholder samtlige 12 færdige CSS-filer, som indlæses af browseren på **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
+Denne mappe indeholder samtlige 11 færdige CSS-filer, som indlæses af browseren på **Ejerforeningen Skyttegårdvej 1-11 Vigerslevvej 144-148**.
 
 ---
 
@@ -36,8 +36,6 @@ Denne mappe indeholder samtlige 12 færdige CSS-filer, som indlæses af browsere
   - Flydende `"Spørg os"`-knap nederst til højre, dialogpanel (`.acb-panel`), emnegenveje, beskedbobler, kildechips og fuld mobiltilpasning. *(Indlæses dynamisk af `chatbot.js`.)*
 - **`bestyrelsen.css`:**
   - Styling for det interne administrationspanel `/bestyrelsen/`: login-kort, sikkerhedsnotits, faneoversigt (`.admin-tabs`), prisblads-editor inkl. indeksfelter, kælderrums-/depotrumstabeller (inkl. filterknapper), parkeringsoversigt og chatbot-aktivering.
-- **`excel-viewer.css`:**
-  - Ældre stylesheet til den tidligere Excel-baserede parkeringsventeliste (`#excel-viewer`). Bruges ikke af den nuværende JSON-baserede `/parkering/`-side.
 
 *(Bemærk: `docx-viewer.css` til den tidligere nyhedsløsning er arkiveret under `.github/archive/nyheder/assets/css/`.)*
 

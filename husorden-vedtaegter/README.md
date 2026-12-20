@@ -14,7 +14,7 @@ Siden gengiver de to autoritative PDF-dokumenter fra repositoryets rod direkte i
    - Hvert nummereret punkt indekseres særskilt til foreningens chatbot med direkte sidereference (`Husorden.pdf#page=X`).
 2. **Vedtægter (`#vedtaegter-pdf`):**
    - Kilde: `/Vedtægter.pdf`
-   - Indeholder ejerforeningens tinglyste vedtægter (§§ 1–33), herunder formål, medlemskab, fordelingstal, generalforsamling, bestyrelse, budget/regnskab, vedligeholdelsespligt (§ 7, stk. 2), hæftelse ved udlejning (§ 24) samt regler og begrænsninger for korttidsudlejning (§ 30).
+   - Indeholder ejerforeningens tinglyste vedtægter (§§ 1–33), herunder formål, medlemskab, fordelingstal, generalforsamling, bestyrelse, budget/regnskab, vedligeholdelsespligt (§§ 26–27), hæftelse ved udlejning (§ 24), regler og begrænsninger for korttidsudlejning (§ 30) samt husdyrregler (§ 32, stk. 2–3, hvor ejere der erhverver lejlighed den 1. august 2026 eller senere ikke må holde eller anskaffe husdyr).
 
 ---
 
