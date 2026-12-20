@@ -20,7 +20,7 @@ Denne mappe indeholder de 4 aktive GitHub Actions-workflows til automatisk vedli
 ## Detaljeret gennemgang
 
 ### 1. `update-chatbot-knowledge.yml` (*Opdater chatbotens vidensdatabase*)
-- **Stifiltrering på `main`:** Kører automatisk ved ændringer i `index.html`, `sidebar.html`, de 9 offentlige undersider (`affald-storskrald/**`, `generalforsamling/**`, `husorden-vedtaegter/**`, `kaelderrum/**`, `kontakt/**`, `noegler/**`, `parkering/**`, `udlejning/**`, `vedligeholdelse/**`), `Husorden.pdf`, `Vedtægter.pdf`, `chatbot/config/**`, `scripts/chatbot/**` eller selve workflow-filen.
+- **Stifiltrering på `main`:** Kører automatisk ved ændringer i `index.html`, `sidebar.html`, de 9 offentlige undersider (`affald-storskrald/**`, `generalforsamling/**`, `husorden-vedtaegter/**`, `kaelderrum/**`, `kontakt/**`, `noegler/**`, `parkering/**`, `udlejning/**`, `vedligeholdelse/**`), `Husorden.pdf`, `Vedtægter.docx`, `chatbot/config/**`, `scripts/chatbot/**` eller selve workflow-filen.
 - **Trin:**
   1. Installerer `poppler-utils`, `tesseract-ocr`, `tesseract-ocr-dan` samt Python-pakkerne `pypdf` og `python-docx`.
   2. Kører `python scripts/chatbot/build-knowledge.py` (med `GEMINI_MODEL: gemini-4-hydrogen`, falder sikkert tilbage uden API-nøgle).

@@ -340,9 +340,9 @@ def clean_price_placeholders(value: str) -> str:
 
 
 def parse_vedtaegter(text: str) -> list[dict[str, Any]]:
-    """Parse Vedtægter.pdf cleanly into one structured chunk per § paragraph."""
+    """Parse Vedtægter.docx (eller .pdf) cleanly into one structured chunk per § paragraph."""
     lines = text.splitlines()
-    page = 1
+    page: int | None = None
     sections: list[dict[str, Any]] = []
     current: dict[str, Any] | None = None
 
@@ -372,11 +372,12 @@ def parse_vedtaegter(text: str) -> list[dict[str, Any]]:
                 sections.append(current)
             current = {
                 "section": sec_num,
-                "page": page,
                 "title": f"Vedtægter - § {sec_num}. {sec_title}",
                 "content": f"§ {sec_num}. {sec_title}",
                 "keywords": ["vedtægter", f"§ {sec_num}", sec_title.lower()],
             }
+            if page is not None:
+                current["page"] = page
         elif current is not None:
             current["content"] += "\n" + line
 
@@ -711,7 +712,7 @@ def chunks_with_metadata(rel: str, text: str, size: int, overlap: int) -> list[d
         if sections:
             return [x for x in sections if len(x["content"]) >= 20]
 
-    if Path(rel).name.lower() in {"vedtægter.pdf", "vedtaegter.pdf"}:
+    if Path(rel).name.lower() in {"vedtægter.docx", "vedtaegter.docx", "vedtægter.pdf", "vedtaegter.pdf"}:
         parsed_vedtaegter = parse_vedtaegter(text)
         if parsed_vedtaegter:
             return parsed_vedtaegter

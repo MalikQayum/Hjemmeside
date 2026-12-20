@@ -10,12 +10,12 @@
     />
     <meta
       name="description"
-      content="Bestyrelsens administrationsside til chatbot, prisblad, kælderrum, kælder/depotrum og parkeringsventeliste."
+      content="Bestyrelsens administrationsside til chatbot, prisblad, kælderrum, kælder/depotrum, parkeringsventeliste og NemAffald."
     />
     <title>Bestyrelsen | Administration</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="/assets/css/main.css" />
-    <link rel="stylesheet" href="/assets/css/bestyrelsen.css?v=20261216-pct-2" />
+    <link rel="stylesheet" href="/assets/css/bestyrelsen.css?v=20261220-nemaffald-3" />
   </head>
 
   <body class="is-preload">
@@ -157,6 +157,18 @@
               >
                 Chatbot
               </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-btn-nemaffald"
+                class="admin-tab-btn"
+                data-tab="nemaffald"
+                aria-selected="false"
+                aria-controls="tab-panel-nemaffald"
+                tabindex="-1"
+              >
+                NemAffald
+              </button>
             </div>
 
             <section
@@ -207,6 +219,173 @@
                 </div>
                 <p id="admin-chatbot-status" class="admin-status" role="status" aria-live="polite"></p>
               </div>
+            </section>
+
+            <section
+              id="tab-panel-nemaffald"
+              class="admin-nemaffald-section admin-tab-panel"
+              role="tabpanel"
+              aria-labelledby="tab-btn-nemaffald"
+              data-tab-panel="nemaffald"
+              hidden
+            >
+              <header class="admin-nemaffald-heading">
+                <div>
+                  <h2 id="nemaffald-admin-heading">NemAffald – bestilling</h2>
+                  <p class="admin-muted">
+                    Generel guide til manuel bestilling af affaldsservice via Københavns Kommunes portal samt oversigt over det automatiske haveaffaldsscript.
+                  </p>
+                </div>
+                <div class="admin-nemaffald-heading-actions">
+                  <a
+                    href="https://nemaffaldsservice.kk.dk/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="button primary"
+                  >
+                    Åbn NemAffald-portal
+                  </a>
+                  <a
+                    href="https://github.com/Vigerslev-Skyttegard/Hjemmeside/actions/workflows/nemaffald-weekly.yml"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="button"
+                  >
+                    Åbn script på GitHub
+                  </a>
+                </div>
+              </header>
+
+              <!-- Afsnit 1: Manuel bestilling -->
+              <section class="admin-nemaffald-block" aria-labelledby="nemaffald-section-manual">
+                <h3 id="nemaffald-section-manual" class="admin-nemaffald-block-title">1. Manuel bestilling på NemAffald</h3>
+                <div class="admin-nemaffald-grid">
+                  <article class="admin-editor-card admin-nemaffald-card" aria-labelledby="nemaffald-manual-heading">
+                    <h4 id="nemaffald-manual-heading">Sådan bestiller du manuelt</h4>
+                    <p class="admin-muted admin-nemaffald-intro">
+                      Gælder alle typer bestillinger på Københavns Kommunes portal – ikke kun haveaffald (fx tømning af materiel, ekstra tømning eller øvrige affaldsydelser).
+                    </p>
+                    <ol class="admin-nemaffald-steps">
+                      <li>
+                        Åbn Københavns Kommunes portal:
+                        <a href="https://nemaffaldsservice.kk.dk/" target="_blank" rel="noopener noreferrer">nemaffaldsservice.kk.dk</a>.
+                      </li>
+                      <li>
+                        Indtast <strong>din egen adresse</strong> (eller den relevante opgang/adresse i ejerforeningen, hvor bestillingen gælder) for at slå ejendommen op.
+                      </li>
+                      <li>
+                        <strong>Dubletkontrol:</strong> Kontrollér først under eksisterende/aktive ordrer, at den samme bestilling ikke allerede er oprettet for den ønskede dato.
+                      </li>
+                      <li>
+                        Vælg den <strong>affaldstype og ydelse</strong>, du har brug for, samt det rigtige materiel/antal beholdere.
+                      </li>
+                      <li>
+                        Vælg en <strong>tilgængelig dato</strong>, udfyld evt. en kort besked eller placering, og læg bestillingen i kurven.
+                      </li>
+                      <li>
+                        Kontrollér hele <strong>kurven</strong> før godkendelse: rigtig adresse, rigtig ydelse/beholder, ønsket dato og evt. pris eller gebyr.
+                      </li>
+                      <li>
+                        Udfyld navn og telefonnummer samt e-mailadressen <strong><code>bestyrelsen@skyttegaardvej.dk</code></strong>, så bekræftelsen lander i bestyrelsens fælles postkasse, og alle kan se, at der er bestilt.
+                      </li>
+                      <li>
+                        Tryk på <strong>GODKEND</strong> og tjek kvitteringen på skærmen:
+                        <em>“Din henvendelse er nu registreret hos Københavns Kommune.”</em>
+                      </li>
+                    </ol>
+                  </article>
+
+                  <article class="admin-list-card admin-nemaffald-card" aria-labelledby="nemaffald-facts-heading">
+                    <h4 id="nemaffald-facts-heading">Klar før du bestiller</h4>
+                    <dl class="admin-nemaffald-facts">
+                      <div>
+                        <dt>Adresse</dt>
+                        <dd>Din egen eller den relevante adresse på ejendommen</dd>
+                      </div>
+                      <div>
+                        <dt>Ydelse &amp; materiel</dt>
+                        <dd>Vælg affaldstype, beholdertype og antal i portalen</dd>
+                      </div>
+                      <div>
+                        <dt>Dato &amp; besked</dt>
+                        <dd>Vælg ledig tømningsdag og noter evt. adgangsforhold</dd>
+                      </div>
+                      <div>
+                        <dt>Kontaktdata</dt>
+                        <dd>Navn, telefonnummer og e-mail: <code>bestyrelsen@skyttegaardvej.dk</code></dd>
+                      </div>
+                      <div>
+                        <dt>Pris</dt>
+                        <dd>Tjek altid totalprisen i kurven før godkendelse</dd>
+                      </div>
+                    </dl>
+                    <div class="admin-nemaffald-inline-note" role="note">
+                      <strong>Sikkerhedstjek før du godkender</strong>
+                      <p>
+                        Dobbelttjek altid adresse, ydelse, dato og totalpris i kurven, før du trykker <strong>GODKEND</strong>, så du undgår dobbeltbestillinger eller uventede gebyrer.
+                      </p>
+                    </div>
+                  </article>
+                </div>
+              </section>
+
+              <!-- Afsnit 2: Automatisk haveaffaldsscript -->
+              <section class="admin-nemaffald-block" aria-labelledby="nemaffald-section-script">
+                <h3 id="nemaffald-section-script" class="admin-nemaffald-block-title">2. Automatisk haveaffaldsscript</h3>
+                <div class="admin-nemaffald-grid">
+                  <article class="admin-list-card admin-nemaffald-card" aria-labelledby="nemaffald-status-heading">
+                    <h4 id="nemaffald-status-heading">Status og drift</h4>
+                    <div id="nemaffald-season-box" class="admin-nemaffald-season-box" role="status" aria-live="polite">
+                      <strong id="nemaffald-season-title">Kontrollerer havesæson …</strong>
+                      <p id="nemaffald-season-text"></p>
+                    </div>
+                    <dl class="admin-nemaffald-facts">
+                      <div>
+                        <dt>Planlagt kørsel</dt>
+                        <dd>Hver fredag kl. 04:00 (dansk tid)</dd>
+                      </div>
+                      <div>
+                        <dt>Havesæson</dt>
+                        <dd>Marts–november (genåbner normalt ca. 22/2)</dd>
+                      </div>
+                      <div>
+                        <dt>Kontaktdata i scriptet</dt>
+                        <dd>Gemt krypteret som GitHub Secret (<code>NEMAFFALD_CONTACT_JSON</code>)</dd>
+                      </div>
+                    </dl>
+                  </article>
+
+                  <article class="admin-list-card admin-nemaffald-card" aria-labelledby="nemaffald-workflow-heading">
+                    <h4 id="nemaffald-workflow-heading">Start scriptet manuelt i GitHub Actions</h4>
+                    <p class="admin-muted admin-nemaffald-intro">
+                      Scriptet kan også køres manuelt uden for den planlagte fredagskørsel:
+                    </p>
+                    <ol class="admin-nemaffald-steps">
+                      <li>
+                        Åbn
+                        <a
+                          href="https://github.com/Vigerslev-Skyttegard/Hjemmeside/actions/workflows/nemaffald-weekly.yml"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >workflowet <code>nemaffald-weekly.yml</code></a>
+                        på GitHub.
+                      </li>
+                      <li>
+                        Klik på <strong>Run workflow</strong> øverst til højre.
+                      </li>
+                      <li>
+                        Vælg <strong><code>test</code></strong> for en tørkørsel uden bindende bestilling, eller <strong><code>production</code></strong> for reel bestilling (kræver, at <code>NEMAFFALD_ENABLE_SUBMISSION</code> er sat til <code>true</code>).
+                      </li>
+                      <li>
+                        Lad <strong><code>force_season</code></strong> være slået fra, medmindre du bevidst vil køre uden for havesæsonen.
+                      </li>
+                    </ol>
+                    <p class="admin-nemaffald-note">
+                      <strong>Bemærk om adgang:</strong> Bestyrelsens adgangsnøgle på denne side har kun rettigheder til <code>Vigerslev-Skyttegard/bestyrelsen</code> – ikke til <code>Hjemmeside</code>. Derfor startes scriptet direkte på GitHub.
+                    </p>
+                  </article>
+                </div>
+              </section>
             </section>
 
             <section
@@ -621,6 +800,6 @@
     </div>
 
     <script src="/assets/js/cellar-pricing.js?v=20261216-pct-1"></script>
-    <script src="/assets/js/bestyrelsen.js?v=20261216-pct-1"></script>
+    <script src="/assets/js/bestyrelsen.js?v=20261220-nemaffald-2"></script>
   </body>
 </html>

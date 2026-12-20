@@ -1,0 +1,167 @@
+/* DOCX viewer */
+
+.docx-container {
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 40px;
+  padding: 14px;
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.docx-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(127, 136, 143, 0.22);
+}
+
+.docx-toolbar-label {
+  color: #5b6369;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.docx-toolbar .docx-toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  height: 2rem;
+  padding: 0 0.7rem;
+  background: #fff;
+  border: 1px solid rgba(127, 136, 143, 0.35);
+  border-radius: 4px;
+  box-shadow: none;
+  color: #3d4449 !important;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.docx-toolbar .docx-toolbar-btn:hover {
+  background: #fafafa;
+  border-color: #f56a6a;
+  color: #f56a6a !important;
+}
+
+.docx-viewport {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+}
+
+.docx-viewport .docx-wrapper {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 100% !important;
+  display: block;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.docx-viewport .docx-wrapper > section.docx,
+.docx-viewport section.docx {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0 auto 20px !important;
+  padding: 2.25rem 2.5rem !important;
+  border: 0 !important;
+  background: #fff !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.docx-viewport .docx-wrapper > section.docx:last-child,
+.docx-viewport section.docx:last-child {
+  margin-bottom: 0 !important;
+}
+
+.docx-viewport section.docx article,
+.docx-viewport section.docx p,
+.docx-viewport section.docx div,
+.docx-viewport section.docx ul,
+.docx-viewport section.docx ol,
+.docx-viewport section.docx li {
+  box-sizing: border-box;
+  max-width: 100% !important;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.docx-viewport section.docx span {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.docx-viewport section.docx img,
+.docx-viewport section.docx svg {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+.docx-viewport section.docx table {
+  max-width: 100% !important;
+  width: 100% !important;
+  table-layout: fixed;
+}
+
+.docx-loading {
+  text-align: center;
+  padding: 30px;
+  margin: 0;
+}
+
+.docx-error {
+  padding: 20px;
+  text-align: center;
+  background: #fff;
+  border-radius: 4px;
+}
+
+.docx-error p {
+  margin: 0 0 12px;
+}
+
+.docx-error p:last-child {
+  margin-bottom: 0;
+}
+
+@media screen and (max-width: 736px) {
+  .docx-container {
+    padding: 8px;
+    margin-bottom: 28px;
+  }
+
+  .docx-toolbar {
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+  }
+
+  .docx-toolbar .docx-toolbar-btn {
+    min-height: 40px;
+    padding: 0 0.85rem;
+  }
+
+  .docx-viewport .docx-wrapper > section.docx,
+  .docx-viewport section.docx {
+    padding: 1.15rem 1rem !important;
+    margin-bottom: 12px !important;
+  }
+}

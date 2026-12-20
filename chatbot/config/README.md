@@ -44,7 +44,7 @@ Definerer den præcise kilde-allowlist og udelukkelsesliste, så kun offentligt 
     "udlejning/index.html",
     "vedligeholdelse/index.html",
     "Husorden.pdf",
-    "Vedtægter.pdf"
+    "Vedtægter.docx"
   ],
   "exclude": [
     "Venteliste Parkering.xlsx",
@@ -59,7 +59,7 @@ Definerer den præcise kilde-allowlist og udelukkelsesliste, så kun offentligt 
   "overlap_chars": 160
 }
 ```
-- **`include`:** De 10 offentlige sider + `sidebar.html` + de to autoritative PDF'er i roden. (Bemærk at interne sider som `/bestyrelsen/` og midlertidige formularer som `/kaelderrumsliste/` bevidst **ikke** er medtaget.)
+- **`include`:** De 10 offentlige sider + `sidebar.html` + de to autoritative dokumentfiler i roden (`Husorden.pdf` og `Vedtægter.docx`). (Bemærk at interne sider som `/bestyrelsen/` og midlertidige formularer som `/kaelderrumsliste/` bevidst **ikke** er medtaget.)
 - **`chunk_chars` / `overlap_chars`:** Størrelse og overlap ved segmentering af længere HTML-tekster til søgbare stykker.
 
 ### 3. `response-rules.json`
