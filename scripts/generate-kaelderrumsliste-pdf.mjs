@@ -5,8 +5,8 @@ import PDFDocument from "pdfkit";
 import QRCode from "qrcode";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const rootDir = path.resolve(__dirname, "../..");
-const outputPath = path.join(rootDir, "public", "kaelderrumsliste", "kaelderrumsliste-opslag.pdf");
+const rootDir = path.resolve(__dirname, "..");
+const outputPath = path.join(rootDir, "kaelderrumsliste", "kaelderrumsliste-opslag.pdf");
 
 const TARGET_URL = "https://skyttegaardvej.dk/kaelderrumsliste/";
 

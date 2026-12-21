@@ -2,6 +2,11 @@
 node_modules/
 package.json
 package-lock.json
+bun.lock
+public/
+metadata.json
+.env.example
+server.js
 playwright/.auth/
 
 

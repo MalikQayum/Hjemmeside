@@ -163,7 +163,7 @@ I dette repository ligger 4 aktive workflows under [`.github/workflows/`](.githu
 | Mappe / Fil | Formål og indhold | Dokumentation |
 |---|---|---|
 | `affald-storskrald/` | Side om skralderum, miljøskab, storskrald og Hebsoe Rengøring. | [`affald-storskrald/README.md`](affald-storskrald/README.md) |
-| `assets/` | Kompileret CSS, JS-moduler, GeoJSON-data, Sass-kilder, videoer, webfonts og AI Studio-aktiver. | [`assets/README.md`](assets/README.md) |
+| `assets/` | Kompileret CSS, JS-moduler, GeoJSON-data, Sass-kilder, videoer og webfonts. | [`assets/README.md`](assets/README.md) |
 | `bestyrelsen/` | Beskyttet administrationsportal for bestyrelsen (5 moduler). | [`bestyrelsen/README.md`](bestyrelsen/README.md) |
 | `chatbot/` | Chatbot-konfiguration, tilladte kilder, vidensbase og træningsresultater. | [`chatbot/README.md`](chatbot/README.md) |
 | `dokumenter/` | Officielle PDF- og Word-dokumenter (forening, generalforsamling, udlejning, velkomstbrev). | [`dokumenter/README.md`](dokumenter/README.md) |
@@ -192,7 +192,7 @@ I dette repository ligger 4 aktive workflows under [`.github/workflows/`](.githu
    ```bash
    python3 -m http.server 8080
    ```
-   *(I AI Studio-miljøet serveres filerne automatisk via `server.js` på port `3000`.)*
+   *(Alternativt kan filerne serveres lokalt med Node.js via `server.js` på port `3000`.)*
 
 2. **Genopbyg og test chatbotten lokalt:**
    ```bash

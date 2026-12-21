@@ -30,8 +30,6 @@ PDF-opslaget på en A4-side dannes af scriptet `scripts/generate-kaelderrumslist
 - Indeholder både **DANSK** og **ENGLISH** spalte side om side.
 - Linkes direkte fra fanen **Kælder/depotrum** i bestyrelsens administrationsportal (`/bestyrelsen/`).
 
-*(Bemærk: `scripts/generate-kaelderrumsliste-pdf.mjs` peger som udgangspunkt på `public/kaelderrumsliste/kaelderrumsliste-opslag.pdf`; hvis scriptet køres mod denne struktur, skal outputstien justeres til `kaelderrumsliste/kaelderrumsliste-opslag.pdf`.)*
-
 ---
 
 ## Tilhørende filer
