@@ -221,7 +221,7 @@ def ask_gemini(key: str, prompt: dict) -> tuple[list[dict], str]:
             headers={
                 "x-goog-api-key": key,
                 "Content-Type": "application/json",
-                "User-Agent": "aistudio-build",
+                "User-Agent": "skyttegaardvej-chatbot-build",
             },
             method="POST",
         )

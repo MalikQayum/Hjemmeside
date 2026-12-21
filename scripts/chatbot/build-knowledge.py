@@ -843,7 +843,7 @@ def enrich_new_entries_with_gemini(entries: list[dict[str, Any]], existing_cache
             headers={
                 "x-goog-api-key": key,
                 "Content-Type": "application/json",
-                "User-Agent": "aistudio-build",
+                "User-Agent": "skyttegaardvej-chatbot-build",
             },
             method="POST",
         )

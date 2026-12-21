@@ -23,8 +23,10 @@ Denne mappe indeholder alle Python- og Node.js-værktøjer til datavedligeholdel
 ### 2. `generate-kaelderrumsliste-pdf.mjs` – Tosproget QR-opslag (A4 PDF)
 - **Sprog & afhængigheder:** Node.js (ES-modul) med `pdfkit`, `qrcode` samt Linux DejaVu-fonte under `/usr/share/fonts/truetype/dejavu/`.
 - **Formål:** Genererer det tosprogede (DANSK + ENGLISH) A4-opslag `kaelderrumsliste-opslag.pdf` med fristvarsel, 3-trins vejledning og vektor-QR-kode (fejlkorrektionsniveau `H`) direkte til `https://skyttegaardvej.dk/kaelderrumsliste/`.
-- **Kørsel & bemærkning om sti:**
-  Scriptet peger som standard outputsti på `public/kaelderrumsliste/kaelderrumsliste-opslag.pdf`; hvis det køres direkte mod dette repository uden `public/`-mappe, bør `outputPath` peges på `kaelderrumsliste/kaelderrumsliste-opslag.pdf` eller flyttes bagefter.
+- **Kørsel:**
+  ```bash
+  node scripts/generate-kaelderrumsliste-pdf.mjs
+  ```
 
 ### 3. `generate-velkomstbrev-pdf.mjs` - Opdateret velkomstbrev (7-siders A4 PDF)
 - **Sprog & afhængigheder:** Node.js (ES-modul) med `pdfkit`, `qrcode` samt DejaVu-fonte under `/usr/share/fonts/truetype/dejavu/`.

@@ -16,7 +16,6 @@ Alle filer leveres som statiske ressourcer direkte fra GitHub Pages og caches af
 | [`sass/`](sass/README.md) | Kildekode til det globale designsystem opdelt efter 7-1-mønstret. | `main.scss`, `base/`, `components/`, `layout/`, `libs/`. |
 | [`video/`](video/README.md) | Web-optimerede H.264 MP4-videoer af ejendommen og affaldsadgange. | `ejerforeningen-3d.mp4`, `skyttegaardvej.mp4`, `vigerslevvej.mp4`. |
 | [`webfonts/`](webfonts/README.md) | Font Awesome 5 Free ikonfonte i alle webformater. | `fa-brands-400.*`, `fa-regular-400.*`, `fa-solid-900.*` (`.woff2`, `.woff`, `.ttf`, `.eot`, `.svg`). |
-| `aistudio/` | Design-/referencebillede gemt i forbindelse med visuel afprøvning. | `image_3fd51fe2.png` *(bruges ikke af offentlige HTML-sider).* |
 
 ---
 
