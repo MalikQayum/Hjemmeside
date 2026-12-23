@@ -1702,6 +1702,78 @@
       "answer_word_count": 43,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-22T13:54:43.390Z"
+    },
+    {
+      "question": "Hvordan får jeg en ekstra nøglebrik til opgangen?",
+      "document_id": "564eb2bb69dae7ff",
+      "source_file": "noegler/index.html",
+      "source_url": "/noegler/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-23T13:37:55.291Z"
+    },
+    {
+      "question": "Er det tilladt at opbevare min barnevogn i opgangen?",
+      "document_id": "692314bd890445e2",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 31,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-23T13:37:55.291Z"
+    },
+    {
+      "question": "Er der en grænse for, hvor mange dage om året jeg må udleje via Airbnb?",
+      "document_id": "766b8c07b4dcf66e",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-23T13:37:55.291Z"
+    },
+    {
+      "question": "Hvad gør jeg, hvis der står en fremmed bil på min parkeringsplads?",
+      "document_id": "be0f688d6378011f",
+      "source_file": "parkering/index.html",
+      "source_url": "/parkering/",
+      "answer_word_count": 25,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-23T13:37:55.291Z"
+    },
+    {
+      "question": "Skal jeg varsle naboerne, hvis jeg får lavet VVS-arbejde, der kræver lukning for vandet?",
+      "document_id": "9703ea0c9cec90a6",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 50,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-23T13:37:55.291Z"
+    },
+    {
+      "question": "Hvem har ansvaret for at vedligeholde faldstammen i min lejlighed?",
+      "document_id": "c115a343da071ae6",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-23T13:37:55.291Z"
+    },
+    {
+      "question": "Hvad gør jeg, hvis min nabo spiller meget høj musik med bas, der forplanter sig i væggen?",
+      "document_id": "f857c24a7e2fd061",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 36,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-23T13:37:55.291Z"
+    },
+    {
+      "question": "Kan jeg stemme på generalforsamlingen via en fuldmagt?",
+      "document_id": "c8b9bf69a35b24b5",
+      "source_file": "generalforsamling/index.html",
+      "source_url": "/generalforsamling/",
+      "answer_word_count": 27,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-23T13:37:55.291Z"
     }
   ]
 }

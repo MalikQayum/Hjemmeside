@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "tested_at": "2026-12-22T13:54:43.390Z",
-  "generated": 12,
-  "approved": 7,
+  "tested_at": "2026-12-23T13:37:55.291Z",
+  "generated": 13,
+  "approved": 8,
   "rejected": 5,
-  "total_unique_attempted": 961,
+  "total_unique_attempted": 974,
   "attempted_questions": [
     "Hvad gælder om Forside | E/F Skyttegårdvej/Vigerslevvej?",
     "Hvor kan jeg læse om Forside | E/F Skyttegårdvej/Vigerslevvej?",
@@ -966,45 +966,61 @@
     "Hvor ofte skal der udluftes i lejligheden for at undgå fugt?",
     "Er det tilladt at fodre fugle og katte på foreningens område?",
     "Hvordan får jeg fat i en autoriseret VVS-installatør?",
-    "Hvem skal jeg henvende mig til, hvis rengøringen i opgangen mangler?"
+    "Hvem skal jeg henvende mig til, hvis rengøringen i opgangen mangler?",
+    "Hvordan får jeg en ekstra nøglebrik til opgangen?",
+    "Hvorfor må jeg ikke selv skifte navneskilt på dørtelefonen, når min lejer flytter ind?",
+    "Er det tilladt at opbevare min barnevogn i opgangen?",
+    "Hvem skal jeg kontakte, hvis min radiator ikke virker?",
+    "Er der en grænse for, hvor mange dage om året jeg må udleje via Airbnb?",
+    "Hvad gør jeg, hvis der står en fremmed bil på min parkeringsplads?",
+    "Skal jeg varsle naboerne, hvis jeg får lavet VVS-arbejde, der kræver lukning for vandet?",
+    "Hvem har ansvaret for at vedligeholde faldstammen i min lejlighed?",
+    "Er det tilladt at ryge i vaskekælderen eller på andre fællesarealer?",
+    "Hvad gør jeg, hvis min nabo spiller meget høj musik med bas, der forplanter sig i væggen?",
+    "Hvordan anmelder jeg en vandskade i min lejlighed?",
+    "Skal jeg have bestyrelsens tilladelse til at fremleje et enkelt værelse?",
+    "Kan jeg stemme på generalforsamlingen via en fuldmagt?"
   ],
   "approved_questions": [
-    "Jeg har opdaget en vandskade i mit badeværelse, hvad gør jeg?",
-    "Er det tilladt at have en hund i min lejlighed?",
-    "Hvem har ansvaret for at vedligeholde faldstammerne i bygningen?",
-    "Jeg har brug for en ny nøglebrik, hvordan bestiller jeg den?",
-    "Skal jeg varsle naboer, når jeg får lavet VVS-arbejde, der kræver vandlukning?",
-    "Er det tilladt at fodre fugle og katte på foreningens område?",
-    "Hvem skal jeg henvende mig til, hvis rengøringen i opgangen mangler?"
+    "Hvordan får jeg en ekstra nøglebrik til opgangen?",
+    "Er det tilladt at opbevare min barnevogn i opgangen?",
+    "Er der en grænse for, hvor mange dage om året jeg må udleje via Airbnb?",
+    "Hvad gør jeg, hvis der står en fremmed bil på min parkeringsplads?",
+    "Skal jeg varsle naboerne, hvis jeg får lavet VVS-arbejde, der kræver lukning for vandet?",
+    "Hvem har ansvaret for at vedligeholde faldstammen i min lejlighed?",
+    "Hvad gør jeg, hvis min nabo spiller meget høj musik med bas, der forplanter sig i væggen?",
+    "Kan jeg stemme på generalforsamlingen via en fuldmagt?"
   ],
   "rejected_questions": [
     {
-      "question": "Hvem skal jeg kontakte, hvis en fremmed parkerer på min plads?",
+      "question": "Hvorfor må jeg ikke selv skifte navneskilt på dørtelefonen, når min lejer flytter ind?",
       "reason": "wrong_or_missing_source",
-      "expected": "Parkering - uretmæssig parkering",
+      "expected": "Udlejning - procedure, udlejningsblanket og navneskilte",
       "actual": "Kontakt - Bestyrelse & Administration (DEAS)"
     },
     {
-      "question": "Hvad gør jeg, hvis min nabo larmer med høj bas om aftenen?",
+      "question": "Hvem skal jeg kontakte, hvis min radiator ikke virker?",
       "reason": "wrong_or_missing_source",
-      "expected": "Husorden - punkt 7",
-      "actual": null
+      "expected": "Vedligeholdelse - indvendig vedligeholdelse (ejers ansvar)",
+      "actual": "Kontakt - Målere, Forsyning, VVS, Vaskeri, Rengøring & Parkering"
     },
     {
-      "question": "Hvor skal jeg aflevere mit farlige affald som f.eks. maling og batterier?",
-      "reason": "low_question_quality"
+      "question": "Er det tilladt at ryge i vaskekælderen eller på andre fællesarealer?",
+      "reason": "wrong_or_missing_source",
+      "expected": "Husorden - punkt 13",
+      "actual": "Leje af ekstra kælderrum - vilkår, priser og venteliste"
     },
     {
-      "question": "Hvor ofte skal der udluftes i lejligheden for at undgå fugt?",
+      "question": "Hvordan anmelder jeg en vandskade i min lejlighed?",
       "reason": "wrong_or_missing_source",
-      "expected": "Husorden - punkt 8",
-      "actual": "Vedligeholdelse - indvendig vedligeholdelse (ejers ansvar)"
+      "expected": "Kontakt - Forsikring & Skader (Protector Forsikring)",
+      "actual": "Vedligeholdelse - forsikring og anmeldelse af skader"
     },
     {
-      "question": "Hvordan får jeg fat i en autoriseret VVS-installatør?",
+      "question": "Skal jeg have bestyrelsens tilladelse til at fremleje et enkelt værelse?",
       "reason": "wrong_or_missing_source",
-      "expected": "Kontakt - Målere, Forsyning, VVS, Vaskeri, Rengøring & Parkering",
-      "actual": "Vedligeholdelse - indvendig vedligeholdelse (ejers ansvar)"
+      "expected": "Udlejning - betingelser, fremleje af værelser og ejers ansvar",
+      "actual": "Kontakt - Bestyrelse & Administration (DEAS)"
     }
   ]
 }
