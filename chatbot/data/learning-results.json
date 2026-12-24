@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "tested_at": "2026-12-23T13:37:55.291Z",
-  "generated": 13,
-  "approved": 8,
-  "rejected": 5,
-  "total_unique_attempted": 974,
+  "tested_at": "2026-12-24T13:43:38.298Z",
+  "generated": 15,
+  "approved": 11,
+  "rejected": 4,
+  "total_unique_attempted": 989,
   "attempted_questions": [
     "Hvad gælder om Forside | E/F Skyttegårdvej/Vigerslevvej?",
     "Hvor kan jeg læse om Forside | E/F Skyttegårdvej/Vigerslevvej?",
@@ -979,47 +979,59 @@
     "Hvad gør jeg, hvis min nabo spiller meget høj musik med bas, der forplanter sig i væggen?",
     "Hvordan anmelder jeg en vandskade i min lejlighed?",
     "Skal jeg have bestyrelsens tilladelse til at fremleje et enkelt værelse?",
-    "Kan jeg stemme på generalforsamlingen via en fuldmagt?"
+    "Kan jeg stemme på generalforsamlingen via en fuldmagt?",
+    "Hvad gør jeg, hvis min nabo spiller meget høj musik med en gennemtrængende bas om aftenen?",
+    "Må jeg have hund i min lejlighed?",
+    "Hvem skal jeg kontakte, hvis der er en vandskade i min lejlighed, som stammer fra en fælles faldstamme?",
+    "Jeg har fået en vandskade i badeværelset grundet et utæt rør. Er det foreningen eller mig, der skal betale?",
+    "Må jeg leje min lejlighed ud via Airbnb?",
+    "Hvad er reglerne for korttidsudlejning af min ejerlejlighed?",
+    "Er det tilladt at anvende mit kælderrum til erhvervsaktiviteter?",
+    "Hvordan får min nye lejer navn på dørtelefonen og postkassen?",
+    "Hvad skal jeg gøre, hvis min nøglebrik til opgangen er gået i stykker?",
+    "Kan jeg få en papirudskrift af meddelelser fra bestyrelsen, hvis jeg ikke er digital?",
+    "Må jeg fodre fugle på ejendommens fællesarealer?",
+    "Hvad er retningslinjerne for at lukke for vandet, hvis jeg skal have udført VVS-arbejde i min lejlighed?",
+    "Hvem skal jeg kontakte, hvis rengøringen i opgangen ikke er tilfredsstillende?",
+    "Kan jeg give fuldmagt til min nabo, så de kan stemme for mig på generalforsamlingen?",
+    "Skal kælderdørene altid holdes aflåste?"
   ],
   "approved_questions": [
-    "Hvordan får jeg en ekstra nøglebrik til opgangen?",
-    "Er det tilladt at opbevare min barnevogn i opgangen?",
-    "Er der en grænse for, hvor mange dage om året jeg må udleje via Airbnb?",
-    "Hvad gør jeg, hvis der står en fremmed bil på min parkeringsplads?",
-    "Skal jeg varsle naboerne, hvis jeg får lavet VVS-arbejde, der kræver lukning for vandet?",
-    "Hvem har ansvaret for at vedligeholde faldstammen i min lejlighed?",
-    "Hvad gør jeg, hvis min nabo spiller meget høj musik med bas, der forplanter sig i væggen?",
-    "Kan jeg stemme på generalforsamlingen via en fuldmagt?"
+    "Hvad gør jeg, hvis min nabo spiller meget høj musik med en gennemtrængende bas om aftenen?",
+    "Må jeg have hund i min lejlighed?",
+    "Hvem skal jeg kontakte, hvis der er en vandskade i min lejlighed, som stammer fra en fælles faldstamme?",
+    "Jeg har fået en vandskade i badeværelset grundet et utæt rør. Er det foreningen eller mig, der skal betale?",
+    "Må jeg leje min lejlighed ud via Airbnb?",
+    "Hvad skal jeg gøre, hvis min nøglebrik til opgangen er gået i stykker?",
+    "Må jeg fodre fugle på ejendommens fællesarealer?",
+    "Hvad er retningslinjerne for at lukke for vandet, hvis jeg skal have udført VVS-arbejde i min lejlighed?",
+    "Hvem skal jeg kontakte, hvis rengøringen i opgangen ikke er tilfredsstillende?",
+    "Kan jeg give fuldmagt til min nabo, så de kan stemme for mig på generalforsamlingen?",
+    "Skal kælderdørene altid holdes aflåste?"
   ],
   "rejected_questions": [
     {
-      "question": "Hvorfor må jeg ikke selv skifte navneskilt på dørtelefonen, når min lejer flytter ind?",
+      "question": "Hvad er reglerne for korttidsudlejning af min ejerlejlighed?",
+      "reason": "wrong_or_missing_source",
+      "expected": "Vedtægter - § 14. Bestyrelsen",
+      "actual": "Udlejning - Airbnb, korttidsudlejning og forbud"
+    },
+    {
+      "question": "Er det tilladt at anvende mit kælderrum til erhvervsaktiviteter?",
+      "reason": "wrong_or_missing_source",
+      "expected": "Vedtægter - § 33. Anvendelse og salg",
+      "actual": "Leje af ekstra kælderrum - vilkår, priser og venteliste"
+    },
+    {
+      "question": "Hvordan får min nye lejer navn på dørtelefonen og postkassen?",
       "reason": "wrong_or_missing_source",
       "expected": "Udlejning - procedure, udlejningsblanket og navneskilte",
       "actual": "Kontakt - Bestyrelse & Administration (DEAS)"
     },
     {
-      "question": "Hvem skal jeg kontakte, hvis min radiator ikke virker?",
+      "question": "Kan jeg få en papirudskrift af meddelelser fra bestyrelsen, hvis jeg ikke er digital?",
       "reason": "wrong_or_missing_source",
-      "expected": "Vedligeholdelse - indvendig vedligeholdelse (ejers ansvar)",
-      "actual": "Kontakt - Målere, Forsyning, VVS, Vaskeri, Rengøring & Parkering"
-    },
-    {
-      "question": "Er det tilladt at ryge i vaskekælderen eller på andre fællesarealer?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Husorden - punkt 13",
-      "actual": "Leje af ekstra kælderrum - vilkår, priser og venteliste"
-    },
-    {
-      "question": "Hvordan anmelder jeg en vandskade i min lejlighed?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Kontakt - Forsikring & Skader (Protector Forsikring)",
-      "actual": "Vedligeholdelse - forsikring og anmeldelse af skader"
-    },
-    {
-      "question": "Skal jeg have bestyrelsens tilladelse til at fremleje et enkelt værelse?",
-      "reason": "wrong_or_missing_source",
-      "expected": "Udlejning - betingelser, fremleje af værelser og ejers ansvar",
+      "expected": "Vedtægter - § 17. Bestyrelsens kommunikation med ejerne",
       "actual": "Kontakt - Bestyrelse & Administration (DEAS)"
     }
   ]

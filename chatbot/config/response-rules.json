@@ -1774,6 +1774,105 @@
       "answer_word_count": 27,
       "approved_by": "automated-source-and-answer-test",
       "approved_at": "2026-12-23T13:37:55.291Z"
+    },
+    {
+      "question": "Hvad gør jeg, hvis min nabo spiller meget høj musik med en gennemtrængende bas om aftenen?",
+      "document_id": "f857c24a7e2fd061",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 36,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-24T13:43:38.298Z"
+    },
+    {
+      "question": "Må jeg have hund i min lejlighed?",
+      "document_id": "7cf05b95e8d5a01a",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 12,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-24T13:43:38.298Z"
+    },
+    {
+      "question": "Hvem skal jeg kontakte, hvis der er en vandskade i min lejlighed, som stammer fra en fælles faldstamme?",
+      "document_id": "d54c81d0c591866d",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 77,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-24T13:43:38.298Z"
+    },
+    {
+      "question": "Jeg har fået en vandskade i badeværelset grundet et utæt rør. Er det foreningen eller mig, der skal betale?",
+      "document_id": "d54c81d0c591866d",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 77,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-24T13:43:38.298Z"
+    },
+    {
+      "question": "Må jeg leje min lejlighed ud via Airbnb?",
+      "document_id": "766b8c07b4dcf66e",
+      "source_file": "udlejning/index.html",
+      "source_url": "/udlejning/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-24T13:43:38.298Z"
+    },
+    {
+      "question": "Hvad skal jeg gøre, hvis min nøglebrik til opgangen er gået i stykker?",
+      "document_id": "564eb2bb69dae7ff",
+      "source_file": "noegler/index.html",
+      "source_url": "/noegler/",
+      "answer_word_count": 49,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-24T13:43:38.298Z"
+    },
+    {
+      "question": "Må jeg fodre fugle på ejendommens fællesarealer?",
+      "document_id": "339345fc42039ac6",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 17,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-24T13:43:38.298Z"
+    },
+    {
+      "question": "Hvad er retningslinjerne for at lukke for vandet, hvis jeg skal have udført VVS-arbejde i min lejlighed?",
+      "document_id": "9703ea0c9cec90a6",
+      "source_file": "vedligeholdelse/index.html",
+      "source_url": "/vedligeholdelse/",
+      "answer_word_count": 50,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-24T13:43:38.298Z"
+    },
+    {
+      "question": "Hvem skal jeg kontakte, hvis rengøringen i opgangen ikke er tilfredsstillende?",
+      "document_id": "fc9433b29403d4f7",
+      "source_file": "affald-storskrald/index.html",
+      "source_url": "/affald-storskrald/",
+      "answer_word_count": 43,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-24T13:43:38.298Z"
+    },
+    {
+      "question": "Kan jeg give fuldmagt til min nabo, så de kan stemme for mig på generalforsamlingen?",
+      "document_id": "c8b9bf69a35b24b5",
+      "source_file": "generalforsamling/index.html",
+      "source_url": "/generalforsamling/",
+      "answer_word_count": 27,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-24T13:43:38.298Z"
+    },
+    {
+      "question": "Skal kælderdørene altid holdes aflåste?",
+      "document_id": "b62bed061a40ddc5",
+      "source_file": "Husorden.pdf",
+      "source_url": "/Husorden.pdf",
+      "answer_word_count": 42,
+      "approved_by": "automated-source-and-answer-test",
+      "approved_at": "2026-12-24T13:43:38.298Z"
     }
   ]
 }
